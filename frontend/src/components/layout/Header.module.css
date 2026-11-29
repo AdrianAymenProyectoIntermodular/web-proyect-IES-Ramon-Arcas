@@ -292,7 +292,9 @@
 }
 
 @media (max-width: 1180px) {
-  .intranetDesktop {
+  /* `a.` sube la especificidad: si no, `.button` (global.css, cargado después) lo vuelve a mostrar
+     y el botón desborda la cabecera entre 961 y 1180 px. El acceso sigue en el pie y en el menú móvil. */
+  a.intranetDesktop {
     display: none;
   }
 }
