@@ -77,6 +77,11 @@
                 "url": "/familias/criterios-evaluacion"
             },
             {
+                "titulo_es": "Equipos docentes",
+                "titulo_en": "Teaching teams",
+                "url": "/familias/equipos-docentes"
+            },
+            {
                 "titulo_es": "Atención a familias",
                 "titulo_en": "Family support",
                 "url": "/familias/atencion"

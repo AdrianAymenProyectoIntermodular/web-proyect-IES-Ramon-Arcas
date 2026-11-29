@@ -227,6 +227,7 @@ final class DemoContent
             $item('Familias', 'Families', '/familias') + ['children' => [
                 $item('Documentos y enlaces', 'Documents and links', '/familias/documentos'),
                 $item('Criterios de evaluación', 'Assessment criteria', '/familias/criterios-evaluacion'),
+                $item('Equipos docentes', 'Teaching teams', '/familias/equipos-docentes'),
                 $item('Atención a familias', 'Family support', '/familias/atencion'),
                 $item('Tutoriales de plataformas', 'Platform tutorials', '/familias/tutoriales'),
                 $item('Guía de convivencia', 'Coexistence guide', '/familias/convivencia'),
@@ -346,6 +347,20 @@ final class DemoContent
                 'salidas_en' => 'Administrative management in companies, consultancies and public administrations.',
                 'orden' => 6,
             ],
+            [
+                'slug' => 'administracion-finanzas',
+                'tipo' => 'fp',
+                'familia' => 'Administración y Gestión',
+                'titulo_es' => 'Administración y Finanzas',
+                'titulo_en' => 'Administration and Finance',
+                'requisitos_es' => 'Título de Bachillerato, de Técnico o de Técnico Superior, o prueba de acceso a ciclos formativos de grado superior.',
+                'requisitos_en' => 'Baccalaureate, technician or advanced technician certificate, or advanced vocational access exam.',
+                'duracion_es' => '2 cursos (2.000 horas)',
+                'duracion_en' => '2 years (2,000 hours)',
+                'salidas_es' => 'Administración, contabilidad, finanzas y recursos humanos en empresas, asesorías, entidades financieras y administraciones públicas.',
+                'salidas_en' => 'Administration, accounting, finance and human resources in companies, consultancies, banks and public administrations.',
+                'orden' => 7,
+            ],
         ];
     }
 
@@ -358,10 +373,19 @@ final class DemoContent
     public static function modulos(): array
     {
         return [
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => 'Desarrollo web en entorno cliente', 'nombre_en' => 'Client-side web development', 'horas' => 200, 'orden' => 1],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => 'Desarrollo web en entorno servidor', 'nombre_en' => 'Server-side web development', 'horas' => 240, 'orden' => 2],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => 'Despliegue de aplicaciones web', 'nombre_en' => 'Web application deployment', 'horas' => 120, 'orden' => 3],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => 'Diseño de interfaces web', 'nombre_en' => 'Web interface design', 'horas' => 160, 'orden' => 4],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0483 Sistemas informáticos', 'nombre_en' => '0483 Computer systems', 'horas' => 160, 'orden' => 1],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0484 Bases de datos', 'nombre_en' => '0484 Databases', 'horas' => 192, 'orden' => 2],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0485 Programación', 'nombre_en' => '0485 Programming', 'horas' => 256, 'orden' => 3],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0373 Lenguajes de marcas y sistemas de gestión de información', 'nombre_en' => '0373 Markup languages and information management systems', 'horas' => 128, 'orden' => 4],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0487 Entornos de desarrollo', 'nombre_en' => '0487 Development environments', 'horas' => 96, 'orden' => 5],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0612 Desarrollo web en entorno cliente', 'nombre_en' => '0612 Client-side web development', 'horas' => 140, 'orden' => 6],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0613 Desarrollo web en entorno servidor', 'nombre_en' => '0613 Server-side web development', 'horas' => 160, 'orden' => 7],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0614 Despliegue de aplicaciones web', 'nombre_en' => '0614 Web application deployment', 'horas' => 100, 'orden' => 8],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0615 Diseño de interfaces web', 'nombre_en' => '0615 Web interface design', 'horas' => 120, 'orden' => 9],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0616 Proyecto de desarrollo de aplicaciones web', 'nombre_en' => '0616 Web application development project', 'horas' => 40, 'orden' => 10],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0617 Formación y orientación laboral', 'nombre_en' => '0617 Vocational training and guidance', 'horas' => 96, 'orden' => 11],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0618 Empresa e iniciativa emprendedora', 'nombre_en' => '0618 Business and entrepreneurship', 'horas' => 60, 'orden' => 12],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0619 Formación en centros de trabajo', 'nombre_en' => '0619 Workplace training', 'horas' => 400, 'orden' => 13],
             ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Montaje y mantenimiento de equipos', 'nombre_en' => 'Computer assembly and maintenance', 'horas' => 180, 'orden' => 1],
             ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Sistemas operativos monopuesto', 'nombre_en' => 'Single-user operating systems', 'horas' => 140, 'orden' => 2],
             ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Redes locales', 'nombre_en' => 'Local networks', 'horas' => 180, 'orden' => 3],
@@ -369,9 +393,33 @@ final class DemoContent
             ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Instalaciones eléctricas interiores', 'nombre_en' => 'Indoor electrical installations', 'horas' => 220, 'orden' => 1],
             ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Automatismos industriales', 'nombre_en' => 'Industrial automation', 'horas' => 180, 'orden' => 2],
             ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Instalaciones domóticas', 'nombre_en' => 'Home automation installations', 'horas' => 140, 'orden' => 3],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Gestión de la documentación jurídica', 'nombre_en' => 'Legal documentation management', 'horas' => 120, 'orden' => 1],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Técnica contable', 'nombre_en' => 'Accounting techniques', 'horas' => 180, 'orden' => 2],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Gestión de recursos humanos', 'nombre_en' => 'Human resources management', 'horas' => 140, 'orden' => 3],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0437 Comunicación empresarial y atención al cliente', 'nombre_en' => '0437 Business communication and customer service', 'horas' => 160, 'orden' => 1],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0438 Operaciones administrativas de compra-venta', 'nombre_en' => '0438 Purchase and sale administrative operations', 'horas' => 128, 'orden' => 2],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0439 Empresa y Administración', 'nombre_en' => '0439 Business and public administration', 'horas' => 96, 'orden' => 3],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0440 Tratamiento informático de la información', 'nombre_en' => '0440 Computer information processing', 'horas' => 224, 'orden' => 4],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0441 Técnica contable', 'nombre_en' => '0441 Accounting techniques', 'horas' => 96, 'orden' => 5],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0442 Operaciones administrativas de recursos humanos', 'nombre_en' => '0442 Human resources administrative operations', 'horas' => 126, 'orden' => 6],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0443 Tratamiento de la documentación contable', 'nombre_en' => '0443 Accounting documentation processing', 'horas' => 126, 'orden' => 7],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0444 Inglés', 'nombre_en' => '0444 English', 'horas' => 160, 'orden' => 8],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0446 Empresa en el aula', 'nombre_en' => '0446 Classroom company', 'horas' => 168, 'orden' => 9],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0448 Operaciones auxiliares de gestión de tesorería', 'nombre_en' => '0448 Treasury management support operations', 'horas' => 126, 'orden' => 10],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0449 Formación y orientación laboral', 'nombre_en' => '0449 Vocational training and guidance', 'horas' => 96, 'orden' => 11],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0451 Formación en centros de trabajo', 'nombre_en' => '0451 Workplace training', 'horas' => 410, 'orden' => 12],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0647 Gestión de la documentación jurídica y empresarial', 'nombre_en' => '0647 Legal and business documentation management', 'horas' => 96, 'orden' => 1],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0648 Recursos humanos y responsabilidad social corporativa', 'nombre_en' => '0648 Human resources and corporate social responsibility', 'horas' => 96, 'orden' => 2],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0649 Ofimática y proceso de la información', 'nombre_en' => '0649 Office software and information processing', 'horas' => 224, 'orden' => 3],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0650 Proceso integral de la actividad comercial', 'nombre_en' => '0650 Integrated commercial activity process', 'horas' => 192, 'orden' => 4],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0651 Comunicación y atención al cliente', 'nombre_en' => '0651 Communication and customer service', 'horas' => 160, 'orden' => 5],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0179 Inglés', 'nombre_en' => '0179 English', 'horas' => 160, 'orden' => 6],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0652 Gestión de recursos humanos', 'nombre_en' => '0652 Human resources management', 'horas' => 126, 'orden' => 7],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0653 Gestión financiera', 'nombre_en' => '0653 Financial management', 'horas' => 126, 'orden' => 8],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0654 Contabilidad y fiscalidad', 'nombre_en' => '0654 Accounting and taxation', 'horas' => 147, 'orden' => 9],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0655 Gestión logística y comercial', 'nombre_en' => '0655 Logistics and commercial management', 'horas' => 105, 'orden' => 10],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0656 Simulación empresarial', 'nombre_en' => '0656 Business simulation', 'horas' => 126, 'orden' => 11],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0657 Proyecto de administración y finanzas', 'nombre_en' => '0657 Administration and finance project', 'horas' => 40, 'orden' => 12],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0658 Formación y orientación laboral', 'nombre_en' => '0658 Vocational training and guidance', 'horas' => 96, 'orden' => 13],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0659 Empresa e iniciativa emprendedora', 'nombre_en' => '0659 Business and entrepreneurship', 'horas' => 84, 'orden' => 14],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0660 Formación en centros de trabajo', 'nombre_en' => '0660 Workplace training', 'horas' => 400, 'orden' => 15],
         ];
     }
 
@@ -458,6 +506,8 @@ final class DemoContent
                 'descripcion_en' => 'European mobility for students and teachers with partner schools.',
                 'orden' => 1,
                 'departamentos' => ['ingles', 'frances'],
+                // Documento adjunto (entidad `documentos`, categoría programa)
+                'documento' => 'Proyecto Erasmus+ 2026/2027',
             ],
             [
                 'slug' => 'seccion-bilingue',
@@ -697,6 +747,16 @@ final class DemoContent
                 ],
             ],
             [
+                'slug' => 'equipos-docentes',
+                'titulo_es' => 'Equipos docentes',
+                'titulo_en' => 'Teaching teams',
+                'bloques' => [
+                    "## Qué es el equipo docente\n\nCada grupo tiene un equipo docente formado por todo el profesorado que le imparte clase, coordinado por el tutor o la tutora. Se reúne en las sesiones de evaluación y siempre que la marcha del grupo lo requiera.",
+                    "## Cómo contactar\n\nLa composición de cada equipo se comunica a las familias al inicio de curso por la plataforma corporativa. Para hablar con un profesor o profesora concreto, solicita tutoría a través del tutor o tutora del grupo.",
+                    "## Coordinación con las familias\n\nEl equipo docente acuerda las medidas de refuerzo y los planes de recuperación, y el tutor o la tutora informa a las familias tras cada evaluación.",
+                ],
+            ],
+            [
                 'slug' => 'convivencia',
                 'titulo_es' => 'Guía de convivencia',
                 'titulo_en' => 'Coexistence guide',
@@ -710,7 +770,7 @@ final class DemoContent
                 'titulo_es' => 'Cita previa',
                 'titulo_en' => 'Appointments',
                 'bloques' => [
-                    "## Cómo solicitar cita\n\nLas citas con secretaría se solicitan por teléfono o presencialmente. Para las tutorías, utiliza el aula virtual o contacta con el tutor o tutora.",
+                    "## Cómo solicitar cita\n\nRellena el formulario de esta página indicando el trámite y la fecha que prefieres: secretaría te confirmará la cita por correo electrónico. También puedes pedirla por teléfono o presencialmente. Para las tutorías, utiliza el aula virtual o contacta con el tutor o tutora.",
                     "## Documentación\n\nTrae el DNI o documento identificativo y, si procede, la documentación específica del trámite que vayas a realizar.",
                 ],
             ],
@@ -764,6 +824,12 @@ final class DemoContent
                 'nombre_original' => 'autorizacion-de-salida.pdf',
                 'mime' => 'application/pdf',
                 'descripcion_es' => 'Autorización para actividades fuera del centro.',
+            ],
+            'erasmus' => [
+                'fichero' => 'proyecto-erasmus.pdf',
+                'nombre_original' => 'proyecto-erasmus-2026-2027.pdf',
+                'mime' => 'application/pdf',
+                'descripcion_es' => 'Proyecto de movilidad Erasmus+ del curso 2026/2027.',
             ],
             'programacion' => [
                 'fichero' => 'programacion-daw.pdf',
@@ -828,6 +894,15 @@ final class DemoContent
                 'ensenanza_slug' => null,
             ],
             [
+                'titulo_es' => 'Proyecto Erasmus+ 2026/2027',
+                'titulo_en' => 'Erasmus+ project 2026/2027',
+                'descripcion_es' => 'Objetivos, centros socios y calendario de movilidades del programa.',
+                'descripcion_en' => 'Objectives, partner schools and mobility calendar of the programme.',
+                'categoria_slug' => 'programa',
+                'archivo' => 'erasmus',
+                'ensenanza_slug' => null,
+            ],
+            [
                 'titulo_es' => 'Solicitud de matrícula',
                 'titulo_en' => 'Enrolment application',
                 'descripcion_es' => 'Formulario oficial para formalizar la matrícula.',
@@ -862,6 +937,23 @@ final class DemoContent
             ['slug' => 'familias', 'nombre_es' => 'Documentos para familias', 'nombre_en' => 'Family documents', 'orden' => 2],
             ['slug' => 'horarios', 'nombre_es' => 'Horarios', 'nombre_en' => 'Timetables', 'orden' => 3],
             ['slug' => 'secretaria', 'nombre_es' => 'Secretaría', 'nombre_en' => 'Secretary', 'orden' => 4],
+            ['slug' => 'programa', 'nombre_es' => 'Documentos de programas', 'nombre_en' => 'Programme documents', 'orden' => 5],
+        ];
+    }
+
+    /**
+     * Solicitudes de secretaría de ejemplo (personas y correos ficticios) para
+     * que el panel de secretaría tenga datos en los tres estados.
+     *
+     * @return list<array{tipo:string,nombre:string,email:string,telefono:string|null,dias:int|null,franja:string|null,mensaje:string,estado:string}>
+     */
+    public static function solicitudesSecretaria(): array
+    {
+        return [
+            ['tipo' => 'cita_previa', 'nombre' => 'Lucía Navarro Pérez', 'email' => 'lucia.navarro@correo.example', 'telefono' => '600 000 001', 'dias' => 3, 'franja' => 'manana', 'mensaje' => 'Necesito entregar la documentación de matrícula de 1º de Bachillerato.', 'estado' => 'pendiente'],
+            ['tipo' => 'certificado', 'nombre' => 'Andrés Molina Ruiz', 'email' => 'andres.molina@correo.example', 'telefono' => null, 'dias' => null, 'franja' => null, 'mensaje' => 'Solicito un certificado de notas de 4º de ESO para una beca.', 'estado' => 'en_curso'],
+            ['tipo' => 'titulo', 'nombre' => 'Carmen Sánchez López', 'email' => 'carmen.sanchez@correo.example', 'telefono' => '600 000 003', 'dias' => 7, 'franja' => 'tarde', 'mensaje' => 'Quiero recoger el título de Técnico en Gestión Administrativa.', 'estado' => 'finalizado'],
+            ['tipo' => 'matricula', 'nombre' => 'Javier Romero Gil', 'email' => 'javier.romero@correo.example', 'telefono' => null, 'dias' => 5, 'franja' => 'manana', 'mensaje' => 'Duda sobre los plazos de matrícula en el ciclo de Administración y Finanzas.', 'estado' => 'pendiente'],
         ];
     }
 

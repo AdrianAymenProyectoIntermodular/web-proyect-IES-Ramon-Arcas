@@ -332,6 +332,40 @@ foreach (DemoContent::documentos() as $d) {
     }
 }
 
+// Programas → documento adjunto (entidad `documentos`, reutilizable; migración 002).
+$progDoc = $pdo->prepare(
+    'UPDATE programas p
+     INNER JOIN documentos d ON d.titulo_es = ?
+     INNER JOIN categorias_documentos c ON c.id = d.categoria_id AND c.slug = \'programa\'
+     SET p.documento_ref_id = d.id
+     WHERE p.slug = ?'
+);
+foreach (DemoContent::programas() as $p) {
+    if (isset($p['documento'])) {
+        $progDoc->execute([$p['documento'], $p['slug']]);
+    }
+}
+
+// Solicitudes de secretaría de ejemplo: se insertan solo si no existen (clave email + tipo).
+$solFind = $pdo->prepare('SELECT 1 FROM solicitudes_secretaria WHERE email = ? AND tipo = ?');
+$solInsert = $pdo->prepare(
+    'INSERT INTO solicitudes_secretaria (tipo, nombre, email, telefono, fecha_preferida, franja, mensaje,
+                                         consentimiento_privacidad, estado)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)'
+);
+$hoy = new DateTimeImmutable('today', new DateTimeZone('Europe/Madrid'));
+foreach (DemoContent::solicitudesSecretaria() as $sol) {
+    $solFind->execute([$sol['email'], $sol['tipo']]);
+    if ($solFind->fetchColumn()) {
+        continue;
+    }
+    $fecha = $sol['dias'] === null ? null : $hoy->modify('+' . $sol['dias'] . ' days')->format('Y-m-d');
+    $solInsert->execute([
+        $sol['tipo'], $sol['nombre'], $sol['email'], $sol['telefono'], $fecha, $sol['franja'],
+        $sol['mensaje'], $sol['estado'],
+    ]);
+}
+
 // Enlaces externos: upsert por grupo + título.
 $enlaceFind = $pdo->prepare('SELECT id FROM enlaces WHERE grupo = ? AND titulo_es = ?');
 $enlaceInsert = $pdo->prepare(

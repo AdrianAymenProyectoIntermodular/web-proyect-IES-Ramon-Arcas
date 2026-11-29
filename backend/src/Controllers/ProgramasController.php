@@ -23,7 +23,7 @@ final class ProgramasController
     {
         return [
             'slug', 'slug_en', 'categoria', 'titulo_es', 'titulo_en',
-            'descripcion_es', 'descripcion_en', 'documento_id', 'imagen_id',
+            'descripcion_es', 'descripcion_en', 'documento_id', 'documento_ref_id', 'imagen_id',
             'estado', 'publicado_en', 'orden', 'autor_id', 'actualizado_por',
         ];
     }
@@ -67,7 +67,48 @@ final class ProgramasController
         );
         $deps->execute([(int) $row['id']]);
         $row['departamentos'] = $deps->fetchAll();
+        $row['documento'] = self::documentoPublico($row['documento_ref_id'] ?? null);
         return Response::json(['data' => $row]);
+    }
+
+    /**
+     * Documento adjunto (entidad `documentos`, reutilizable entre secciones).
+     * Solo se expone si el propio documento está publicado.
+     * @return array{id:int,titulo_es:string,titulo_en:?string,url_descarga:string,archivo_mime:string}|null
+     */
+    private static function documentoPublico(mixed $id): ?array
+    {
+        if ($id === null) {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT d.id, d.titulo_es, d.titulo_en, a.ruta AS archivo_ruta, a.mime AS archivo_mime
+             FROM documentos d
+             INNER JOIN archivos a ON a.id = d.archivo_id
+             WHERE d.id = ? AND ' . PublishedScope::sql('d')
+        );
+        $stmt->execute([(int) $id]);
+        $doc = $stmt->fetch();
+        if (!$doc) {
+            return null;
+        }
+        return [
+            'id' => (int) $doc['id'],
+            'titulo_es' => (string) $doc['titulo_es'],
+            'titulo_en' => $doc['titulo_en'],
+            'url_descarga' => '/storage/uploads/' . basename((string) $doc['archivo_ruta']),
+            'archivo_mime' => (string) $doc['archivo_mime'],
+        ];
+    }
+
+    /** Departamentos vinculados (para el formulario del panel). */
+    public function adminDepartamentos(Request $request, array $params): Response
+    {
+        $stmt = Database::pdo()->prepare(
+            'SELECT departamento_id FROM programa_departamento WHERE programa_id = ? ORDER BY departamento_id'
+        );
+        $stmt->execute([(int) $params['id']]);
+        return Response::json(['data' => array_map('intval', $stmt->fetchAll(\PDO::FETCH_COLUMN))]);
     }
 
     public function adminSyncDepartamentos(Request $request, array $params): Response

@@ -14,7 +14,14 @@ final class Response
         private readonly mixed $data,
         private readonly int $status = 200,
         private readonly array $headers = [],
+        private readonly ?string $contentType = null,
     ) {
+    }
+
+    /** Cuerpo no JSON (p. ej. sitemap.xml). */
+    public static function raw(string $body, string $contentType, int $status = 200, array $headers = []): self
+    {
+        return new self($body, $status, $headers, $contentType);
     }
 
     public static function json(mixed $data, int $status = 200, array $headers = []): self
@@ -48,6 +55,12 @@ final class Response
         }
 
         if ($this->status === 204) {
+            return;
+        }
+
+        if ($this->contentType !== null) {
+            header('Content-Type: ' . $this->contentType);
+            echo (string) $this->data;
             return;
         }
 

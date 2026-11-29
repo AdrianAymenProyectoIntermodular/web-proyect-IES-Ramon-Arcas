@@ -33,6 +33,7 @@ final class Rbac
         'servicios' => ['admin', 'editor'],
         'archivos' => ['admin', 'editor', 'secretaria'],
         'contactos' => ['admin', 'secretaria'],
+        'solicitudes_secretaria' => ['admin', 'secretaria'],
     ];
 
     public static function can(string $rol, string $recurso): bool

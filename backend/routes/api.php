@@ -21,6 +21,8 @@ use App\Controllers\OrganizacionController;
 use App\Controllers\PaginasController;
 use App\Controllers\ProgramasController;
 use App\Controllers\ServiciosController;
+use App\Controllers\SitemapController;
+use App\Controllers\SolicitudesController;
 use App\Controllers\UsuariosController;
 use App\Http\Router;
 use App\Middleware\Middleware;
@@ -50,6 +52,7 @@ return static function (Router $router): void {
     $optativas = new OptativasController();
     $cursos = new CursosAcademicosController();
     $usuarios = new UsuariosController();
+    $solicitudes = new SolicitudesController();
 
     $csrf = Middleware::csrf();
     $authMw = Middleware::auth();
@@ -57,6 +60,7 @@ return static function (Router $router): void {
     // Salud (tambien /health sin prefijo se registra en index)
     $router->get('/api/v1/health', $health);
     $router->get('/health', $health);
+    $router->get('/sitemap.xml', new SitemapController());
 
     // Auth
     $router->get('/api/v1/admin/csrf', [$auth, 'csrf']);
@@ -103,6 +107,7 @@ return static function (Router $router): void {
     $router->get('/api/v1/servicios', [$servicios, 'publicIndex']);
     $router->get('/api/v1/servicios/{slug}', [$servicios, 'publicShow']);
     $router->post('/api/v1/contacto', [$contacto, 'store']);
+    $router->post('/api/v1/solicitudes-secretaria', [$solicitudes, 'store']);
 
     // Admin config
     $router->get('/api/v1/admin/configuracion', [$config, 'adminIndex'], [$authMw, Middleware::can('configuracion')]);
@@ -127,6 +132,7 @@ return static function (Router $router): void {
     $router->put('/api/v1/admin/ensenanzas/{id}/modulos', [$ensenanzas, 'adminModulosPut'], [$authMw, $csrf, Middleware::can('ensenanzas')]);
     $crud('/api/v1/admin/eventos', $eventos, 'eventos');
     $crud('/api/v1/admin/programas', $programas, 'programas');
+    $router->get('/api/v1/admin/programas/{id}/departamentos', [$programas, 'adminDepartamentos'], [$authMw, Middleware::can('programas')]);
     $router->put('/api/v1/admin/programas/{id}/departamentos', [$programas, 'adminSyncDepartamentos'], [$authMw, $csrf, Middleware::can('programas')]);
     $crud('/api/v1/admin/departamentos', $deps, 'departamentos');
     $crud('/api/v1/admin/servicios', $servicios, 'servicios');
@@ -179,4 +185,8 @@ return static function (Router $router): void {
 
     $router->get('/api/v1/admin/contactos', [$contacto, 'adminIndex'], [$authMw, Middleware::can('contactos')]);
     $router->patch('/api/v1/admin/contactos/{id}', [$contacto, 'adminPatch'], [$authMw, $csrf, Middleware::can('contactos')]);
+
+    // Secretaría: cita previa y trámites (datos personales → solo admin/secretaria)
+    $router->get('/api/v1/admin/solicitudes-secretaria', [$solicitudes, 'adminIndex'], [$authMw, Middleware::can('solicitudes_secretaria')]);
+    $router->patch('/api/v1/admin/solicitudes-secretaria/{id}', [$solicitudes, 'adminPatch'], [$authMw, $csrf, Middleware::can('solicitudes_secretaria')]);
 };

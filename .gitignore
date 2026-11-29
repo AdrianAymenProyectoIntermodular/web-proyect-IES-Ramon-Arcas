@@ -23,3 +23,6 @@ frontend/coverage/
 *.swp
 Thumbs.db
 .DS_Store
+
+# Restos de la estructura anterior (api/ se renombró a backend/)
+api/

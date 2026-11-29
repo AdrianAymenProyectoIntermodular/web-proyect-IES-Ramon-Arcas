@@ -517,4 +517,58 @@ final class DemoContentTest extends TestCase
         }
         $this->assertStringEndsWith('.example', $config['email_contacto']);
     }
+
+    // --- Entrega fase 2 ---
+
+    public function testProgramaDocumentosAreProgramCategoryDocuments(): void
+    {
+        $docs = [];
+        foreach (DemoContent::documentos() as $d) {
+            $docs[$d['titulo_es']] = $d['categoria_slug'];
+        }
+        $conDocumento = 0;
+        foreach (DemoContent::programas() as $p) {
+            if (!isset($p['documento'])) {
+                continue;
+            }
+            $conDocumento++;
+            $this->assertArrayHasKey($p['documento'], $docs, "documento de {$p['slug']}");
+            $this->assertSame('programa', $docs[$p['documento']]);
+        }
+        $this->assertGreaterThan(0, $conDocumento, 'al menos un programa con documento adjunto');
+    }
+
+    public function testSolicitudesSecretariaAreFictitiousAndValid(): void
+    {
+        $solicitudes = DemoContent::solicitudesSecretaria();
+        $this->assertNotEmpty($solicitudes);
+        $estados = [];
+        foreach ($solicitudes as $s) {
+            $this->assertContains($s['tipo'], ['cita_previa', 'matricula', 'certificado', 'titulo', 'otro']);
+            $this->assertContains($s['estado'], ['pendiente', 'en_curso', 'finalizado']);
+            $this->assertStringEndsWith('.example', $s['email'], 'sin correos reales');
+            $this->assertNotSame('', trim($s['mensaje']));
+            if ($s['franja'] !== null) {
+                $this->assertContains($s['franja'], ['manana', 'tarde']);
+            }
+            $estados[] = $s['estado'];
+        }
+        $this->assertEqualsCanonicalizing(['pendiente', 'en_curso', 'finalizado'], array_values(array_unique($estados)));
+    }
+
+    public function testCiclosAdministracionUseOfficialModuleCodes(): void
+    {
+        $porCiclo = [];
+        foreach (DemoContent::modulos() as $m) {
+            $porCiclo[$m['ensenanza_slug']][] = $m['nombre_es'];
+        }
+        foreach (['gestion-administrativa', 'administracion-finanzas', 'desarrollo-aplicaciones-web'] as $slug) {
+            $this->assertArrayHasKey($slug, $porCiclo);
+            foreach ($porCiclo[$slug] as $nombre) {
+                $this->assertMatchesRegularExpression('/^\d{4} \S/', $nombre, "código oficial en $nombre");
+            }
+        }
+        $this->assertContains('0441 Técnica contable', $porCiclo['gestion-administrativa']);
+        $this->assertContains('0654 Contabilidad y fiscalidad', $porCiclo['administracion-finanzas']);
+    }
 }
