@@ -5,11 +5,11 @@ on:
   pull_request:
 
 jobs:
-  phpunit:
+  backend:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: api
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -18,3 +18,36 @@ jobs:
           extensions: pdo_mysql
       - run: composer install --no-interaction --prefer-dist
       - run: vendor/bin/phpunit
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # Stack real (Nginx + PHP-FPM + MariaDB): permisos 401/403, CSRF, visibilidad
+  # pública y flujos panel → API pública. No usa mocks.
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T php composer install --no-interaction --prefer-dist
+      - run: docker compose exec -T php php bin/migrate.php
+      - run: docker compose exec -T php php bin/seed.php
+      - run: docker compose exec -T php vendor/bin/phpunit --group integration --fail-on-skipped
+      - if: failure()
+        run: docker compose logs

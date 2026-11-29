@@ -1,0 +1,197 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-8) var(--space-9);
+  background:
+    radial-gradient(circle at 85% 40%, var(--color-brand-soft) 0, transparent 55%),
+    var(--color-bg);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: var(--space-5);
+}
+
+.lead {
+  max-width: 40ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.sun {
+  justify-self: center;
+  width: min(420px, 80%);
+  will-change: transform;
+  /* El transform aísla al hijo: la mezcla del logo tiene que ir en el contenedor animado */
+  mix-blend-mode: multiply;
+}
+
+.sectionTitle {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-6);
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quickCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+  border-top: 2px solid var(--color-text);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-medium) var(--ease-standard),
+    background var(--duration-medium) var(--ease-standard);
+}
+
+.quickCard:hover,
+.quickCard:focus-visible {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+.quickIndex {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-brand-ink);
+}
+
+.quickTitle {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.quickText {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.seals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.seal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--duration-short) var(--ease-standard), background-color var(--duration-short) var(--ease-standard);
+}
+
+.seal:hover,
+.seal:focus-visible {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+.sealIcon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-1);
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* Foto de portada (configuración `portada_imagen`) con el sol del logo como sello */
+.heroMedia {
+  position: relative;
+  justify-self: stretch;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* Mantiene a la vista el relieve escultórico del lateral derecho de la fachada */
+  object-position: 85% center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-3);
+}
+
+/* `.heroMedia .sunBadge` gana a `.sun` también dentro de la media query móvil */
+.heroMedia .sunBadge {
+  position: absolute;
+  right: calc(var(--space-4) * -1);
+  bottom: calc(var(--space-5) * -1);
+  width: clamp(64px, 18%, 112px);
+  padding: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--elevation-2);
+  /* Sobre la foto no se mezcla: el multiply del sol grande oscurecería la imagen */
+  mix-blend-mode: normal;
+  /* El PNG trae un fondo cuadrado casi blanco: se recorta al círculo */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroMedia .sunBadge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  /* Funde el fondo casi blanco del PNG con el blanco del sello */
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 960px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .sun {
+    grid-row: 1;
+    width: min(200px, 50%);
+  }
+
+  .quick {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .quick {
+    grid-template-columns: 1fr;
+  }
+}
