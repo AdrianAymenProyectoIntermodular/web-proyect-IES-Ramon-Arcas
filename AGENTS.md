@@ -71,7 +71,7 @@ Qué cubrir en cada implementación:
 
 ## Flujo Git
 
-- Remoto: `https://github.com/adrirosel/web-proyect-IES-Ramon-Arcas.git`
+- Remoto: `https://github.com/AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas.git`
 - **Ramas de trabajo:** `<Nombre>-<nombre-de-la-implementacion>` (ej. `Adrian-scaffold-frontend`, `Adrian-tests-visibilidad`); cada integrante usa su nombre.
 - Resolver conflictos **en esa rama** antes de integrar.
 - Integrar en `main` solo cuando la implementación esté terminada y estable.
@@ -86,5 +86,5 @@ Qué cubrir en cada implementación:
 | Familias | `documentos`, `enlaces`, `paginas`, `contacto` (tipos) |
 | Enseñanzas | `ensenanzas`, `materias-optativas`, `ofertas-optativas` |
 | Programas | `programas` (+ N:M departamentos) |
-| Secretaría | `documentos` (categoría), `paginas`, `contacto` |
+| Secretaría | `documentos` (categoría), `paginas`, `solicitudes-secretaria` (cita previa y trámites) |
 | Noticias / calendario | `noticias`, `eventos`, `cursos-academicos` |

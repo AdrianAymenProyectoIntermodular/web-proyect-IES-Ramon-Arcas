@@ -5,11 +5,14 @@ Web informativa del centro (Lorca, Murcia): API REST en PHP + frontend React/Typ
 - **1ª entrega (tag `Entrega1`):** contrato OpenAPI + API REST operativa + documentación de diseño.
 - **2ª entrega:** frontend público en `frontend/` (identidad visual, menú responsive, Inicio con agenda, departamentos, historia, órganos de gobierno y contacto) + seed de demostración + tests.
 - **3ª/4ª entrega (E3–E4):** secciones públicas restantes (Noticias, Enseñanzas, Programas, Familias, Secretaría, documentos) y panel admin mínimo. Detalle en [docs/memoria-modulos.md](docs/memoria-modulos.md).
+- **Cierre de la entrega (fase 2):** cita previa y trámites con bandeja de secretaría (`solicitudes_secretaria`), `sitemap.xml`, documento reutilizable en programas, CRUD de programas en el panel, *Equipos docentes*, ciclo de Administración y Finanzas con módulos oficiales, tests de integración contra el stack real, revisión WCAG con axe-core, capturas y licencia MIT.
 - Roadmap y reparto: [docs/fases.md](docs/fases.md) y [docs/proyecto-intermodular.md](docs/proyecto-intermodular.md).
 
 Los datos de personas y eventos del seed son **ficticios**; la historia del centro es real y sus fuentes están citadas.
 
-Repositorio público: [adrirosel/web-proyect-IES-Ramon-Arcas](https://github.com/adrirosel/web-proyect-IES-Ramon-Arcas).
+Repositorio público: [AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas](https://github.com/AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas).
+
+**La API no es un mock:** el frontend lee y escribe siempre a través de `/api/v1`, que Nginx entrega a `backend/public/index.php` → `Router` → controladores → PDO → MariaDB. Lo que se publica en el panel es lo que aparece en la web; los tests de integración (`backend/tests/Integration`) lo comprueban contra el stack real.
 
 ## Por qué esta arquitectura
 
@@ -31,10 +34,11 @@ Repositorio público: [adrirosel/web-proyect-IES-Ramon-Arcas](https://github.com
 | Familias | `documentos`, `enlaces`, `paginas`, `contacto` |
 | Enseñanzas | `ensenanzas`, `materias-optativas`, `ofertas-optativas` |
 | Programas | `programas` (+ N:M departamentos) |
-| Secretaría | `documentos` (categoría), `paginas`, `contactos` (bandeja admin) |
+| Secretaría | `documentos` (categoría), `paginas`, `POST /solicitudes-secretaria` (cita previa y trámites; bandeja admin/secretaría) |
+| SEO | `GET /sitemap.xml` (generado desde la BD, solo contenido publicado) |
 | Noticias / calendario | `noticias`, `eventos`, `cursos-academicos` |
 
-Nombres orientativos de la memoria vs tablas reales: `configuracion_centro` → `configuracion`; `solicitudes_secretaria` → `contactos`; jerarquía `padre_id` en `menu_items`, no en `paginas`. Detalle en [docs/modelo-datos.md](docs/modelo-datos.md).
+Nombres orientativos de la memoria vs tablas reales: `configuracion_centro` → `configuracion`; `solicitudes_secretaria` existe como tabla propia (migración `002`), separada de `contactos` (buzón de consultas, quejas y sugerencias); jerarquía `padre_id` en `menu_items`, no en `paginas`. Detalle en [docs/modelo-datos.md](docs/modelo-datos.md).
 
 ## Requisitos
 
@@ -53,6 +57,8 @@ docker compose exec php php bin/seed.php
 ```
 
 Nginx publica la API en `http://localhost:8088/api/v1`.
+
+Si el puerto 3307 del host ya está ocupado por otra base de datos, arranca con otro: `DB_HOST_PORT=3317 docker compose up -d` (solo afecta al acceso desde el host; los contenedores usan la red interna).
 
 ### Frontend
 
@@ -97,6 +103,11 @@ curl -s http://localhost:8088/api/v1/noticias
 curl -s http://localhost:8088/api/v1/eventos
 # Secretaría (categoría de documentos)
 curl -s "http://localhost:8088/api/v1/documentos?categoria=secretaria"
+# Cita previa (público; 201 con acuse mínimo, 422 con errores por campo)
+curl -s -X POST http://localhost:8088/api/v1/solicitudes-secretaria -H "Content-Type: application/json" \
+  -d "{\"tipo\":\"cita_previa\",\"nombre\":\"Familia\",\"email\":\"familia@correo.example\",\"mensaje\":\"Entregar documentación\",\"consentimiento_privacidad\":true}"
+# SEO
+curl -s http://localhost:8088/sitemap.xml
 ```
 
 Credenciales admin del seed: las de `ADMIN_EMAIL` / `ADMIN_PASSWORD` en `.env` (solo desarrollo).
@@ -151,8 +162,10 @@ Si vienes de la estructura antigua (`api/`, `web/`, `docker/`): [docs/guia-reorg
 Cada implementación nueva debe llevar sus tests y ejecutarlos antes de hacer commit ([AGENTS.md](AGENTS.md)).
 
 ```bash
-# API (PHPUnit)
+# API (PHPUnit): unitarios + contrato OpenAPI + integración contra Nginx/PHP/MariaDB
 docker compose exec php vendor/bin/phpunit
+# Solo integración (fallan en vez de saltarse si la API no responde)
+docker compose exec php vendor/bin/phpunit --group integration --fail-on-skipped
 
 # Frontend (Vitest + Testing Library), lint, tipos y build
 cd frontend
@@ -162,9 +175,36 @@ npm run typecheck
 npm run build
 ```
 
+Qué cubre cada capa:
+
+| Suite | Qué comprueba |
+|---|---|
+| `backend/tests/Auth`, `Support`, `Seed` | RBAC, whitelist de `ORDER BY`, slugs y coherencia del seed (menú, módulos oficiales, datos ficticios) |
+| `backend/tests/Contract` | Cada ruta de `routes/api.php` está en `openapi.yaml` y viceversa |
+| `backend/tests/Integration` | 401/403 por rol, CSRF, mismo 404 para borrador e inexistente, panel → API pública, cita previa, sitemap |
+| `frontend/src/**/*.test.ts(x)` | Páginas, formularios, panel por rol y auditoría WCAG 2.1 A/AA con axe-core |
+
+La CI de GitHub ejecuta las tres: backend, frontend e integración (con `docker compose`).
+
+## Capturas
+
+Generadas con datos del seed sobre `http://localhost:8088` (`node docs/capturas/capturar.mjs`). Todas en [docs/capturas](docs/capturas/).
+
+| Inicio | Inicio (móvil) | Cita previa (móvil) |
+|---|---|---|
+| ![Inicio](docs/capturas/inicio.png) | ![Inicio en móvil](docs/capturas/inicio-movil.png) | ![Cita previa en móvil](docs/capturas/secretaria-cita-previa-movil.png) |
+
+| Programa con documento | Ciclo de Administración y Finanzas | Formulario de cita previa |
+|---|---|---|
+| ![Ficha de programa](docs/capturas/programa-detalle.png) | ![Ciclo AyF](docs/capturas/ciclo-administracion-finanzas.png) | ![Formulario de cita previa](docs/capturas/secretaria-formulario.png) |
+
+| Panel: programas | Panel: solicitudes de secretaría | Noticias |
+|---|---|---|
+| ![Panel de programas](docs/capturas/panel-programas.png) | ![Panel de solicitudes](docs/capturas/panel-solicitudes.png) | ![Noticias](docs/capturas/noticias-listado.png) |
+
 ## Git y ramas
 
-Repositorio: [adrirosel/web-proyect-IES-Ramon-Arcas](https://github.com/adrirosel/web-proyect-IES-Ramon-Arcas).
+Repositorio: [AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas](https://github.com/AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas).
 
 - Cada implementación se desarrolla en una rama `<nombre-integrante>-<nombre-de-la-implementacion>`.
 - Los conflictos se resuelven en esa rama.
@@ -175,3 +215,8 @@ Repositorio: [adrirosel/web-proyect-IES-Ramon-Arcas](https://github.com/adrirose
 - Comprobar versión PHP/MariaDB del hosting y documentar desviaciones respecto a Docker.
 - `SESSION_SECURE=true` detrás de HTTPS; rotar `ADMIN_PASSWORD`; no usar el seed de desarrollo.
 - Backups de MariaDB + volumen de `backend/storage/uploads`.
+- `APP_URL` debe ser la URL pública real: se usa para las URLs absolutas de `sitemap.xml`.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Adrián Rosel Martínez y Aymen Hadane El Mouadan.

@@ -21,14 +21,15 @@ Sin la API arrancada la web sigue funcionando: el menú usa su copia local y cad
 ```
 src/
   admin/        Panel de administración (/admin), separado del sitio público:
-                api/ (cliente admin), context/ (sesión + CSRF), pages/, layout,
-                lazyPages.ts y sus tests
+                api/ (cliente admin), context/ (sesión + CSRF), hooks/ (useAdminAction),
+                pages/ (noticias, programas, documentos, solicitudes), sections.ts
+                (secciones visibles por rol), layout, lazyPages.ts y sus tests
   api/          Cliente HTTP público (errores del contrato → ApiError), endpoints y tipos
   components/   layout (cabecera, pie), ui (PageHeader, AsyncState, Reveal, Markdown),
-                departments, events, people, contact, brand
+                departments, events, people, contact, secretaria (cita previa), brand
   context/      Configuración pública del centro (GET /configuracion)
   hooks/        useApi (carga con cancelación), useNavigation, useDocumentTitle
-  lib/          Lógica pura: fechas, i18n, navegación, validación del contacto
+  lib/          Lógica pura: fechas, i18n, navegación, validación del contacto y de solicitudes
   pages/        Páginas públicas agrupadas por sección del menú: inicio, organizacion,
                 ensenanzas, programas, noticias, contacto y comunes (páginas genéricas,
                 404). Las diferidas se declaran en pages/lazyPages.ts
