@@ -38,7 +38,7 @@ La sesión se guarda en cookie httpOnly; el token CSRF vive en memoria (`AdminSe
 - 12 noticias con fechas relativas para que el listado pagine.
 - ESO, Bachillerato y 4 ciclos de FP con módulos profesionales (5 tras el cierre de la fase 2: se añade Administración y Finanzas y los ciclos de DAW, GEA y AyF pasan a listar sus módulos oficiales con código).
 - 6 materias optativas y 10 ofertas por enseñanza/nivel/curso.
-- 10 programas (rango 8–12) repartidos entre `educativo`, `plan_centro`, `actividad` y `otro`, con departamentos vinculados.
+- 10 programas (rango 8–12) repartidos entre `educativo`, `plan_centro`, `actividad` y `otro`, con departamentos vinculados. En el cierre de la fase 2 se amplían a 23 para cumplir «más de veinte planes y programas» (§6.2), y el test pasa a exigir más de 20.
 - 8 páginas editoriales, 6 documentos reutilizables y 8 enlaces externos (9 páginas y 7 documentos tras la fase 2: *Equipos docentes* y el proyecto Erasmus+).
 - 6 PDFs mínimos en `backend/database/seed-files/` que el seed copia a `storage/uploads`.
 
@@ -81,7 +81,7 @@ Cambios **aditivos** sobre la reorganización de Aymen (`backend/`, `frontend/`,
 | §6.4 WCAG | Auditoría axe-core (WCAG 2.1 A/AA) en Vitest de las páginas públicas y del panel; contraste revisado sobre los tokens | `frontend/src/test/axe.ts`, `a11y.test.tsx` |
 | §6.2 Familias · Equipos docentes | Página editorial + entrada de menú (seed, fixture compartido y menú de respaldo) | `DemoContent::paginas()`, `navigation.ts` |
 | §6.2 Familias · Buzón de quejas y sugerencias y El rincón de pensar | Menú renombrado; página `rincon-de-pensar` con el formulario de contacto (tipo `rincon_pensar`) | `/familias/rincon-de-pensar` |
-| §6.2 Inicio · imagen destacada | Foto de portada configurable (`portada_imagen`, `portada_imagen_alt`); mientras el centro no aporte una foto propia sin personas se muestra el sol del logo. La única foto libre del centro (Wikimedia, CC BY-SA 3.0) se usa en Historia con atribución | `HomePage.tsx`, `Figure.tsx`, `public/img/CREDITOS.md` |
+| §6.2 Inicio · imagen destacada | Foto de la fachada actual en la portada, configurable con `portada_imagen` y `portada_imagen_alt`. Historia muestra la placa del XXV aniversario y la foto libre del antiguo edificio (Wikimedia, CC BY-SA 3.0, con atribución). Quiénes somos tiene una galería de instalaciones. Todas las fotos van sin personas (recortadas si aparecía alguien) y sin metadatos | `HomePage.tsx`, `Figure.tsx`, `Gallery.tsx`, `public/img/CREDITOS.md` |
 | §6.2 Inicio · logos de programas y sellos | Sellos con pictograma propio y enlace a su ficha: Erasmus+, eTwinning, Bachillerato Internacional, Plan Digital y FP (los logos oficiales son marcas registradas) | `SealIcon.tsx`, programas `etwinning` y `bachillerato-internacional` |
 | Identidad | Color de acento ámbar `#F7A903` con variantes que cumplen WCAG AA (enlaces `#8d6102`, 5,5:1) | `styles/tokens.css` |
 | §8.2 README con capturas, licencia | Capturas enlazadas, `LICENSE` MIT | `README.md`, `LICENSE` |

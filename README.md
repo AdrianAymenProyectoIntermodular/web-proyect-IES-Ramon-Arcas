@@ -206,6 +206,10 @@ Generadas con datos del seed sobre `http://localhost:8088` (`node docs/capturas/
 |---|---|---|
 | ![Sellos](docs/capturas/inicio-sellos.png) | ![Historia](docs/capturas/historia.png) | ![Rincón de pensar](docs/capturas/familias-rincon-de-pensar.png) |
 
+| Quiénes somos: instalaciones |
+|---|
+| ![Galería de instalaciones](docs/capturas/quienes-somos-instalaciones.png) |
+
 Fotografías: solo instalaciones, sin personas, y con licencia libre o permiso; créditos en [frontend/public/img/CREDITOS.md](frontend/public/img/CREDITOS.md).
 
 ## Git y ramas

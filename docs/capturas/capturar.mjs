@@ -53,6 +53,7 @@ const SHOTS = [
   ['familias-equipos-docentes.png', '/familias/equipos-docentes', DESKTOP],
   ['familias-rincon-de-pensar.png', '/familias/rincon-de-pensar', DESKTOP],
   ['historia.png', '/organizacion/historia', DESKTOP, false, 'main figure'],
+  ['quienes-somos-instalaciones.png', '/organizacion/quienes-somos', DESKTOP, false, 'main section[aria-labelledby^="galeria"]'],
   ['inicio-sellos.png', '/', DESKTOP, false, '#sellos'],
   ['secretaria-cita-previa.png', '/secretaria/cita-previa', DESKTOP],
   ['secretaria-formulario.png', '/secretaria/cita-previa', DESKTOP, false, 'main form'],

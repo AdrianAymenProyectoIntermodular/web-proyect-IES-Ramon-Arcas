@@ -95,3 +95,35 @@ describe('Familias · el rincón de pensar', () => {
     );
   });
 });
+
+describe('Fotografías del centro', () => {
+  it('la portada muestra la fachada actual por defecto', async () => {
+    mockApi({ ...config(), ...eventos });
+    renderRoute('/');
+    expect(await screen.findByRole('img', { name: /Fachada de ladrillo rojo del edificio actual/ })).toHaveAttribute(
+      'src',
+      '/img/portada-fachada.jpg',
+    );
+  });
+
+  it('Historia incluye la placa del XXV aniversario', async () => {
+    mockApi({ ...config(), ...pagina('historia', 'Historia') });
+    renderRoute('/organizacion/historia');
+    expect(await screen.findByRole('img', { name: /Placa metálica/ })).toHaveAttribute('src', '/img/historia-placa-fisac.jpg');
+    expect(screen.getByText(/Placa del XXV aniversario/)).toBeInTheDocument();
+  });
+
+  it('Quiénes somos muestra la galería de instalaciones con texto alternativo', async () => {
+    mockApi({ ...config(), ...pagina('quienes-somos', 'Quiénes somos') });
+    const { container } = renderRoute('/organizacion/quienes-somos');
+    const galeria = (await screen.findByRole('heading', { level: 2, name: 'Nuestras instalaciones' })).closest('section')!;
+    const imgs = within(galeria).getAllByRole('img');
+    expect(imgs.map((i) => i.getAttribute('src'))).toEqual([
+      '/img/instalaciones-atrio.jpg',
+      '/img/instalaciones-patio.jpg',
+      '/img/instalaciones-pistas.jpg',
+    ]);
+    imgs.forEach((img) => expect(img.getAttribute('alt')?.length).toBeGreaterThan(20));
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

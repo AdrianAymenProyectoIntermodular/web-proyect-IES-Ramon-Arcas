@@ -20,3 +20,30 @@
 .credit {
   font-size: var(--fs-xs);
 }
+
+.gallery {
+  margin-top: var(--space-8);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.galleryGrid .figure {
+  margin: 0;
+  max-width: none;
+}
+
+.galleryGrid .image {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}

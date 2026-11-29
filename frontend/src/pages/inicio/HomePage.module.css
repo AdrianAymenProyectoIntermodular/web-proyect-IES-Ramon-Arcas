@@ -141,17 +141,26 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  /* Mantiene a la vista el relieve escultórico del lateral derecho de la fachada */
+  object-position: 85% center;
   border-radius: var(--radius-lg);
   box-shadow: var(--elevation-3);
 }
 
-.sunBadge {
+/* `.heroMedia .sunBadge` gana a `.sun` también dentro de la media query móvil */
+.heroMedia .sunBadge {
   position: absolute;
-  right: calc(var(--space-5) * -1);
+  right: calc(var(--space-4) * -1);
   bottom: calc(var(--space-5) * -1);
-  width: clamp(80px, 22%, 140px);
+  width: clamp(64px, 18%, 112px);
+  padding: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--elevation-2);
+  /* Sobre la foto no se mezcla: el multiply del sol grande oscurecería la imagen */
+  mix-blend-mode: normal;
 }
 
 @media (max-width: 960px) {

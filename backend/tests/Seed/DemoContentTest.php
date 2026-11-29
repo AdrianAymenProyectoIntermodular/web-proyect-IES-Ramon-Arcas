@@ -393,11 +393,12 @@ final class DemoContentTest extends TestCase
 
     // --- Programas ---
 
-    public function testProgramasAreBetweenEightAndTwelve(): void
+    /** §6.2: «Más de veinte planes y programas del centro» (antes 8–12, ampliado en el cierre de la fase 2). */
+    public function testProgramasSonMasDeVeinte(): void
     {
         $programas = DemoContent::programas();
-        $this->assertGreaterThanOrEqual(8, count($programas));
-        $this->assertLessThanOrEqual(12, count($programas));
+        $this->assertGreaterThan(20, count($programas));
+        $this->assertLessThanOrEqual(50, count($programas), 'el hub los carga con limit=50');
     }
 
     public function testProgramasHaveValidCategoriesAndDepartamentos(): void

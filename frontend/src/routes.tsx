@@ -11,7 +11,8 @@ import {
 import { ContactForm } from './components/contact/ContactForm';
 import { SolicitudForm } from './components/secretaria/SolicitudForm';
 import { Figure } from './components/ui/Figure';
-import { FOTO_FACHADA_FISAC_2012 } from './lib/images';
+import { Gallery } from './components/ui/Gallery';
+import { FOTO_FACHADA_FISAC_2012, FOTO_PLACA_FISAC, FOTOS_INSTALACIONES } from './lib/images';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { HomePage } from './pages/inicio/HomePage';
 import {
@@ -50,12 +51,20 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       ...SECTION_INDEXES.map((path) => ({ path, element: <SectionPage path={path} /> })),
-      { path: '/organizacion/quienes-somos', element: <PaginaPage slug="quienes-somos" eyebrow="Organización" /> },
+      {
+        path: '/organizacion/quienes-somos',
+        element: (
+          <PaginaPage slug="quienes-somos" eyebrow="Organización">
+            <Gallery title="Nuestras instalaciones" fotos={FOTOS_INSTALACIONES} />
+          </PaginaPage>
+        ),
+      },
       {
         path: '/organizacion/historia',
         element: (
           <PaginaPage slug="historia" eyebrow="Organización">
             <Figure {...FOTO_FACHADA_FISAC_2012} />
+            <Figure {...FOTO_PLACA_FISAC} />
           </PaginaPage>
         ),
       },
