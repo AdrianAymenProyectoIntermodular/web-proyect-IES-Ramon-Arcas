@@ -36,7 +36,7 @@ La sesión se guarda en cookie httpOnly; el token CSRF vive en memoria (`AdminSe
 `backend/database/seed/DemoContent.php` incorpora:
 
 - 12 noticias con fechas relativas para que el listado pagine.
-- ESO, Bachillerato y 4 ciclos de FP con módulos profesionales (5 tras el cierre de la fase 2: se añade Administración y Finanzas y los ciclos de DAW, GEA y AyF pasan a listar sus módulos oficiales con código).
+- ESO, Bachillerato y 4 ciclos de FP con módulos profesionales. En el cierre de la fase 2 se ajustan a la oferta real del centro: FP Básica de Informática y Comunicaciones, Gestión Administrativa, Administración y Finanzas y DAW, todos con sus módulos oficiales con código.
 - 6 materias optativas y 10 ofertas por enseñanza/nivel/curso.
 - 10 programas (rango 8–12) repartidos entre `educativo`, `plan_centro`, `actividad` y `otro`, con departamentos vinculados. En el cierre de la fase 2 se amplían a 23 para cumplir «más de veinte planes y programas» (§6.2), y el test pasa a exigir más de 20.
 - 8 páginas editoriales, 6 documentos reutilizables y 8 enlaces externos (9 páginas y 7 documentos tras la fase 2: *Equipos docentes* y el proyecto Erasmus+).
@@ -83,6 +83,8 @@ Cambios **aditivos** sobre la reorganización de Aymen (`backend/`, `frontend/`,
 | §6.2 Familias · Buzón de quejas y sugerencias y El rincón de pensar | Menú renombrado; página `rincon-de-pensar` con el formulario de contacto (tipo `rincon_pensar`) | `/familias/rincon-de-pensar` |
 | §6.2 Inicio · imagen destacada | Foto de la fachada actual en la portada, configurable con `portada_imagen` y `portada_imagen_alt`. Historia muestra la placa del XXV aniversario y la foto libre del antiguo edificio (Wikimedia, CC BY-SA 3.0, con atribución). Quiénes somos tiene una galería de instalaciones. Todas las fotos van sin personas (recortadas si aparecía alguien) y sin metadatos | `HomePage.tsx`, `Figure.tsx`, `Gallery.tsx`, `public/img/CREDITOS.md` |
 | §6.2 Inicio · logos de programas y sellos | Sellos con pictograma propio y enlace a su ficha: Erasmus+, eTwinning, Bachillerato Internacional, Plan Digital y FP (los logos oficiales son marcas registradas) | `SealIcon.tsx`, programas `etwinning` y `bachillerato-internacional` |
+| Oferta de FP real del centro | Retirados los ciclos de demostración que el centro no imparte (SMR e Instalaciones Eléctricas y Automáticas) y el departamento de Electricidad: el seed los **archiva** en bases de datos existentes (`DemoContent::retirados()`), no los borra. Nueva FP Básica en Informática y Comunicaciones con sus módulos oficiales (RD 127/2014) | `DemoContent::ensenanzas()`, `bin/seed.php` |
+| Programas: rediseño | Un carrusel por categoría (educativos, planes de centro, actividades) en movimiento continuo y lento (9 s por tarjeta): 1.º y 3.º hacia la izquierda, 2.º hacia la derecha. Pausa con botón, ratón o foco (WCAG 2.2.2); cada programa solo se anuncia una vez (las copias del bucle van con `aria-hidden` + `inert`); con *reducir movimiento*, cinta estática desplazable | `ProgramCarousel.tsx` |
 | Identidad | Color de acento ámbar `#F7A903` con variantes que cumplen WCAG AA (enlaces `#8d6102`, 5,5:1) | `styles/tokens.css` |
 | §8.2 README con capturas, licencia | Capturas enlazadas, `LICENSE` MIT | `README.md`, `LICENSE` |
 | AGENTS.md regla 8 (401/403 y visibilidad) | Tests de integración contra Nginx → PHP → MariaDB y job de CI con `docker compose` | `backend/tests/Integration`, `.github/workflows/ci.yml` |
@@ -121,7 +123,21 @@ Además, el panel muestra a cada rol solo sus secciones y lo lleva a la primera 
 
 ### 9.2 Ciclos de la familia de Administración y Gestión del centro
 
-Los directorios Educaweb y Emagister indican que el IES Ramón Arcas Meca imparte el **CFGM Gestión Administrativa** y el **CFGS Administración y Finanzas**, además de DAW. La web publica sus fichas (`/ensenanzas/gestion-administrativa`, `/ensenanzas/administracion-finanzas`) con los módulos oficiales del real decreto de cada título. Además, el módulo de Secretaría (cita previa, trámites, bandeja con estados) reproduce procesos que se estudian en esos ciclos.
+El IES Ramón Arcas Meca imparte la **FP Básica en Informática y Comunicaciones**, el **CFGM Gestión Administrativa**, el **CFGS Administración y Finanzas** y el **CFGS DAW** (confirmado por el equipo; los directorios Educaweb y Emagister coinciden en los tres últimos). No imparte SMR ni Instalaciones Eléctricas y Automáticas, que estaban en el seed de demostración y se han retirado. La web publica sus fichas (`/ensenanzas/gestion-administrativa`, `/ensenanzas/administracion-finanzas`) con los módulos oficiales del real decreto de cada título. Además, el módulo de Secretaría (cita previa, trámites, bandeja con estados) reproduce procesos que se estudian en esos ciclos.
+
+**FP Básica en Informática y Comunicaciones (RD 127/2014; horas según la ficha oficial de Castilla y León)**
+
+| Código | Módulo | Curso |
+|---|---|---|
+| 3009 | Ciencias aplicadas I | 1.º |
+| 3011 | Comunicación y sociedad I | 1.º |
+| 3015 | Equipos eléctricos y electrónicos | 1.º |
+| 3029 | Montaje y mantenimiento de sistemas y componentes informáticos | 1.º |
+| 3012 | Comunicación y sociedad II | 2.º |
+| 3016 | Instalación y mantenimiento de redes para transmisión de datos | 2.º |
+| 3019 | Ciencias aplicadas II | 2.º |
+| 3030 | Operaciones auxiliares para la configuración y la explotación | 2.º |
+| 3032 | Formación en centros de trabajo | 2.º |
 
 **CFGS Administración y Finanzas (RD 1584/2011)**
 
@@ -171,6 +187,8 @@ Fuentes consultadas:
 - [RD 1631/2009 (GEA)](https://www.boe.es/eli/es/rd/2009/10/30/1631)
 - [RD 686/2010 (DAW)](https://www.boe.es/eli/es/rd/2010/05/20/686)
 - [RD 499/2024](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684)
+- [RD 127/2014 (FP Básica)](https://www.boe.es/eli/es/rd/2014/02/28/127/con/20230722)
+- [Ficha del título básico en Informática y Comunicaciones (Junta de Castilla y León)](https://www.educa.jcyl.es/fp/en/catalogo-ciclos-fp-basica/informatica-comunicaciones.files/1298048-IFC01B.pdf)
 - [Educaweb: ciclos del centro](https://www.educaweb.com/notas-corte/ciclos-formativos-grado-superior/murcia/?c=17483)
 - [Emagister: IES Ramón Arcas Meca](https://www.emagister.com/cursos-ies-ramon-arcas-meca-cen-133178.htm)
 

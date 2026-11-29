@@ -33,7 +33,6 @@ final class DemoContent
             ['filosofia', 'Filosofía', 'Philosophy', 'Fomentamos el pensamiento crítico con debates, dilemas éticos y la participación en olimpiadas de filosofía.'],
             ['economia', 'Economía', 'Economics', 'Acercamos la empresa y el emprendimiento al alumnado de Bachillerato y FP con simulaciones y visitas.'],
             ['informatica', 'Informática y Comunicaciones', 'Computing and Communications', 'Impartimos los ciclos de la familia profesional de Informática, incluido Desarrollo de Aplicaciones Web.'],
-            ['electricidad', 'Electricidad y Electrónica', 'Electricity and Electronics', 'Heredamos la tradición de la antigua Escuela de Maestría Industrial con talleres de instalaciones y automatismos.'],
             ['orientacion', 'Orientación', 'Guidance', 'Acompañamos al alumnado y a las familias en la orientación académica, profesional y personal.'],
         ];
 
@@ -293,6 +292,20 @@ final class DemoContent
                 'orden' => 2,
             ],
             [
+                'slug' => 'fp-basica-informatica-comunicaciones',
+                'tipo' => 'fp',
+                'familia' => 'Informática y Comunicaciones',
+                'titulo_es' => 'FP Básica en Informática y Comunicaciones',
+                'titulo_en' => 'Basic Vocational Training in IT and Communications',
+                'requisitos_es' => 'Tener entre 15 y 17 años, haber cursado 3º de ESO (o excepcionalmente 2º) y contar con la propuesta del equipo docente.',
+                'requisitos_en' => 'Aged 15 to 17, having completed year 3 of ESO (or exceptionally year 2) and recommended by the teaching team.',
+                'duracion_es' => '2 cursos (2.000 horas)',
+                'duracion_en' => '2 years (2,000 hours)',
+                'salidas_es' => 'Montaje y mantenimiento de equipos y redes, operaciones auxiliares informáticas y acceso a ciclos de grado medio.',
+                'salidas_en' => 'Computer and network assembly and maintenance, IT support tasks and access to intermediate vocational training.',
+                'orden' => 3,
+            ],
+            [
                 'slug' => 'desarrollo-aplicaciones-web',
                 'tipo' => 'fp',
                 'familia' => 'Informática y Comunicaciones',
@@ -304,35 +317,7 @@ final class DemoContent
                 'duracion_en' => '2 years (2,000 hours)',
                 'salidas_es' => 'Desarrollo web frontend y backend, administración de sistemas y despliegue de aplicaciones.',
                 'salidas_en' => 'Frontend and backend web development, systems administration and application deployment.',
-                'orden' => 3,
-            ],
-            [
-                'slug' => 'sistemas-microinformaticos-redes',
-                'tipo' => 'fp',
-                'familia' => 'Informática y Comunicaciones',
-                'titulo_es' => 'Sistemas Microinformáticos y Redes',
-                'titulo_en' => 'Microcomputer Systems and Networks',
-                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria o prueba de acceso.',
-                'requisitos_en' => 'Compulsory Secondary Education certificate or access exam.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
-                'salidas_es' => 'Instalación y mantenimiento de equipos, redes locales y soporte técnico.',
-                'salidas_en' => 'Equipment installation and maintenance, local networks and technical support.',
                 'orden' => 4,
-            ],
-            [
-                'slug' => 'instalaciones-electricas-automaticas',
-                'tipo' => 'fp',
-                'familia' => 'Electricidad y Electrónica',
-                'titulo_es' => 'Instalaciones Eléctricas y Automáticas',
-                'titulo_en' => 'Electrical and Automated Installations',
-                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria o prueba de acceso.',
-                'requisitos_en' => 'Compulsory Secondary Education certificate or access exam.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
-                'salidas_es' => 'Montaje y mantenimiento de instalaciones eléctricas, domóticas y automatizadas.',
-                'salidas_en' => 'Assembly and maintenance of electrical, home automation and automated installations.',
-                'orden' => 5,
             ],
             [
                 'slug' => 'gestion-administrativa',
@@ -346,7 +331,7 @@ final class DemoContent
                 'duracion_en' => '2 years (2,000 hours)',
                 'salidas_es' => 'Gestión administrativa en empresas, asesorías y administraciones públicas.',
                 'salidas_en' => 'Administrative management in companies, consultancies and public administrations.',
-                'orden' => 6,
+                'orden' => 5,
             ],
             [
                 'slug' => 'administracion-finanzas',
@@ -360,8 +345,23 @@ final class DemoContent
                 'duracion_en' => '2 years (2,000 hours)',
                 'salidas_es' => 'Administración, contabilidad, finanzas y recursos humanos en empresas, asesorías, entidades financieras y administraciones públicas.',
                 'salidas_en' => 'Administration, accounting, finance and human resources in companies, consultancies, banks and public administrations.',
-                'orden' => 7,
+                'orden' => 6,
             ],
+        ];
+    }
+
+    /**
+     * Contenido de demostración que estuvo en seeds anteriores y ya no
+     * corresponde a la oferta real del centro: el seed lo archiva (no borra)
+     * en bases de datos existentes.
+     *
+     * @return array{ensenanzas:list<string>,departamentos:list<string>}
+     */
+    public static function retirados(): array
+    {
+        return [
+            'ensenanzas' => ['sistemas-microinformaticos-redes', 'instalaciones-electricas-automaticas'],
+            'departamentos' => ['electricidad'],
         ];
     }
 
@@ -374,6 +374,15 @@ final class DemoContent
     public static function modulos(): array
     {
         return [
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3009 Ciencias aplicadas I', 'nombre_en' => '3009 Applied sciences I', 'horas' => 165, 'orden' => 1],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3011 Comunicación y sociedad I', 'nombre_en' => '3011 Communication and society I', 'horas' => 198, 'orden' => 2],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3015 Equipos eléctricos y electrónicos', 'nombre_en' => '3015 Electrical and electronic equipment', 'horas' => 264, 'orden' => 3],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3029 Montaje y mantenimiento de sistemas y componentes informáticos', 'nombre_en' => '3029 Assembly and maintenance of computer systems and components', 'horas' => 297, 'orden' => 4],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3012 Comunicación y sociedad II', 'nombre_en' => '3012 Communication and society II', 'horas' => 175, 'orden' => 5],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3016 Instalación y mantenimiento de redes para transmisión de datos', 'nombre_en' => '3016 Installation and maintenance of data networks', 'horas' => 200, 'orden' => 6],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3019 Ciencias aplicadas II', 'nombre_en' => '3019 Applied sciences II', 'horas' => 150, 'orden' => 7],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3030 Operaciones auxiliares para la configuración y la explotación', 'nombre_en' => '3030 Auxiliary configuration and operation tasks', 'horas' => 200, 'orden' => 8],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3032 Formación en centros de trabajo', 'nombre_en' => '3032 Workplace training', 'horas' => 260, 'orden' => 9],
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0483 Sistemas informáticos', 'nombre_en' => '0483 Computer systems', 'horas' => 160, 'orden' => 1],
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0484 Bases de datos', 'nombre_en' => '0484 Databases', 'horas' => 192, 'orden' => 2],
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0485 Programación', 'nombre_en' => '0485 Programming', 'horas' => 256, 'orden' => 3],
@@ -387,13 +396,6 @@ final class DemoContent
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0617 Formación y orientación laboral', 'nombre_en' => '0617 Vocational training and guidance', 'horas' => 96, 'orden' => 11],
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0618 Empresa e iniciativa emprendedora', 'nombre_en' => '0618 Business and entrepreneurship', 'horas' => 60, 'orden' => 12],
             ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0619 Formación en centros de trabajo', 'nombre_en' => '0619 Workplace training', 'horas' => 400, 'orden' => 13],
-            ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Montaje y mantenimiento de equipos', 'nombre_en' => 'Computer assembly and maintenance', 'horas' => 180, 'orden' => 1],
-            ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Sistemas operativos monopuesto', 'nombre_en' => 'Single-user operating systems', 'horas' => 140, 'orden' => 2],
-            ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Redes locales', 'nombre_en' => 'Local networks', 'horas' => 180, 'orden' => 3],
-            ['ensenanza_slug' => 'sistemas-microinformaticos-redes', 'nombre_es' => 'Servicios de red', 'nombre_en' => 'Network services', 'horas' => 120, 'orden' => 4],
-            ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Instalaciones eléctricas interiores', 'nombre_en' => 'Indoor electrical installations', 'horas' => 220, 'orden' => 1],
-            ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Automatismos industriales', 'nombre_en' => 'Industrial automation', 'horas' => 180, 'orden' => 2],
-            ['ensenanza_slug' => 'instalaciones-electricas-automaticas', 'nombre_es' => 'Instalaciones domóticas', 'nombre_en' => 'Home automation installations', 'horas' => 140, 'orden' => 3],
             ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0437 Comunicación empresarial y atención al cliente', 'nombre_en' => '0437 Business communication and customer service', 'horas' => 160, 'orden' => 1],
             ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0438 Operaciones administrativas de compra-venta', 'nombre_en' => '0438 Purchase and sale administrative operations', 'horas' => 128, 'orden' => 2],
             ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0439 Empresa y Administración', 'nombre_en' => '0439 Business and public administration', 'horas' => 96, 'orden' => 3],
@@ -548,7 +550,7 @@ final class DemoContent
                 'descripcion_es' => 'Formación en empresa alternada con la actividad en el aula.',
                 'descripcion_en' => 'Company training alternating with classroom activity.',
                 'orden' => 5,
-                'departamentos' => ['informatica', 'electricidad', 'economia'],
+                'departamentos' => ['informatica', 'economia'],
             ],
             [
                 'slug' => 'plan-lector',
@@ -612,7 +614,7 @@ final class DemoContent
             ],
             [
                 'slug' => 'radio-escolar',
-                'categoria' => 'otro',
+                'categoria' => 'actividad',
                 'titulo_es' => 'Radio escolar',
                 'titulo_en' => 'School radio',
                 'descripcion_es' => 'Podcast y programas en directo producidos por el alumnado.',

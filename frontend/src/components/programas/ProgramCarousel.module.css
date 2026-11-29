@@ -1,0 +1,162 @@
+.carousel {
+  margin-top: var(--space-8);
+}
+
+.carousel:first-child {
+  margin-top: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.toggle {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle[data-paused] {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+/* Ventana del ancho del contenedor con los bordes difuminados
+   (a sangre con 100vw sumaría el ancho de la barra de scroll y desbordaría) */
+.viewport {
+  overflow: hidden;
+  padding-block: var(--space-3) var(--space-5);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: var(--duracion, 60s) linear infinite;
+}
+
+.toLeft {
+  animation-name: hacia-izquierda;
+}
+
+.toRight {
+  animation-name: hacia-derecha;
+}
+
+/* Pausa: botón, ratón encima o foco dentro (teclado) */
+.viewport[data-paused] .track,
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 var(--space-5) 0 0;
+  list-style: none;
+}
+
+.item {
+  flex: none;
+  width: min(20rem, 78vw);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--elevation-1);
+  color: var(--color-text);
+  text-decoration: none;
+  border-top: 4px solid var(--color-brand);
+  transition: box-shadow var(--duration-short) var(--ease-standard), transform var(--duration-short) var(--ease-standard);
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow: var(--elevation-3);
+  transform: translateY(-3px);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.cardText {
+  margin: 0;
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.more {
+  color: var(--color-brand-ink);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+@keyframes hacia-izquierda {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hacia-derecha {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Sin animaciones: cinta estática desplazable a mano, sin copias ni botón */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .item[data-copia],
+  .toggle {
+    display: none;
+  }
+
+  .item {
+    scroll-snap-align: start;
+  }
+}

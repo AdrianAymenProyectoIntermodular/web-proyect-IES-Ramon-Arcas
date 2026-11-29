@@ -6,9 +6,9 @@ Generadas con el seed de demostración sobre el stack Docker (`http://localhost:
 |---|---|
 | `inicio.png` (README), `inicio-movil.png` (README) | `/` |
 | `noticias-listado.png` (README), `noticia-detalle.png` | `/noticias`, `/noticias/:slug` |
-| `ensenanzas-eso.png`, `ensenanzas-fp.png` | `/ensenanzas/eso`, `/ensenanzas/fp` |
+| `ensenanzas-eso.png`, `ensenanzas-fp.png`, `ensenanzas-fp-basica.png` | `/ensenanzas/eso`, `/ensenanzas/fp`, `/ensenanzas/fp-basica-informatica-comunicaciones` |
 | `ciclo-administracion-finanzas.png` (README) | `/ensenanzas/administracion-finanzas` |
-| `programas.png`, `programa-detalle.png` (README) | `/programas`, `/programas/erasmus-plus` |
+| `programas.png` (README, carruseles), `programa-detalle.png` (README) | `/programas`, `/programas/erasmus-plus` |
 | `familias-documentos.png`, `familias-equipos-docentes.png`, `familias-rincon-de-pensar.png` (README) | `/familias/documentos`, `/familias/equipos-docentes`, `/familias/rincon-de-pensar` |
 | `inicio-sellos.png` (README), `historia.png` (README), `quienes-somos-instalaciones.png` (README) | `/` (sellos), `/organizacion/historia`, `/organizacion/quienes-somos` |
 | `secretaria-cita-previa.png`, `secretaria-formulario.png` (README), `secretaria-cita-previa-movil.png` (README) | `/secretaria/cita-previa` |

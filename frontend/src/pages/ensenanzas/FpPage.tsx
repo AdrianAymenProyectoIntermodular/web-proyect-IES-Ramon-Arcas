@@ -16,7 +16,7 @@ export function FpPage() {
     <>
       <PageHeader title="Formación Profesional" eyebrow="Enseñanzas">
         <p className={styles.lead}>
-          Ciclos formativos de grado medio y superior con formación en empresa y talleres especializados.
+          Ciclos formativos de grado básico, medio y superior con formación en empresa y talleres especializados.
         </p>
       </PageHeader>
       <section className="section">

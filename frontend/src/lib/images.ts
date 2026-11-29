@@ -14,6 +14,7 @@ export interface Foto {
   credit?: FigureCredit;
 }
 
+/** PROVISIONAL: imagen de internet de autoría desconocida; sustituir por una foto propia (ver CREDITOS.md). */
 export const FOTO_PORTADA_FACHADA = {
   src: '/img/portada-fachada.jpg',
   alt: 'Fachada de ladrillo rojo del edificio actual del IES Ramón Arcas Meca en la avenida Juan Carlos I, con el relieve escultórico conservado del edificio de Fisac.',

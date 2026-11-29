@@ -121,7 +121,7 @@ describe('Enseñanzas', () => {
 
   it('agrupa los ciclos de FP por familia', async () => {
     const fp1 = ensenanza({ id: 2, slug: 'daw', tipo: 'fp', familia: 'Informática', titulo_es: 'Desarrollo de Aplicaciones Web', duracion_es: '2 cursos' });
-    const fp2 = ensenanza({ id: 3, slug: 'smr', tipo: 'fp', familia: 'Informática', titulo_es: 'Sistemas Microinformáticos', duracion_es: '2 cursos' });
+    const fp2 = ensenanza({ id: 3, slug: 'fp-basica-informatica-comunicaciones', tipo: 'fp', familia: 'Informática', titulo_es: 'FP Básica en Informática y Comunicaciones', duracion_es: '2 cursos' });
     mockApi({
       ...CONFIG,
       '/api/v1/ensenanzas': { body: { data: [fp1, fp2], meta: { page: 1, limit: 50, total: 2 } } },
@@ -130,7 +130,7 @@ describe('Enseñanzas', () => {
     expect(await h1('Formación Profesional')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { level: 2, name: 'Informática' })).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: /Desarrollo de Aplicaciones Web/ })).toHaveAttribute('href', '/ensenanzas/daw');
-    expect(await screen.findByRole('link', { name: /Sistemas Microinformáticos/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /FP Básica en Informática/ })).toBeInTheDocument();
   });
 
   it('muestra las materias optativas y su oferta por curso', async () => {

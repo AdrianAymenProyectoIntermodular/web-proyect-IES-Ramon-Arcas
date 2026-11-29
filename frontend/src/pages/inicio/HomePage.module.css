@@ -161,6 +161,18 @@
   box-shadow: var(--elevation-2);
   /* Sobre la foto no se mezcla: el multiply del sol grande oscurecería la imagen */
   mix-blend-mode: normal;
+  /* El PNG trae un fondo cuadrado casi blanco: se recorta al círculo */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroMedia .sunBadge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  /* Funde el fondo casi blanco del PNG con el blanco del sello */
+  mix-blend-mode: multiply;
 }
 
 @media (max-width: 960px) {

@@ -421,8 +421,9 @@ final class DemoContentTest extends TestCase
 
     public function testProgramasCoverAllCategories(): void
     {
-        $categorias = array_unique(array_column(DemoContent::programas(), 'categoria'));
-        $this->assertEqualsCanonicalizing(['educativo', 'plan_centro', 'actividad', 'otro'], $categorias);
+        // La página de programas muestra un carrusel por categoría: educativos, planes de centro y actividades.
+        $categorias = array_values(array_unique(array_column(DemoContent::programas(), 'categoria')));
+        $this->assertEqualsCanonicalizing(['educativo', 'plan_centro', 'actividad'], $categorias);
     }
 
     // --- Páginas editoriales ---
@@ -592,5 +593,28 @@ final class DemoContentTest extends TestCase
         $this->assertSame('/contacto?tipo=sugerencia', $urls['Buzón de quejas y sugerencias'] ?? null);
         $this->assertSame('/familias/rincon-de-pensar', $urls['El rincón de pensar'] ?? null);
         $this->assertContains('rincon-de-pensar', array_column(DemoContent::paginas(), 'slug'));
+    }
+
+    /** Oferta real de FP del centro: FP Básica de Informática, GEA, AyF y DAW (sin SMR ni Electricidad). */
+    public function testOfertaFpEsLaDelCentro(): void
+    {
+        $fp = array_column(array_filter(DemoContent::ensenanzas(), fn ($e) => $e['tipo'] === 'fp'), 'slug');
+        $this->assertEqualsCanonicalizing(
+            ['fp-basica-informatica-comunicaciones', 'gestion-administrativa', 'administracion-finanzas', 'desarrollo-aplicaciones-web'],
+            $fp,
+        );
+        $retirados = DemoContent::retirados();
+        foreach ($retirados['ensenanzas'] as $slug) {
+            $this->assertNotContains($slug, array_column(DemoContent::ensenanzas(), 'slug'));
+        }
+        $deps = array_column(DemoContent::departamentos(), 'slug');
+        foreach ($retirados['departamentos'] as $slug) {
+            $this->assertNotContains($slug, $deps);
+        }
+        $codigos = array_map(
+            fn ($m) => substr($m['nombre_es'], 0, 4),
+            array_filter(DemoContent::modulos(), fn ($m) => $m['ensenanza_slug'] === 'fp-basica-informatica-comunicaciones'),
+        );
+        $this->assertSame(['3009', '3011', '3015', '3029', '3012', '3016', '3019', '3030', '3032'], array_values($codigos));
     }
 }

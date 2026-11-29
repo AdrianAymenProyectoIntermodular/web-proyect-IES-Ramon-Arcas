@@ -150,6 +150,16 @@ foreach (DemoContent::ensenanzas() as $e) {
         $e['requisitos_en'], $e['duracion_es'], $e['duracion_en'], $e['salidas_es'], $e['salidas_en'], $e['orden'],
     ]);
 }
+// Oferta que ya no imparte el centro: se archiva (deja de ser pública) sin borrar historial.
+$retirados = DemoContent::retirados();
+$archivar = static function (PDO $pdo, string $tabla, array $slugs): void {
+    if ($slugs === []) {
+        return;
+    }
+    $marks = implode(',', array_fill(0, count($slugs), '?'));
+    $pdo->prepare("UPDATE $tabla SET estado = 'archivado' WHERE slug IN ($marks)")->execute($slugs);
+};
+$archivar($pdo, 'ensenanzas', $retirados['ensenanzas']);
 $ensIds = $pdo->query('SELECT slug, id FROM ensenanzas')->fetchAll(PDO::FETCH_KEY_PAIR);
 
 $modulos = DemoContent::modulos();
@@ -191,6 +201,7 @@ $dep = $pdo->prepare(
 foreach (DemoContent::departamentos() as $d) {
     $dep->execute([$d['slug'], $d['nombre_es'], $d['nombre_en'], $d['presentacion_es'], $d['contacto_publico'], $d['orden']]);
 }
+$archivar($pdo, 'departamentos', $retirados['departamentos']);
 $depIds = $pdo->query('SELECT slug, id FROM departamentos')->fetchAll(PDO::FETCH_KEY_PAIR);
 
 $persona = $pdo->prepare(
