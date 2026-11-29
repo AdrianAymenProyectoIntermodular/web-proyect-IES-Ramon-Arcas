@@ -42,7 +42,7 @@ export function ProgramaPage() {
                 </section>
               )}
               {programa.documento && (
-                <section aria-labelledby="documento-programa">
+                <section aria-labelledby="documento-programa" className={styles.group}>
                   <h2 id="documento-programa" className={styles.groupTitle}>
                     Documentación del programa
                   </h2>
