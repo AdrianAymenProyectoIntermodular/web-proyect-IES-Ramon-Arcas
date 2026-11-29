@@ -1,0 +1,4 @@
+# Binarios: sin conversión de fin de línea (los PDF del seed dependen de offsets exactos)
+*.pdf binary
+*.png binary
+*.jpg binary

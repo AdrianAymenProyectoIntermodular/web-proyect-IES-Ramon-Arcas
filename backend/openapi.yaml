@@ -24,6 +24,8 @@ tags:
   - name: Documentos
   - name: Servicios
   - name: Contacto
+  - name: Secretaria
+  - name: SEO
   - name: Admin
 paths:
   /health:
@@ -39,6 +41,19 @@ paths:
                 $ref: '#/components/schemas/Health'
         '503':
           description: BD no disponible
+  /sitemap.xml:
+    get:
+      tags: [SEO]
+      summary: Mapa del sitio generado desde la BD
+      description: >-
+        Rutas del menú principal y fichas publicadas (noticias, programas,
+        enseñanzas, departamentos, órganos). Nunca incluye borradores ni archivados.
+      responses:
+        '200':
+          description: XML sitemaps.org 0.9
+          content:
+            application/xml:
+              schema: { type: string }
   /api/v1/health:
     get:
       tags: [Salud]
@@ -627,6 +642,28 @@ paths:
         '429':
           $ref: '#/components/responses/Error'
 
+  /api/v1/solicitudes-secretaria:
+    post:
+      tags: [Secretaria]
+      summary: Solicitud de cita previa o trámite (público, con rate limit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitudCreate'
+      responses:
+        '201':
+          description: Acuse mínimo (no devuelve los datos enviados)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactoRecibo'
+        '422':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+
   # --- Admin CRUD (patrón común documentado por recurso) ---
   /api/v1/admin/noticias:
     get:
@@ -1004,6 +1041,27 @@ paths:
           description: Archivado
 
   /api/v1/admin/programas/{id}/departamentos:
+    get:
+      tags: [Admin]
+      summary: IDs de departamentos vinculados
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { type: integer }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
     put:
       tags: [Admin]
       summary: Sincroniza N:M programa-departamento
@@ -1524,6 +1582,81 @@ paths:
                 properties:
                   ok: { type: boolean }
 
+  /api/v1/admin/solicitudes-secretaria:
+    get:
+      tags: [Admin, Secretaria]
+      summary: Listado de solicitudes (roles admin y secretaria)
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - name: estado
+          in: query
+          schema: { type: string, enum: [pendiente, en_curso, finalizado] }
+        - name: tipo
+          in: query
+          schema: { type: string, enum: [cita_previa, matricula, certificado, titulo, otro] }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [id, created_at, fecha_preferida, estado, tipo] }
+        - name: direction
+          in: query
+          schema: { type: string, enum: [asc, desc] }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Colección paginada de Solicitud
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Solicitud'
+                  meta:
+                    type: object
+                    properties:
+                      page: { type: integer }
+                      limit: { type: integer }
+                      total: { type: integer }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+
+  /api/v1/admin/solicitudes-secretaria/{id}:
+    patch:
+      tags: [Admin, Secretaria]
+      summary: Tramitar (estado y/o notas internas); registra quién la atendió
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitudPatch'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '422':
+          $ref: '#/components/responses/Error'
+
 components:
   securitySchemes:
     cookieAuth:
@@ -1695,11 +1828,22 @@ components:
         titulo_en: { type: string, nullable: true }
         descripcion_es: { type: string, nullable: true }
         descripcion_en: { type: string, nullable: true }
-        documento_id: { type: integer, nullable: true }
+        documento_id: { type: integer, nullable: true, description: 'Legado: archivo suelto' }
+        documento_ref_id: { type: integer, nullable: true, description: 'Documento reutilizable (tabla documentos)' }
         imagen_id: { type: integer, nullable: true }
         estado: { $ref: '#/components/schemas/EstadoEditorial' }
         publicado_en: { type: string, format: date-time, nullable: true }
         orden: { type: integer }
+        documento:
+          description: Solo en el detalle público; null si no hay o no está publicado
+          nullable: true
+          type: object
+          properties:
+            id: { type: integer }
+            titulo_es: { type: string }
+            titulo_en: { type: string, nullable: true }
+            url_descarga: { type: string }
+            archivo_mime: { type: string }
         departamentos:
           type: array
           items:
@@ -1720,6 +1864,7 @@ components:
         descripcion_es: { type: string }
         descripcion_en: { type: string }
         documento_id: { type: integer, nullable: true }
+        documento_ref_id: { type: integer, nullable: true }
         imagen_id: { type: integer, nullable: true }
         estado: { $ref: '#/components/schemas/EstadoEditorial' }
         publicado_en: { type: string, format: date-time, nullable: true }
@@ -1779,6 +1924,40 @@ components:
       required: [estado]
       properties:
         estado: { type: string, enum: [pendiente, en_curso, finalizado] }
+    SolicitudCreate:
+      type: object
+      required: [nombre, email, tipo, mensaje, consentimiento_privacidad]
+      properties:
+        tipo: { type: string, enum: [cita_previa, matricula, certificado, titulo, otro] }
+        nombre: { type: string, maxLength: 160 }
+        email: { type: string, format: email, maxLength: 190 }
+        telefono: { type: string, maxLength: 30 }
+        fecha_preferida: { type: string, format: date, description: 'Hoy o posterior' }
+        franja: { type: string, enum: [manana, tarde] }
+        mensaje: { type: string, maxLength: 5000 }
+        consentimiento_privacidad: { type: boolean }
+    Solicitud:
+      type: object
+      properties:
+        id: { type: integer }
+        tipo: { type: string, enum: [cita_previa, matricula, certificado, titulo, otro] }
+        nombre: { type: string }
+        email: { type: string }
+        telefono: { type: string, nullable: true }
+        fecha_preferida: { type: string, format: date, nullable: true }
+        franja: { type: string, enum: [manana, tarde], nullable: true }
+        mensaje: { type: string }
+        consentimiento_privacidad: { type: boolean }
+        estado: { type: string, enum: [pendiente, en_curso, finalizado] }
+        notas_internas: { type: string, nullable: true }
+        atendido_por: { type: integer, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SolicitudPatch:
+      type: object
+      properties:
+        estado: { type: string, enum: [pendiente, en_curso, finalizado] }
+        notas_internas: { type: string, maxLength: 5000, nullable: true }
   responses:
     Error:
       description: Error

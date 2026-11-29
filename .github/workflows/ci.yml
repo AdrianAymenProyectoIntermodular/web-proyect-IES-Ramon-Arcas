@@ -36,3 +36,18 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Stack real (Nginx + PHP-FPM + MariaDB): permisos 401/403, CSRF, visibilidad
+  # pública y flujos panel → API pública. No usa mocks.
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T php composer install --no-interaction --prefer-dist
+      - run: docker compose exec -T php php bin/migrate.php
+      - run: docker compose exec -T php php bin/seed.php
+      - run: docker compose exec -T php vendor/bin/phpunit --group integration --fail-on-skipped
+      - if: failure()
+        run: docker compose logs
