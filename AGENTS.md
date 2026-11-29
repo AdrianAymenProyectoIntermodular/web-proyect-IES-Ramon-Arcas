@@ -23,7 +23,7 @@ Memoria (Proyecto 2), entregas E1–E4, reparto con el compañero, fuentes de la
 
 - El centro está en **Lorca** (Murcia), no en Totana.
 - Personas, eventos y fichas de departamentos son **ficticios**; solo la historia del centro es real.
-- Identidad: blanco + `#ff6900`; texto sobre naranja en `#1a1a1a` y enlaces naranjas en `#b34700` (contraste WCAG AA). Logos en `frontend/public/brand/`.
+- Identidad: blanco + ámbar `#F7A903`; texto sobre ámbar en `#1a1a1a` y enlaces de marca en `#8d6102` (contraste WCAG AA). Logos en `frontend/public/brand/`.
 - Tokens en `frontend/src/styles/tokens.css`; reutilizar los componentes de `frontend/src/components/` antes de crear otros.
 
 ## Arranque rápido

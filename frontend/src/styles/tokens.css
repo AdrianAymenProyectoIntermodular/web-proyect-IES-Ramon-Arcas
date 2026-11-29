@@ -1,16 +1,17 @@
 /*
  * Sistema de diseño IES Ramón Arcas Meca.
- * Marca: blanco + naranja #ff6900. Contrastes WCAG AA:
- * - naranja sobre blanco 2.9:1 -> texto/enlaces naranjas usan --color-brand-ink (5.5:1);
- * - blanco sobre naranja 2.9:1 -> sobre superficies naranjas el texto es --color-on-brand (5.7:1).
- * El naranja puro queda para superficies, iconos, subrayados y foco.
+ * Marca: blanco + ámbar #F7A903 (tono del sol del logo). Contrastes WCAG AA:
+ * - ámbar sobre blanco 2.0:1 -> texto/enlaces de marca usan --color-brand-ink (5.5:1 sobre blanco,
+ *   5.1:1 sobre --color-brand-soft);
+ * - blanco sobre ámbar 2.0:1 -> sobre superficies ámbar el texto es --color-on-brand (8.8:1).
+ * El ámbar puro queda para superficies, iconos, subrayados y foco.
  */
 :root {
-  --color-brand: #ff6900;
-  --color-brand-strong: #e55e00;
-  --color-brand-ink: #b34700;
-  --color-brand-soft: #fff1e6;
-  --color-brand-tint: #ffe0c7;
+  --color-brand: #f7a903;
+  --color-brand-strong: #de9803;
+  --color-brand-ink: #8d6102;
+  --color-brand-soft: #fff7e5;
+  --color-brand-tint: #ffebc2;
 
   --color-bg: #ffffff;
   --color-surface: #ffffff;

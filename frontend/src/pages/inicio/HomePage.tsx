@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Link } from 'react-router';
 import { Logo } from '../../components/brand/Logo';
+import { SealIcon, type SealKind } from '../../components/brand/SealIcon';
 import { EventPanel } from '../../components/events/EventPanel';
 import { Reveal, SplitText } from '../../components/ui/Reveal';
 import { useConfig } from '../../context/ConfigContext';
@@ -14,15 +15,29 @@ const QUICK_LINKS = [
   { to: '/secretaria', title: 'Secretaría', text: 'Cita previa, matrícula y certificados.' },
 ] as const;
 
-const SEALS = ['Erasmus+', 'eTwinning', 'Plan Digital', 'Formación Profesional'] as const;
+const SEALS: ReadonlyArray<{ nombre: string; to: string; icono: SealKind }> = [
+  { nombre: 'Erasmus+', to: '/programas/erasmus-plus', icono: 'erasmus' },
+  { nombre: 'eTwinning', to: '/programas/etwinning', icono: 'etwinning' },
+  { nombre: 'Bachillerato Internacional', to: '/programas/bachillerato-internacional', icono: 'bi' },
+  { nombre: 'Plan Digital', to: '/programas/plan-digital', icono: 'digital' },
+  { nombre: 'Formación Profesional', to: '/ensenanzas/fp', icono: 'fp' },
+];
 
-function HeroSun() {
+/** Solo rutas propias o https: la URL sale de configuración editable. */
+const isSafeImageUrl = (url: string | undefined): url is string =>
+  typeof url === 'string' && (/^\/(?!\/)/.test(url) || /^https:\/\//i.test(url));
+
+function HeroSun({ small = false }: { small?: boolean }) {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const rotate = useTransform(scrollY, [0, 800], [0, 120]);
   const scale = useTransform(scrollY, [0, 800], [1, 0.85]);
   return (
-    <motion.div className={styles.sun} style={reduce ? undefined : { rotate, scale }} aria-hidden="true">
+    <motion.div
+      className={small ? `${styles.sun} ${styles.sunBadge}` : styles.sun}
+      style={reduce ? undefined : { rotate, scale }}
+      aria-hidden="true"
+    >
       <Logo variant="icon" alt="" />
     </motion.div>
   );
@@ -30,7 +45,8 @@ function HeroSun() {
 
 export function HomePage() {
   useDocumentTitle();
-  const { nombre_centro, localizacion } = useConfig();
+  const { nombre_centro, localizacion, portada_imagen, portada_imagen_alt } = useConfig();
+  const portada = isSafeImageUrl(portada_imagen) ? portada_imagen : null;
 
   return (
     <>
@@ -55,7 +71,21 @@ export function HomePage() {
               </div>
             </Reveal>
           </div>
-          <HeroSun />
+          {portada ? (
+            <div className={styles.heroMedia}>
+              <img
+                className={styles.heroImage}
+                src={portada}
+                alt={portada_imagen_alt || `Instalaciones del ${nombre_centro ?? 'centro'}`}
+                width={960}
+                height={640}
+                fetchPriority="high"
+              />
+              <HeroSun small />
+            </div>
+          ) : (
+            <HeroSun />
+          )}
         </div>
       </section>
 
@@ -101,8 +131,11 @@ export function HomePage() {
           </Reveal>
           <ul className={styles.seals}>
             {SEALS.map((seal, i) => (
-              <Reveal as="li" key={seal} delay={i * 0.06} className={styles.seal}>
-                {seal}
+              <Reveal as="li" key={seal.to} delay={i * 0.06}>
+                <Link to={seal.to} className={styles.seal}>
+                  <SealIcon kind={seal.icono} className={styles.sealIcon} />
+                  <span>{seal.nombre}</span>
+                </Link>
               </Reveal>
             ))}
           </ul>

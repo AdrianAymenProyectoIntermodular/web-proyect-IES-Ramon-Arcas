@@ -30,10 +30,10 @@ Las fases 1–4 de la memoria (§5.14) son de la **intranet**. La web usa su pro
 ## Decisiones del frontend (E2)
 
 - **Stack:** React 19 + TypeScript (strict) + Vite + React Router; animaciones con `motion` respetando `prefers-reduced-motion`; Markdown con `react-markdown` sin HTML crudo.
-- **Identidad:** blanco + naranja corporativo `#ff6900`, estilo Material (elevaciones, radios, foco visible). El texto sobre naranja es oscuro (`#1a1a1a`, 5.7:1) y los enlaces naranjas usan `#b34700` (5.5:1): blanco sobre `#ff6900` no cumple WCAG AA (2.9:1).
+- **Identidad:** blanco + ámbar `#F7A903` (el tono del sol del logo; hasta la fase 2 era el naranja `#ff6900`), estilo Material (elevaciones, radios, foco visible). El texto sobre ámbar es oscuro (`#1a1a1a`, 8.8:1) y los enlaces de marca usan `#8d6102` (5.5:1): blanco sobre `#F7A903` no cumple WCAG AA (2.0:1).
 - **Logos** (`frontend/public/brand/`): `logo-horizontal.png` en cabecera de escritorio, `logo-icon.png` en móvil y favicon, `logo-stacked.png` en el pie.
 - **Sin Google Fonts** (RGPD): pila de fuentes del sistema.
-- **Animaciones** inspiradas en [um.es](https://www.um.es/): títulos con tipografía cinética por palabras, aparición al hacer scroll, sol del logo que gira con el scroll, tarjetas que se rellenan de naranja.
+- **Animaciones** inspiradas en [um.es](https://www.um.es/): títulos con tipografía cinética por palabras, aparición al hacer scroll, sol del logo que gira con el scroll, tarjetas que se rellenan del color de marca.
 - **Datos:** todo sale de la API pública. Si `GET /menus/principal` falla, el menú usa `FALLBACK_NAVIGATION`, que un fixture compartido (`shared/fixtures/menu-principal.json`) mantiene idéntico al seed en PHPUnit y Vitest.
 - **Rutas pendientes:** cada sección del menú aún sin implementar está en `PENDING_SECTIONS` (`frontend/src/routes.tsx`) y muestra «en preparación», así ningún enlace del menú da 404.
 

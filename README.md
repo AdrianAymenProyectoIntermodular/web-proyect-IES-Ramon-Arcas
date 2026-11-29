@@ -202,6 +202,12 @@ Generadas con datos del seed sobre `http://localhost:8088` (`node docs/capturas/
 |---|---|---|
 | ![Panel de programas](docs/capturas/panel-programas.png) | ![Panel de solicitudes](docs/capturas/panel-solicitudes.png) | ![Noticias](docs/capturas/noticias-listado.png) |
 
+| Sellos de la portada | Historia (foto libre con atribución) | El rincón de pensar |
+|---|---|---|
+| ![Sellos](docs/capturas/inicio-sellos.png) | ![Historia](docs/capturas/historia.png) | ![Rincón de pensar](docs/capturas/familias-rincon-de-pensar.png) |
+
+Fotografías: solo instalaciones, sin personas, y con licencia libre o permiso; créditos en [frontend/public/img/CREDITOS.md](frontend/public/img/CREDITOS.md).
+
 ## Git y ramas
 
 Repositorio: [AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas](https://github.com/AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas).

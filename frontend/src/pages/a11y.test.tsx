@@ -6,7 +6,7 @@ import { CONFIG_FIXTURE, mockApi, renderRoute, type MockReply } from '../test/ut
 /**
  * Revisión WCAG 2.1 A/AA automatizada (axe-core) de las páginas principales.
  * Cubre estructura, nombres accesibles, formularios y ARIA; el contraste se
- * verificó a mano sobre los tokens (texto oscuro sobre naranja, enlaces #b34700).
+ * verificó a mano sobre los tokens (texto oscuro sobre naranja, enlaces #8d6102).
  */
 const CONFIG: Record<string, MockReply> = { '/api/v1/configuracion': { body: { data: CONFIG_FIXTURE } } };
 const h1 = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name });

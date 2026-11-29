@@ -43,7 +43,8 @@ export const FALLBACK_NAVIGATION: NavItem[] = [
     leaf('Atención a familias', '/familias/atencion'),
     leaf('Tutoriales de plataformas', '/familias/tutoriales'),
     leaf('Guía de convivencia', '/familias/convivencia'),
-    leaf('Buzón de sugerencias', '/contacto?tipo=sugerencia'),
+    leaf('Buzón de quejas y sugerencias', '/contacto?tipo=sugerencia'),
+    leaf('El rincón de pensar', '/familias/rincon-de-pensar'),
   ]),
   item('Enseñanzas', '/ensenanzas', [
     leaf('ESO', '/ensenanzas/eso'),

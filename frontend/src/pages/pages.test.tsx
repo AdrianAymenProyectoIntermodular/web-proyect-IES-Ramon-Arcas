@@ -308,6 +308,7 @@ describe('Enrutado', () => {
       '/familias/atencion',
       '/familias/tutoriales',
       '/familias/convivencia',
+      '/familias/rincon-de-pensar',
       '/ensenanzas/eso',
       '/ensenanzas/bachillerato',
       '/ensenanzas/fp',

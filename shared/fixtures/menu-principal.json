@@ -97,9 +97,14 @@
                 "url": "/familias/convivencia"
             },
             {
-                "titulo_es": "Buzón de sugerencias",
-                "titulo_en": "Suggestions box",
+                "titulo_es": "Buzón de quejas y sugerencias",
+                "titulo_en": "Complaints and suggestions box",
                 "url": "/contacto?tipo=sugerencia"
+            },
+            {
+                "titulo_es": "El rincón de pensar",
+                "titulo_en": "Thinking corner",
+                "url": "/familias/rincon-de-pensar"
             }
         ]
     },

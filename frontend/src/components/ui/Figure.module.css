@@ -1,0 +1,22 @@
+.figure {
+  max-width: 48rem;
+  margin: var(--space-7) 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+}
+
+.caption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.credit {
+  font-size: var(--fs-xs);
+}

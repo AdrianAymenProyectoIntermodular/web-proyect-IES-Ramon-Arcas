@@ -231,7 +231,8 @@ final class DemoContent
                 $item('Atención a familias', 'Family support', '/familias/atencion'),
                 $item('Tutoriales de plataformas', 'Platform tutorials', '/familias/tutoriales'),
                 $item('Guía de convivencia', 'Coexistence guide', '/familias/convivencia'),
-                $item('Buzón de sugerencias', 'Suggestions box', '/contacto?tipo=sugerencia'),
+                $item('Buzón de quejas y sugerencias', 'Complaints and suggestions box', '/contacto?tipo=sugerencia'),
+                $item('El rincón de pensar', 'Thinking corner', '/familias/rincon-de-pensar'),
             ]],
             $item('Enseñanzas', 'Studies', '/ensenanzas') + ['children' => [
                 $item('ESO', 'Secondary education', '/ensenanzas/eso'),
@@ -510,13 +511,33 @@ final class DemoContent
                 'documento' => 'Proyecto Erasmus+ 2026/2027',
             ],
             [
+                'slug' => 'etwinning',
+                'categoria' => 'educativo',
+                'titulo_es' => 'eTwinning',
+                'titulo_en' => 'eTwinning',
+                'descripcion_es' => 'Proyectos colaborativos en línea con centros educativos de otros países europeos.',
+                'descripcion_en' => 'Online collaborative projects with schools in other European countries.',
+                'orden' => 2,
+                'departamentos' => ['ingles', 'tecnologia'],
+            ],
+            [
+                'slug' => 'bachillerato-internacional',
+                'categoria' => 'educativo',
+                'titulo_es' => 'Bachillerato Internacional',
+                'titulo_en' => 'International Baccalaureate',
+                'descripcion_es' => 'Programa del Diploma con currículo internacional, evaluación externa y enfoque en la investigación y el pensamiento crítico.',
+                'descripcion_en' => 'Diploma Programme with an international curriculum, external assessment and a focus on inquiry and critical thinking.',
+                'orden' => 3,
+                'departamentos' => ['filosofia', 'ingles'],
+            ],
+            [
                 'slug' => 'seccion-bilingue',
                 'categoria' => 'educativo',
                 'titulo_es' => 'Sección bilingüe',
                 'titulo_en' => 'Bilingual section',
                 'descripcion_es' => 'Materias impartidas en inglés con auxiliares de conversación.',
                 'descripcion_en' => 'Subjects taught in English with conversation assistants.',
-                'orden' => 2,
+                'orden' => 4,
                 'departamentos' => ['ingles', 'geografia-historia'],
             ],
             [
@@ -526,7 +547,7 @@ final class DemoContent
                 'titulo_en' => 'Dual vocational training',
                 'descripcion_es' => 'Formación en empresa alternada con la actividad en el aula.',
                 'descripcion_en' => 'Company training alternating with classroom activity.',
-                'orden' => 3,
+                'orden' => 5,
                 'departamentos' => ['informatica', 'electricidad', 'economia'],
             ],
             [
@@ -536,7 +557,7 @@ final class DemoContent
                 'titulo_en' => 'Reading plan',
                 'descripcion_es' => 'Club de lectura, apadrinamiento lector y dinamización de la biblioteca.',
                 'descripcion_en' => 'Reading club, reading buddies and library activities.',
-                'orden' => 4,
+                'orden' => 6,
                 'departamentos' => ['lengua'],
             ],
             [
@@ -546,7 +567,7 @@ final class DemoContent
                 'titulo_en' => 'Digital school plan',
                 'descripcion_es' => 'Competencia digital, uso seguro de la red y aula virtual.',
                 'descripcion_en' => 'Digital competence, safe internet use and virtual classroom.',
-                'orden' => 5,
+                'orden' => 7,
                 'departamentos' => ['informatica', 'tecnologia'],
             ],
             [
@@ -556,7 +577,7 @@ final class DemoContent
                 'titulo_en' => 'Sustainable school',
                 'descripcion_es' => 'Reciclaje, eficiencia energética y movilidad sostenible.',
                 'descripcion_en' => 'Recycling, energy efficiency and sustainable mobility.',
-                'orden' => 6,
+                'orden' => 8,
                 'departamentos' => ['biologia-geologia', 'fisica-quimica'],
             ],
             [
@@ -566,7 +587,7 @@ final class DemoContent
                 'titulo_en' => 'Positive coexistence',
                 'descripcion_es' => 'Mediación entre iguales, tutoría entre compañeros y aula de convivencia.',
                 'descripcion_en' => 'Peer mediation, peer tutoring and coexistence classroom.',
-                'orden' => 7,
+                'orden' => 9,
                 'departamentos' => ['orientacion', 'filosofia'],
             ],
             [
@@ -576,7 +597,7 @@ final class DemoContent
                 'titulo_en' => 'School garden',
                 'descripcion_es' => 'Cultivo ecológico, compostaje y talleres con las familias.',
                 'descripcion_en' => 'Organic growing, composting and workshops with families.',
-                'orden' => 8,
+                'orden' => 10,
                 'departamentos' => ['biologia-geologia'],
             ],
             [
@@ -586,7 +607,7 @@ final class DemoContent
                 'titulo_en' => 'Science olympiads',
                 'descripcion_es' => 'Preparación y participación en olimpiadas de matemáticas, física y química.',
                 'descripcion_en' => 'Preparation and participation in mathematics, physics and chemistry olympiads.',
-                'orden' => 9,
+                'orden' => 11,
                 'departamentos' => ['matematicas', 'fisica-quimica'],
             ],
             [
@@ -596,7 +617,7 @@ final class DemoContent
                 'titulo_en' => 'School radio',
                 'descripcion_es' => 'Podcast y programas en directo producidos por el alumnado.',
                 'descripcion_en' => 'Podcasts and live shows produced by students.',
-                'orden' => 10,
+                'orden' => 12,
                 'departamentos' => ['lengua', 'musica'],
             ],
         ];
@@ -754,6 +775,16 @@ final class DemoContent
                     "## Qué es el equipo docente\n\nCada grupo tiene un equipo docente formado por todo el profesorado que le imparte clase, coordinado por el tutor o la tutora. Se reúne en las sesiones de evaluación y siempre que la marcha del grupo lo requiera.",
                     "## Cómo contactar\n\nLa composición de cada equipo se comunica a las familias al inicio de curso por la plataforma corporativa. Para hablar con un profesor o profesora concreto, solicita tutoría a través del tutor o tutora del grupo.",
                     "## Coordinación con las familias\n\nEl equipo docente acuerda las medidas de refuerzo y los planes de recuperación, y el tutor o la tutora informa a las familias tras cada evaluación.",
+                ],
+            ],
+            [
+                'slug' => 'rincon-de-pensar',
+                'titulo_es' => 'El rincón de pensar',
+                'titulo_en' => 'Thinking corner',
+                'bloques' => [
+                    "## Qué es\n\nEl rincón de pensar es un espacio para que alumnado y familias compartan reflexiones, inquietudes o propuestas sobre la convivencia en el centro, sin que tenga que ser una queja formal.",
+                    "## Cómo funciona\n\nEscribe tu reflexión en el formulario de esta página. La recibe el equipo de convivencia, que la trata de forma confidencial y, si dejas tu correo, te responde.",
+                    "## Confidencialidad\n\nTus datos solo se usan para responderte. Si se trata de una situación urgente o de acoso, comunícalo también al tutor o tutora o a jefatura de estudios.",
                 ],
             ],
             [

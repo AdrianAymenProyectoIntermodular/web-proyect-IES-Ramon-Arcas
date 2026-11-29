@@ -571,4 +571,25 @@ final class DemoContentTest extends TestCase
         $this->assertContains('0441 Técnica contable', $porCiclo['gestion-administrativa']);
         $this->assertContains('0654 Contabilidad y fiscalidad', $porCiclo['administracion-finanzas']);
     }
+
+    /** §6.2 Inicio: cada sello de la portada enlaza a una ficha de programa existente. */
+    public function testSellosDePortadaTienenPrograma(): void
+    {
+        $slugs = array_column(DemoContent::programas(), 'slug');
+        foreach (['erasmus-plus', 'etwinning', 'bachillerato-internacional', 'plan-digital'] as $slug) {
+            $this->assertContains($slug, $slugs);
+        }
+        $ordenes = array_column(DemoContent::programas(), 'orden');
+        $this->assertSame($ordenes, array_values(array_unique($ordenes)), 'orden sin duplicados');
+    }
+
+    /** §6.2 Familias: buzón de quejas y sugerencias y rincón de pensar en el menú. */
+    public function testFamiliasIncluyeBuzonYRinconDePensar(): void
+    {
+        $familias = array_values(array_filter(DemoContent::menuPrincipal(), fn ($i) => $i['url'] === '/familias'))[0];
+        $urls = array_column($familias['children'], 'url', 'titulo_es');
+        $this->assertSame('/contacto?tipo=sugerencia', $urls['Buzón de quejas y sugerencias'] ?? null);
+        $this->assertSame('/familias/rincon-de-pensar', $urls['El rincón de pensar'] ?? null);
+        $this->assertContains('rincon-de-pensar', array_column(DemoContent::paginas(), 'slug'));
+    }
 }

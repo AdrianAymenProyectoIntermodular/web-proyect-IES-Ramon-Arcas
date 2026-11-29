@@ -80,6 +80,10 @@ Cambios **aditivos** sobre la reorganización de Aymen (`backend/`, `frontend/`,
 | §6.4 `sitemap.xml` | Generado desde la BD: rutas del menú + fichas publicadas; `robots.txt` lo anuncia | `SitemapController`, `infra/nginx/default.conf` |
 | §6.4 WCAG | Auditoría axe-core (WCAG 2.1 A/AA) en Vitest de las páginas públicas y del panel; contraste revisado sobre los tokens | `frontend/src/test/axe.ts`, `a11y.test.tsx` |
 | §6.2 Familias · Equipos docentes | Página editorial + entrada de menú (seed, fixture compartido y menú de respaldo) | `DemoContent::paginas()`, `navigation.ts` |
+| §6.2 Familias · Buzón de quejas y sugerencias y El rincón de pensar | Menú renombrado; página `rincon-de-pensar` con el formulario de contacto (tipo `rincon_pensar`) | `/familias/rincon-de-pensar` |
+| §6.2 Inicio · imagen destacada | Foto de portada configurable (`portada_imagen`, `portada_imagen_alt`); mientras el centro no aporte una foto propia sin personas se muestra el sol del logo. La única foto libre del centro (Wikimedia, CC BY-SA 3.0) se usa en Historia con atribución | `HomePage.tsx`, `Figure.tsx`, `public/img/CREDITOS.md` |
+| §6.2 Inicio · logos de programas y sellos | Sellos con pictograma propio y enlace a su ficha: Erasmus+, eTwinning, Bachillerato Internacional, Plan Digital y FP (los logos oficiales son marcas registradas) | `SealIcon.tsx`, programas `etwinning` y `bachillerato-internacional` |
+| Identidad | Color de acento ámbar `#F7A903` con variantes que cumplen WCAG AA (enlaces `#8d6102`, 5,5:1) | `styles/tokens.css` |
 | §8.2 README con capturas, licencia | Capturas enlazadas, `LICENSE` MIT | `README.md`, `LICENSE` |
 | AGENTS.md regla 8 (401/403 y visibilidad) | Tests de integración contra Nginx → PHP → MariaDB y job de CI con `docker compose` | `backend/tests/Integration`, `.github/workflows/ci.yml` |
 | AGENTS.md regla 4 (OpenAPI al día) | Test de contrato: cada ruta está en `openapi.yaml` y viceversa (133 operaciones) | `backend/tests/Contract` |

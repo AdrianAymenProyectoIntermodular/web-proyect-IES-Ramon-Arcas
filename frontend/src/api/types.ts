@@ -17,7 +17,10 @@ export type Configuracion = Partial<
     | 'email_contacto'
     | 'telefono'
     | 'intranet_url'
-    | 'horario_general',
+    | 'horario_general'
+    /** Foto actual del centro para la portada (sin personas) y su texto alternativo. */
+    | 'portada_imagen'
+    | 'portada_imagen_alt',
     string
   >
 >;
