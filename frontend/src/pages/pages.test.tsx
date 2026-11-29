@@ -304,6 +304,7 @@ describe('Enrutado', () => {
       '/organizacion/calendario',
       '/familias/documentos',
       '/familias/criterios-evaluacion',
+      '/familias/equipos-docentes',
       '/familias/atencion',
       '/familias/tutoriales',
       '/familias/convivencia',

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { ApiError } from '../../api/client';
 import { useAdminSession } from '../context/AdminSessionContext';
+import { adminHome } from '../sections';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import styles from '../admin.module.css';
 
@@ -18,25 +19,26 @@ function loginErrorMessage(error: unknown): string {
 
 export function AdminLoginPage() {
   useDocumentTitle('Acceso al panel');
-  const { status, signIn } = useAdminSession();
+  const { status, session, signIn } = useAdminSession();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? '/admin/noticias';
+  const from = (location.state as { from?: string } | null)?.from;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
 
-  if (status === 'authenticated') return <Navigate to="/admin/noticias" replace />;
+  if (status === 'authenticated' && session) return <Navigate to={adminHome(session.user.rol)} replace />;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     setSending(true);
     try {
-      await signIn(email.trim(), password);
-      navigate(from, { replace: true });
+      const data = await signIn(email.trim(), password);
+      // Cada rol entra en su primera sección (secretaría no ve noticias).
+      navigate(from ?? adminHome(data.user.rol), { replace: true });
     } catch (cause) {
       setError(loginErrorMessage(cause));
     } finally {
@@ -49,7 +51,7 @@ export function AdminLoginPage() {
       <div className={styles.loginCard}>
         <span className="eyebrow">Panel del centro</span>
         <h1>Acceso al panel</h1>
-        <p>Gestión de noticias y documentos del sitio público.</p>
+        <p>Gestión de noticias, programas, documentos y solicitudes de secretaría del sitio público.</p>
         {error && (
           <p className={`${styles.message} ${styles.messageError}`} role="alert">
             {error}

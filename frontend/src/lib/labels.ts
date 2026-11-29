@@ -1,3 +1,5 @@
+import type { SolicitudTipo } from '../api/types';
+
 /** Etiquetas visibles de los enums del contrato (ES; el contenido es bilingüe). */
 
 const NOTICIA_CATEGORIAS: Record<string, string> = {
@@ -18,3 +20,11 @@ export const PROGRAMA_CATEGORIAS = [
 
 export const programaCategoriaLabel = (value: string): string =>
   PROGRAMA_CATEGORIAS.find((c) => c.value === value)?.label ?? value;
+
+export const SOLICITUD_TIPO_LABELS: Record<SolicitudTipo, string> = {
+  cita_previa: 'Cita previa en secretaría',
+  matricula: 'Matrícula',
+  certificado: 'Certificado',
+  titulo: 'Recogida o solicitud de título',
+  otro: 'Otro trámite',
+};

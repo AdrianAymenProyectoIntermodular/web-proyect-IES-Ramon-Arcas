@@ -19,6 +19,7 @@ import type {
   Paginated,
   ProfesorDepartamento,
   Programa,
+  SolicitudInput,
 } from './types';
 
 const unwrap = <T>(p: Promise<DataEnvelope<T>>): Promise<T> => p.then((r) => r.data);
@@ -120,3 +121,6 @@ export const getEnlaces = (grupo?: string, signal?: AbortSignal) =>
 
 export const postContacto = (input: ContactoInput) =>
   apiPost<{ id: number; recibido: boolean }>('/contacto', input);
+
+export const postSolicitud = (input: SolicitudInput) =>
+  apiPost<{ id: number; recibido: boolean }>('/solicitudes-secretaria', input);

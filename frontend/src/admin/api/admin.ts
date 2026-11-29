@@ -1,4 +1,4 @@
-import { apiDelete, apiGet, apiPatch, apiPost, apiUpload } from '../../api/client';
+import { apiDelete, apiGet, apiPatch, apiPost, apiPut, apiUpload } from '../../api/client';
 import type { Paginated } from '../../api/types';
 
 export type AdminRole = 'admin' | 'editor' | 'secretaria';
@@ -124,3 +124,79 @@ export const uploadAdminArchivo = (file: File, token: string) => {
     headers: csrf(token),
   });
 };
+
+// --- Programas ---
+
+export interface AdminPrograma {
+  id: number;
+  slug: string;
+  categoria: string;
+  titulo_es: string;
+  titulo_en: string | null;
+  descripcion_es: string | null;
+  documento_ref_id: number | null;
+  estado: string;
+  publicado_en: string | null;
+  orden: number;
+}
+
+export interface ProgramaInput {
+  slug: string;
+  categoria: string;
+  titulo_es: string;
+  descripcion_es: string | null;
+  documento_ref_id: number | null;
+  estado: string;
+  publicado_en: string | null;
+  orden: number;
+}
+
+export const listAdminProgramas = (signal?: AbortSignal) =>
+  apiGet<Paginated<AdminPrograma>>('/admin/programas', { limit: 100, sort: 'orden', direction: 'asc' }, signal);
+
+export const createAdminPrograma = (input: ProgramaInput, token: string) =>
+  apiPost<{ id: number }>('/admin/programas', input, { headers: csrf(token) });
+
+export const patchAdminPrograma = (id: number, input: Partial<ProgramaInput>, token: string) =>
+  apiPatch<{ ok: true }>(`/admin/programas/${id}`, input, { headers: csrf(token) });
+
+export const archiveAdminPrograma = (id: number, token: string) =>
+  apiDelete<void>(`/admin/programas/${id}`, { headers: csrf(token) });
+
+export const getAdminProgramaDepartamentos = (id: number, signal?: AbortSignal) =>
+  apiGet<{ data: number[] }>(`/admin/programas/${id}/departamentos`, undefined, signal);
+
+/** Sustituye la relación N:M programa ↔ departamentos. */
+export const putAdminProgramaDepartamentos = (id: number, departamentoIds: number[], token: string) =>
+  apiPut<{ ok: true }>(`/admin/programas/${id}/departamentos`, { departamento_ids: departamentoIds }, { headers: csrf(token) });
+
+// --- Solicitudes de secretaría ---
+
+export type SolicitudEstado = 'pendiente' | 'en_curso' | 'finalizado';
+
+export interface AdminSolicitud {
+  id: number;
+  tipo: string;
+  nombre: string;
+  email: string;
+  telefono: string | null;
+  fecha_preferida: string | null;
+  franja: string | null;
+  mensaje: string;
+  estado: SolicitudEstado;
+  notas_internas: string | null;
+  created_at: string;
+}
+
+export const listAdminSolicitudes = (estado: SolicitudEstado | '', signal?: AbortSignal) =>
+  apiGet<Paginated<AdminSolicitud>>(
+    '/admin/solicitudes-secretaria',
+    { limit: 100, sort: 'created_at', direction: 'desc', estado: estado || undefined },
+    signal,
+  );
+
+export const patchAdminSolicitud = (
+  id: number,
+  input: { estado?: SolicitudEstado; notas_internas?: string | null },
+  token: string,
+) => apiPatch<{ ok: true }>(`/admin/solicitudes-secretaria/${id}`, input, { headers: csrf(token) });

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { getPagina } from '../../api/endpoints';
 import { DocumentosPanel } from '../../components/content/DocumentosPanel';
 import { AsyncState } from '../../components/ui/AsyncState';
@@ -16,10 +17,12 @@ interface PaginaPageProps {
   documentosCategoria?: string;
   /** Grupos de enlaces externos que se muestran al final de la página. */
   enlacesGrupos?: string[];
+  /** Contenido interactivo tras los bloques (p. ej. el formulario de cita previa). */
+  children?: ReactNode;
 }
 
 /** Página editorial genérica (`GET /paginas/{slug}`) con documentos y enlaces opcionales. */
-export function PaginaPage({ slug, eyebrow, documentosCategoria, enlacesGrupos }: PaginaPageProps) {
+export function PaginaPage({ slug, eyebrow, documentosCategoria, enlacesGrupos, children }: PaginaPageProps) {
   const state = useApi((signal) => getPagina(slug, signal), [slug]);
   return (
     <AsyncState state={state} loadingLabel="Cargando…" notFound={<NotFoundPage />}>
@@ -38,6 +41,7 @@ export function PaginaPage({ slug, eyebrow, documentosCategoria, enlacesGrupos }
                     </Reveal>
                   ) : null;
                 })}
+              {children}
               {(documentosCategoria || (enlacesGrupos && enlacesGrupos.length > 0)) && (
                 <DocumentosPanel
                   categorias={documentosCategoria ? [documentosCategoria] : []}

@@ -1,6 +1,14 @@
 import type { RouteObject } from 'react-router';
 import { AdminRoot } from './admin/AdminRoot';
-import { AdminDocumentosPage, AdminLayout, AdminLoginPage, AdminNoticiasPage } from './admin/lazyPages';
+import {
+  AdminDocumentosPage,
+  AdminLayout,
+  AdminLoginPage,
+  AdminNoticiasPage,
+  AdminProgramasPage,
+  AdminSolicitudesPage,
+} from './admin/lazyPages';
+import { SolicitudForm } from './components/secretaria/SolicitudForm';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { HomePage } from './pages/inicio/HomePage';
 import {
@@ -49,6 +57,7 @@ export const routes: RouteObject[] = [
       { path: '/organizacion/calendario', element: <PaginaPage slug="calendario" eyebrow="Organización" documentosCategoria="institucional" enlacesGrupos={['institucional']} /> },
       { path: '/familias/documentos', element: <DocumentosPage title="Documentos y enlaces" eyebrow="Familias" intro="Documentos y enlaces de interés para las familias." categorias={['familias']} gruposEnlaces={['plataformas', 'familias']} /> },
       { path: '/familias/criterios-evaluacion', element: <PaginaPage slug="criterios-evaluacion" eyebrow="Familias" documentosCategoria="familias" /> },
+      { path: '/familias/equipos-docentes', element: <PaginaPage slug="equipos-docentes" eyebrow="Familias" /> },
       { path: '/familias/atencion', element: <PaginaPage slug="atencion" eyebrow="Familias" documentosCategoria="familias" enlacesGrupos={['familias']} /> },
       { path: '/familias/tutoriales', element: <PaginaPage slug="tutoriales" eyebrow="Familias" enlacesGrupos={['plataformas']} /> },
       { path: '/familias/convivencia', element: <PaginaPage slug="convivencia" eyebrow="Familias" documentosCategoria="familias" /> },
@@ -57,7 +66,14 @@ export const routes: RouteObject[] = [
       { path: '/ensenanzas/fp', element: <FpPage /> },
       { path: '/ensenanzas/optativas', element: <OptativasPage /> },
       { path: '/ensenanzas/:slug', element: <EnsenanzaPage /> },
-      { path: '/secretaria/cita-previa', element: <PaginaPage slug="cita-previa" eyebrow="Secretaría" documentosCategoria="secretaria" enlacesGrupos={['secretaria']} /> },
+      {
+        path: '/secretaria/cita-previa',
+        element: (
+          <PaginaPage slug="cita-previa" eyebrow="Secretaría" documentosCategoria="secretaria" enlacesGrupos={['secretaria']}>
+            <SolicitudForm />
+          </PaginaPage>
+        ),
+      },
       { path: '/secretaria/tramites', element: <PaginaPage slug="tramites" eyebrow="Secretaría" documentosCategoria="secretaria" enlacesGrupos={['secretaria']} /> },
       { path: '/programas', element: <ProgramasPage /> },
       { path: '/programas/:slug', element: <ProgramaPage /> },
@@ -79,6 +95,8 @@ export const routes: RouteObject[] = [
         children: [
           { path: 'noticias', element: <AdminNoticiasPage /> },
           { path: 'documentos', element: <AdminDocumentosPage /> },
+          { path: 'programas', element: <AdminProgramasPage /> },
+          { path: 'solicitudes', element: <AdminSolicitudesPage /> },
         ],
       },
     ],

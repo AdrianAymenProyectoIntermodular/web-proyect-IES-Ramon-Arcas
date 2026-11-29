@@ -41,6 +41,19 @@ export function ProgramaPage() {
                   </ul>
                 </section>
               )}
+              {programa.documento && (
+                <section aria-labelledby="documento-programa">
+                  <h2 id="documento-programa" className={styles.groupTitle}>
+                    Documentación del programa
+                  </h2>
+                  <p>
+                    <a className="button button--outline" href={programa.documento.url_descarga} download>
+                      {pick(programa.documento, 'titulo')}
+                      <span className="visually-hidden"> (PDF, se descarga)</span>
+                    </a>
+                  </p>
+                </section>
+              )}
               <p className={styles.back}>
                 <Link to="/programas">← Todos los programas</Link>
               </p>

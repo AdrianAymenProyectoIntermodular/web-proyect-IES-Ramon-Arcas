@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { Loading } from '../components/ui/AsyncState';
 import { useAdminSession } from './context/AdminSessionContext';
+import { sectionsFor } from './sections';
 import styles from './admin.module.css';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -29,12 +30,11 @@ export function AdminLayout() {
         <div className={styles.barInner}>
           <span className={styles.brand}>Panel del centro</span>
           <nav className={styles.nav} aria-label="Panel de administración">
-            <NavLink to="/admin/noticias" className={navClass}>
-              Noticias
-            </NavLink>
-            <NavLink to="/admin/documentos" className={navClass}>
-              Documentos
-            </NavLink>
+            {sectionsFor(session.user.rol).map((section) => (
+              <NavLink key={section.to} to={section.to} className={navClass}>
+                {section.label}
+              </NavLink>
+            ))}
           </nav>
           <div className={styles.user}>
             <span>

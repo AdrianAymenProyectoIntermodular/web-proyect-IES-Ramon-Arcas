@@ -194,9 +194,20 @@ export interface Programa {
   descripcion_es: string | null;
   descripcion_en: string | null;
   documento_id: number | null;
+  documento_ref_id?: number | null;
   imagen_id: number | null;
   orden: number;
   departamentos: ProgramaDepartamento[];
+  /** Documento adjunto publicado (solo en el detalle). */
+  documento?: ProgramaDocumento | null;
+}
+
+export interface ProgramaDocumento {
+  id: number;
+  titulo_es: string;
+  titulo_en: string | null;
+  url_descarga: string;
+  archivo_mime: string;
 }
 
 export interface CategoriaDocumento {
@@ -240,6 +251,22 @@ export interface ContactoInput {
   nombre: string;
   email: string;
   tipo: ContactoTipo;
+  mensaje: string;
+  consentimiento_privacidad: boolean;
+}
+
+export const SOLICITUD_TIPOS = ['cita_previa', 'matricula', 'certificado', 'titulo', 'otro'] as const;
+export type SolicitudTipo = (typeof SOLICITUD_TIPOS)[number];
+export type SolicitudFranja = '' | 'manana' | 'tarde';
+
+/** Cuerpo de `POST /solicitudes-secretaria` (los opcionales van vacíos si no se rellenan). */
+export interface SolicitudInput {
+  tipo: SolicitudTipo;
+  nombre: string;
+  email: string;
+  telefono: string;
+  fecha_preferida: string;
+  franja: SolicitudFranja;
   mensaje: string;
   consentimiento_privacidad: boolean;
 }
