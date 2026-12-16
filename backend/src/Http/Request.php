@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http;
 
+use App\Config;
+
 /**
  * Envoltorio inmutable del request HTTP actual.
  * Separa lectura de query/body/headers del resto de la app.
@@ -53,12 +55,88 @@ final class Request
             $body = $_POST;
         }
 
-        $ip = (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
-        if (str_contains($ip, ',')) {
-            $ip = trim(explode(',', $ip)[0]);
-        }
+        $ip = self::clientIp($_SERVER, Config::trustedProxies());
 
         return new self($method, $path, $_GET, $body, $headers, $raw, $ip);
+    }
+
+    /**
+     * IP real del cliente. X-Forwarded-For solo se consulta si la conexión
+     * viene de un proxy de confianza y se recorre de derecha a izquierda:
+     * lo que hay a la izquierda lo puede inventar el cliente.
+     *
+     * @param array<string, mixed> $server
+     * @param list<string> $trustedProxies
+     */
+    public static function clientIp(array $server, array $trustedProxies): string
+    {
+        $remote = $server['REMOTE_ADDR'] ?? null;
+        if (!is_string($remote) || filter_var($remote, FILTER_VALIDATE_IP) === false) {
+            return '0.0.0.0';
+        }
+
+        $esConfiable = static function (string $ip) use ($trustedProxies): bool {
+            foreach ($trustedProxies as $entry) {
+                if (self::ipInRange($ip, $entry)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        $forwarded = $server['HTTP_X_FORWARDED_FOR'] ?? null;
+        if (!$esConfiable($remote) || !is_string($forwarded)) {
+            return $remote;
+        }
+
+        foreach (array_reverse(explode(',', $forwarded)) as $candidate) {
+            $candidate = trim($candidate);
+            if (filter_var($candidate, FILTER_VALIDATE_IP) === false) {
+                continue;
+            }
+            if (!$esConfiable($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return $remote;
+    }
+
+    /** Acepta IP exacta o CIDR (IPv4/IPv6); una entrada inválida nunca coincide. */
+    private static function ipInRange(string $ip, string $cidrOrIp): bool
+    {
+        $cidrOrIp = trim($cidrOrIp);
+        $prefix = null;
+        if (str_contains($cidrOrIp, '/')) {
+            [$cidrOrIp, $bits] = explode('/', $cidrOrIp, 2);
+            if ($bits === '' || !ctype_digit($bits)) {
+                return false;
+            }
+            $prefix = (int) $bits;
+        }
+
+        $a = @inet_pton($ip);
+        $b = @inet_pton($cidrOrIp);
+        if ($a === false || $b === false || strlen($a) !== strlen($b)) {
+            return false;
+        }
+
+        $total = strlen($a) * 8;
+        $prefix ??= $total;
+        if ($prefix > $total) {
+            return false;
+        }
+
+        $bytes = intdiv($prefix, 8);
+        if (substr($a, 0, $bytes) !== substr($b, 0, $bytes)) {
+            return false;
+        }
+        $resto = $prefix % 8;
+        if ($resto === 0) {
+            return true;
+        }
+        $mask = (0xFF << (8 - $resto)) & 0xFF;
+        return (ord($a[$bytes]) & $mask) === (ord($b[$bytes]) & $mask);
     }
 
     public function header(string $name, ?string $default = null): ?string
