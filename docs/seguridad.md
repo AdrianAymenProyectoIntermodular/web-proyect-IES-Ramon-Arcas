@@ -12,12 +12,16 @@
 | Contraseñas | Argon2id/bcrypt; mensajes de login genéricos |
 | SQLi | PDO prepared; sort/direction con whitelist |
 | Uploads | `finfo`, whitelist MIME (sin SVG), tamaño máx., nombre aleatorio, storage fuera de `public/`, Nginx no ejecuta PHP ahí |
-| Rate limit | Tabla `rate_limits` en login y contacto |
+| Rate limit | Tabla `rate_limits` en login, contacto y solicitudes de secretaría; la IP es `REMOTE_ADDR` y `X-Forwarded-For` solo se respeta si la conexión viene de un proxy declarado en `TRUSTED_PROXIES` |
 | XSS contenido | Markdown en bloques; no se acepta HTML libre de page-builder |
 | Config | Flag `publica`; endpoint público no lista claves privadas |
 | Visibilidad | Públicos filtran estado/vigencia; 404 uniforme |
 | Logs | `storage/logs/app.log` sin passwords ni cuerpos de contacto |
 | Errores API | Sin stack trace salvo `APP_DEBUG` |
+
+## IP de cliente y proxies de confianza
+
+Por defecto `TRUSTED_PROXIES` está vacío: la IP del cliente es la de la conexión (`REMOTE_ADDR`) y `X-Forwarded-For` se ignora, porque lo envía el cliente y permitiría eludir el rate limit. Si se pone un balanceador o CDN delante, hay que declarar su IP o rango (CIDR IPv4/IPv6, separados por comas) en `TRUSTED_PROXIES`; entonces se recorre `X-Forwarded-For` de derecha a izquierda saltando proxies de confianza.
 
 ## Checklist de revisión
 

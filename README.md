@@ -224,6 +224,7 @@ Repositorio: [AdrianAymenProyectoIntermodular/web-proyect-IES-Ramon-Arcas](https
 
 - Comprobar versión PHP/MariaDB del hosting y documentar desviaciones respecto a Docker.
 - `SESSION_SECURE=true` detrás de HTTPS; rotar `ADMIN_PASSWORD`; no usar el seed de desarrollo.
+- Si hay un balanceador o CDN delante, declarar su IP o rango CIDR en `TRUSTED_PROXIES` (`.env`); si no, el rate limit vería siempre la IP del proxy. Vacío = se usa la IP de la conexión y se ignora `X-Forwarded-For`.
 - Backups de MariaDB + volumen de `backend/storage/uploads`.
 - `APP_URL` debe ser la URL pública real: se usa para las URLs absolutas de `sitemap.xml`.
 

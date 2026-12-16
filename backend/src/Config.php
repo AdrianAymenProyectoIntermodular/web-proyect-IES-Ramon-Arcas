@@ -42,4 +42,11 @@ final class Config
         $raw = self::get('CORS_ORIGINS', 'http://localhost:8080') ?? '';
         return array_values(array_filter(array_map('trim', explode(',', $raw))));
     }
+
+    /** @return list<string> IPs o CIDR de proxies de confianza (vacío por defecto) */
+    public static function trustedProxies(): array
+    {
+        $raw = self::get('TRUSTED_PROXIES', '') ?? '';
+        return array_values(array_filter(array_map('trim', explode(',', $raw))));
+    }
 }

@@ -38,6 +38,7 @@ Memoria (Proyecto 2), entregas E1–E4, reparto con el compañero, fuentes de la
   1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo). En la memoria de módulo hay que justificar el uso de la IA, la prevención de riesgos ergonómicos (FOL) y los entornos de despliegue. Además, hay que comprobar a mano el enlace del Anexo.
   2. Definir con el equipo el contenido de las Fases 3 y 4 de la web.
 - **Por dónde seguir:** cerrar los puntos pendientes del procedimiento global. **No empezar trabajo de la Fase 3 sin que el usuario defina su alcance:** preguntar, no inventar.
+- **Estado tarea a tarea, responsables (Adrián / Aymen) y specs SDD:** [docs/seguimiento.md](docs/seguimiento.md) (plan aprobado el 16-12-2026). Esta sección resume las fases; el seguimiento lleva el detalle.
 
 ### Fases de la web
 
