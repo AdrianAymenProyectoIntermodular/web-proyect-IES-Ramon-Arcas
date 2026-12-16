@@ -26,6 +26,132 @@ Memoria (Proyecto 2), entregas E1–E4, reparto con el compañero, fuentes de la
 - Identidad: blanco + ámbar `#F7A903`; texto sobre ámbar en `#1a1a1a` y enlaces de marca en `#8d6102` (contraste WCAG AA). Logos en `frontend/public/brand/`.
 - Tokens en `frontend/src/styles/tokens.css`; reutilizar los componentes de `frontend/src/components/` antes de crear otros.
 
+## Fases del proyecto: punto actual y qué falta
+
+**Léelo al empezar cualquier conversación.** Esta sección dice en qué fase está la web, qué falta para cerrarla y por dónde seguir. Es la fuente de verdad del estado; el detalle está en [docs/fases.md](docs/fases.md) y [docs/proyecto-intermodular.md](docs/proyecto-intermodular.md).
+
+### Punto actual (revisado el 16-12-2026 sobre `main` `a2c1310`)
+
+- **Fase en curso: entre la Fase 2 (cerrada) y la Fase 3 (sin definir).**
+- **Contenido de la web exigido por la memoria (§6 y §7):** todo hecho.
+- **Qué falta:**
+  1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo). En la memoria de módulo hay que justificar el uso de la IA, la prevención de riesgos ergonómicos (FOL) y los entornos de despliegue. Además, hay que comprobar a mano el enlace del Anexo.
+  2. Definir con el equipo el contenido de las Fases 3 y 4 de la web.
+- **Por dónde seguir:** cerrar los puntos pendientes del procedimiento global. **No empezar trabajo de la Fase 3 sin que el usuario defina su alcance:** preguntar, no inventar.
+
+### Fases de la web
+
+La memoria solo reparte por fases el contenido de la intranet (§5.14). Por acuerdo del equipo, la web usa las **mismas cuatro fases y las mismas fechas de entrega**, con el contenido equivalente:
+
+| Fase | Contenido en la web | Estado | Cierre |
+|---|---|---|---|
+| **1 — Cimientos** | Modelo de datos (3FN, migración `001`), Docker, API REST `/api/v1` + OpenAPI, login del panel + CSRF + RBAC, documentación de diseño | Hecha | tag `Entrega1` |
+| **2 — Núcleo funcional** | Todo §6.2 (secciones), §6.3 (modelo), §6.4 (backoffice, SEO, WCAG) y el enlace del §7; detalle en las tablas de abajo | Hecha | tag `Entrega2` (merge de `Adrian-entrega-fase2`) |
+| **3** | **PENDIENTE DE DEFINIR** por el equipo | — | tag `Entrega3` |
+| **4** | **PENDIENTE DE DEFINIR**. En la intranet incluye la «documentación técnica final»; probablemente la web también | — | tag `Entrega4` |
+
+Las entregas internas E1–E4 de [docs/fases.md](docs/fases.md) son subdivisiones del trabajo de las Fases 1 y 2, no fases.
+
+### Procedimiento global de cada fase (memoria §3.2, §4 y §8)
+
+Se aplica a **todas** las fases, en la intranet y en la web. Texto resumido en [docs/proyecto-intermodular.md](docs/proyecto-intermodular.md#procedimiento-global-de-cada-fase).
+
+**Al abrir una fase (§8.1, checklist antes de programar):**
+
+1. Fijar en esta sección el contenido de la fase y un responsable por bloque.
+2. Definir el modelo de datos del bloque antes de escribir código (migración nueva `00N_…sql`, nunca editar las anteriores).
+3. Saber de qué bloques depende y cuáles dependen de él.
+4. Reutilizar los patrones existentes (documento reutilizable, estados pendiente → en_curso → finalizado, RBAC) en lugar de reinventarlos.
+5. Dejar los parámetros configurables (umbrales, textos, URLs) fuera del código: `configuracion` o `.env`.
+
+**Durante la fase:** ramas `<Nombre>-<implementación>`, tests con cada cambio, OpenAPI al día (ver «Reglas al implementar» y «Flujo Git»).
+
+**Al cerrar una fase (§8.2 y §3.2): estado a fecha de la Fase 2.** Antes del tag `EntregaN` hay que volver a comprobarlo todo:
+
+| # | Requisito de cada entrega | Estado | Dónde |
+|---|---|---|---|
+| 1 | Código en repositorio público con nombre descriptivo | ✅ | GitHub `web-proyect-IES-Ramon-Arcas` |
+| 2 | README con descripción, tecnologías, instalación y ejecución en local, capturas | ✅ | [README.md](README.md), `docs/capturas/` |
+| 3 | Historial de commits descriptivo (nada de «subida final») | ✅ | `git log` |
+| 4 | Licencia explícita (MIT recomendada) | ✅ | [LICENSE](LICENSE) |
+| 5 | Sin credenciales, claves ni datos personales reales; `.env` fuera del repo | ✅ | `.gitignore`, `.env.example`, seed ficticio (`*.example`) |
+| 6 | Enlace del repositorio en la tabla del Anexo de la memoria | ⚠️ Comprobar a mano (fuera del repo) | — |
+| 7 | Memoria de módulo (máx. 15 páginas): decisiones de diseño + módulos del ciclo (§4) | ⚠️ Existe; faltan puntos del §4 (abajo) | [docs/memoria-modulos.md](docs/memoria-modulos.md) |
+| 8 | Todos los tests en verde (PHPUnit, Vitest, lint, typecheck, build, integración) | ✅ en `Entrega2` | CI `.github/workflows/ci.yml` |
+| 9 | Esta sección y [docs/fases.md](docs/fases.md) actualizadas; merge a `main` + tag `EntregaN` | ✅ Fase 2 | — |
+
+**Justificación de los módulos del ciclo (§4) en la memoria de módulo:**
+
+| Módulo (§4) | Estado en [docs/memoria-modulos.md](docs/memoria-modulos.md) §9.1 |
+|---|---|
+| BD, Programación, LMSGI, Entornos, Sistemas, DWEC, DWES, DIW (diseño coherente con la intranet: los dos usan `#F7A903`) | ✅ |
+| Despliegue: entornos de desarrollo / pruebas / producción y CI/CD | ⚠️ Hay CI y notas de producción; falta explicar los entornos de pruebas y producción (y CD, si no hay, decirlo) |
+| FOL: prevención de riesgos ergonómicos en el puesto de desarrollo | ❌ Falta (solo cubre organización del trabajo y RGPD) |
+| Proyecto Intermodular: **uso de la Inteligencia Artificial** | ❌ Falta explicar cómo se ha usado la IA en el desarrollo |
+
+### Cómo actualizar el estado
+
+1. Contrastar con el código: `git log`, `git tag`, `frontend/src/routes.tsx` (incluido `PENDING_SECTIONS`), `backend/routes/api.php`, migraciones y tests. **Si el código contradice esta sección, manda el código:** avisar al usuario y corregir la sección.
+2. Lo que falta de una fase son sus filas sin ✅ / «Hecho».
+3. Al cerrar o abrir un requisito, actualizar esta sección y [docs/fases.md](docs/fases.md) **en el mismo commit**, junto con la fecha y el commit de «Punto actual».
+4. Cuando el equipo defina una fase nueva, añadir aquí su tabla de contenido (como la de la Fase 2) antes de programar.
+
+### Contenido de la Fase 2: requisitos de la memoria §6 y §7
+
+#### §6.2 Mapa de secciones
+
+| Bloque | Contenido exigido | Estado | Dónde |
+|---|---|---|---|
+| Inicio | Bienvenida con imagen destacada, nombre y localización del centro, logos de programas y sellos (Erasmus+, eTwinning, BI, FP…) | Hecho (sellos con pictograma propio; localización Lorca, la memoria dice Totana por error) | `pages/inicio/HomePage.tsx` |
+| Organización | Quiénes somos, Equipo directivo, Consejo escolar, Claustro, Documentos institucionales, Comisión de coordinación pedagógica, Departamentos, Horarios, Calendario escolar | Hecho (+ Historia) | `/organizacion/*` |
+| Familias | Documentos y enlaces, Criterios de evaluación y calificación, Equipos docentes, Atención a familias, Tutoriales de plataformas, Buzón de quejas y sugerencias, Guía de convivencia, El rincón de pensar | Hecho | `/familias/*`, `/contacto?tipo=sugerencia` |
+| Enseñanzas | ESO, Bachillerato, Formación Profesional, Materias optativas | Hecho | `/ensenanzas/*` |
+| Secretaría | Cita previa, trámites administrativos (matrícula, certificados…) | Hecho | `/secretaria/*` |
+| Programas | Más de veinte planes y programas; se recomienda categorizarlos | Hecho (23 en el seed, carruseles por categoría) | `/programas`, `/programas/:slug` |
+| Noticias | Blog de actualidad (eventos y novedades) | Hecho | `/noticias`, `/eventos` |
+| Contacto | Datos de contacto del centro | Hecho | `/contacto` |
+
+#### §6.3 Modelo de datos (orientativo; el diseño final es decisión de la pareja)
+
+| Requisito / entidad | Estado | Implementación |
+|---|---|---|
+| 3FN mínima, menú separado del contenido | Hecho | Excepciones documentadas en [docs/modelo-datos.md](docs/modelo-datos.md) |
+| Jerarquía con auto-referencia `padre_id` (la memoria la sitúa en `paginas`) | Hecho, con desviación justificada | `menu_items.padre_id`; `paginas` es contenido plano por bloques |
+| Entidad única de documento descargable (institucional, familias, programa) | Hecho | `archivos` + `documentos` + `categorias_documentos` |
+| `departamentos`, N:M con programas | Hecho | `departamentos`, `programa_departamento` |
+| `programas` con categoría, descripción y documento opcional | Hecho | `programas.documento_ref_id` → `documentos` |
+| `noticias` | Hecho | `noticias` |
+| `personas` diferenciadas por campo `tipo` | Hecho, con desviación justificada | `personas` + `organos` + `organo_miembros` (cargo en el vínculo) |
+| `ensenanzas` / `materias_optativas` | Hecho | + `ofertas_optativas` |
+| `configuracion_centro` clave-valor | Hecho | `configuracion` |
+| `solicitudes_secretaria` con el patrón de estados de la intranet | Hecho | pendiente → en_curso → finalizado (migración `002`) |
+
+#### §6.4 Stack técnico y backoffice
+
+| Requisito | Estado | Implementación |
+|---|---|---|
+| Backend PHP sin framework (nada de Laravel) | Hecho | `backend/`, PHP 8.3 |
+| TypeScript en el frontend (se valora) | Hecho | `frontend/`, TS strict |
+| MySQL/MariaDB con claves foráneas y N:M | Hecho | MariaDB 11.4 |
+| Backoffice CRUD de noticias, documentos y programas sin tocar código | Hecho | `/admin/noticias`, `/admin/documentos`, `/admin/programas` (+ `/admin/solicitudes`) |
+| URLs amigables | Hecho | Rutas por slug |
+| `sitemap.xml` | Hecho | `SitemapController`, solo contenido publicado |
+| Accesibilidad WCAG | Hecho | Auditoría axe-core 2.1 A/AA en Vitest |
+
+#### §7 Relación con la intranet (invariantes permanentes)
+
+| Requisito | Estado |
+|---|---|
+| Único punto de conexión: enlace «Acceso intranet» en la interfaz | Hecho (cabecera y pie, URL en `configuracion.intranet_url`) |
+| Sin sesión ni token compartidos; cada sistema con su login | Hecho |
+| Sin base de datos compartida, aunque convivan en el mismo servidor | Hecho |
+| Si la web necesita contenido de la intranet, solo mediante una API puntual, nunca leyendo sus tablas | No aplica todavía; respetar si surge |
+
+### Abierto, pero no bloquea ninguna fase
+
+- Verificar datos de la oferta de FP antes de citarlos en la memoria final (modalidad, curso de cada módulo, horas, adaptaciones a la LO 3/2022): lista en [docs/memoria-modulos.md](docs/memoria-modulos.md), «Pendiente de verificar».
+- Funcionalidades aplazadas (búsqueda global, agenda de huecos de cita previa, preinscripciones, etc.): [docs/fases.md](docs/fases.md), «Fuera de v1». No empezarlas sin que se pidan.
+
 ## Arranque rápido
 
 Ver [README.md](README.md). Resumen: copiar `.env.example` → `.env`, `docker compose up -d --build`, `composer install`, `php bin/migrate.php`, `php bin/seed.php`. Frontend: `cd frontend && npm install && npm run dev`.

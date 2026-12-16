@@ -15,7 +15,56 @@ Extracto de la memoria técnica del Proyecto Intermodular DAW (curso 2026/2027) 
 | §3.2 Datos | Sin datos personales reales, credenciales ni claves en el repo; licencia libre recomendada (MIT); commits con sentido | Personas ficticias, correos `.example`, secretos solo en `.env`, [LICENSE](../LICENSE) MIT |
 | §8.2 Entrega | README con instrucciones y capturas, repositorio público, memoria de módulo | README raíz con capturas ([docs/capturas](capturas/)), `frontend/README.md`, [memoria-modulos.md](memoria-modulos.md) |
 
-Las fases 1–4 de la memoria (§5.14) son de la **intranet**. La web usa su propio calendario de entregas (abajo).
+La memoria (§5.14) solo reparte por fases el contenido de la **intranet**. Por acuerdo del equipo, la web usa las mismas cuatro fases y fechas, con el contenido equivalente (Fase 1 = cimientos, Fase 2 = núcleo funcional, Fases 3–4 pendientes de definir). Estado y procedimiento: [AGENTS.md](../AGENTS.md#fases-del-proyecto-punto-actual-y-qué-falta) y [fases.md](fases.md). Las entregas E1–E4 de abajo son subdivisiones internas de las Fases 1 y 2.
+
+## Procedimiento global de cada fase
+
+Resumen de los apartados de la memoria que se aplican a **todas** las fases, en los dos proyectos. El estado de cada punto está en [AGENTS.md](../AGENTS.md#procedimiento-global-de-cada-fase-memoria-32-4-y-8).
+
+### §3.1 Trabajo en parejas
+
+Cada pareja analiza y diseña su módulo antes de programar (modelo de datos, casos de uso, diagrama de flujo cuando aplique), lo desarrolla siguiendo la arquitectura común, lo documenta en el README y lo integra con el resto.
+
+### §3.2 Requisitos del repositorio público (GitHub o GitLab)
+
+1. Nombre descriptivo, coherente con el contenido.
+2. `README.md` en la raíz: descripción, tecnologías, instalación y ejecución en local, capturas o GIFs si es posible.
+3. Historial de commits significativo y descriptivo (nada de un único «subida final»).
+4. Licencia explícita (MIT o similar, salvo indicación del profesorado).
+5. Sin credenciales, claves de API ni datos personales reales; variables en `.env`, nunca en el repositorio.
+
+Los enlaces a los repositorios se recogen en la tabla del **Anexo** de la memoria **antes de la entrega final de cada fase**.
+
+### §4 Módulos del ciclo que hay que justificar en la memoria de módulo
+
+| Módulo | Qué debe reflejarse (en la web) |
+|---|---|
+| Bases de Datos | Modelo relacional: tablas, claves foráneas, normalización en MySQL/MariaDB |
+| Programación | Lógica de negocio (en la web: estados de solicitudes, validación, RBAC) |
+| LMSGI | Maquetación HTML/CSS; datos en JSON/XML |
+| Entornos de Desarrollo | Git, IDE, dependencias (Composer/npm), contenedores |
+| Sistemas Informáticos | Instalación y configuración de MariaDB; permisos de sistema y de usuarios |
+| DWEC | Consumo de la API REST, componentes reactivos (en la web: React + TypeScript) |
+| DWES | Backend PHP de la web |
+| DIW | Diseño responsive, accesibilidad, sistema de diseño corporativo coherente entre ambos proyectos |
+| Despliegue | Docker/docker-compose, entornos de desarrollo/pruebas/producción, repositorio público, CI/CD |
+| FOL | Organización del trabajo en pareja, reparto y gestión del tiempo, prevención de riesgos ergonómicos |
+| Proyecto Intermodular | Integración de los entregables, coordinación entre parejas, memoria final y **uso de la Inteligencia Artificial** |
+
+### §8.1 Checklist antes de programar
+
+- ¿Está definido el modelo de datos del módulo antes de escribir código?
+- ¿Se sabe qué módulos dependen del propio y de cuáles depende?
+- ¿Se reutilizan los patrones de la memoria (en la web: documento reutilizable, patrón de estados, roles) en lugar de reinventarlos?
+- ¿Están los parámetros configurables (umbrales, textos) fuera del código?
+- ¿Se sabe en qué fase entra el módulo y qué debe estar terminado antes de empezar?
+
+### §8.2 Requisitos formales de cada entrega
+
+1. Código en repositorio público que cumpla el §3.2.
+2. `README.md` completo, con instalación y ejecución en local.
+3. Enlace al repositorio en la tabla del Anexo.
+4. Memoria de módulo breve (**máx. 15 páginas**) que justifique las decisiones de diseño y los módulos del ciclo aplicados (tabla del §4). En este repositorio: [memoria-modulos.md](memoria-modulos.md).
 
 ## Entregas de la web
 
