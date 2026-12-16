@@ -14,16 +14,22 @@ use PHPUnit\Framework\Attributes\Group;
 #[Group('integration')]
 final class RateLimitTest extends IntegrationTestCase
 {
+    /** Solo hay BD que limpiar si el stack estaba disponible (si no, el test se salta). */
+    private bool $stackDisponible = false;
+
     protected function setUp(): void
     {
         parent::setUp();
+        $this->stackDisponible = true;
         Database::pdo()->exec('DELETE FROM rate_limits');
     }
 
     protected function tearDown(): void
     {
         // Los demás tests comparten IP y fallarían con 429
-        Database::pdo()->exec('DELETE FROM rate_limits');
+        if ($this->stackDisponible) {
+            Database::pdo()->exec('DELETE FROM rate_limits');
+        }
         parent::tearDown();
     }
 
