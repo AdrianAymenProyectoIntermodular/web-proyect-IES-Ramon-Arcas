@@ -171,6 +171,30 @@ foreach ($modulos as $m) {
     $modulo->execute([$ensIds[$m['ensenanza_slug']], $m['nombre_es'], $m['nombre_en'], $m['horas'], $m['orden']]);
 }
 
+// Plan de estudios de ESO y Bachillerato (T0-8): se reemplaza entero por enseñanza.
+$planSlugs = array_values(array_unique(array_column(DemoContent::planEstudios(), 'ensenanza_slug')));
+$planIds = array_map(static fn (string $slug): int => (int) $ensIds[$slug], $planSlugs);
+$pdo->exec('DELETE FROM materias_plan WHERE ensenanza_id IN (' . implode(',', $planIds) . ')');
+$materiaPlan = $pdo->prepare(
+    'INSERT INTO materias_plan (ensenanza_id, curso, tipo, grupo_es, grupo_en, grupo_periodos, grupo_elegir,
+                                nombre_es, nombre_en, periodos, orden)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+);
+$ordenPlan = [];
+foreach (DemoContent::planEstudios() as $entrada) {
+    $ensId = (int) $ensIds[$entrada['ensenanza_slug']];
+    foreach ($entrada['grupos'] as $grupo) {
+        foreach ($grupo['materias'] as $mat) {
+            $ordenPlan[$ensId] = ($ordenPlan[$ensId] ?? 0) + 1;
+            $materiaPlan->execute([
+                $ensId, $entrada['curso'], $grupo['tipo'], $grupo['grupo_es'], $grupo['grupo_en'],
+                $grupo['periodos'], $grupo['elegir'], $mat['nombre_es'], $mat['nombre_en'], $mat['periodos'],
+                $ordenPlan[$ensId],
+            ]);
+        }
+    }
+}
+
 // Optativas: materia estable + oferta por enseñanza/nivel/curso académico.
 $materia = $pdo->prepare(
     "INSERT INTO materias_optativas (slug, nombre_es, nombre_en, descripcion_es, descripcion_en, estado)
@@ -181,7 +205,11 @@ $materia = $pdo->prepare(
 foreach (DemoContent::materiasOptativas() as $m) {
     $materia->execute([$m['slug'], $m['nombre_es'], $m['nombre_en'], $m['descripcion_es'], $m['descripcion_en']]);
 }
+$archivar($pdo, 'materias_optativas', $retirados['materias_optativas']);
 $matIds = $pdo->query('SELECT slug, id FROM materias_optativas')->fetchAll(PDO::FETCH_KEY_PAIR);
+
+// Las ofertas del curso 2 son datos del seed: se reconstruyen para no dejar huérfanas las antiguas.
+$pdo->exec('DELETE FROM ofertas_optativas WHERE curso_academico_id = 2');
 
 $oferta = $pdo->prepare(
     "INSERT INTO ofertas_optativas (materia_optativa_id, ensenanza_id, nivel, curso_academico_id, estado)

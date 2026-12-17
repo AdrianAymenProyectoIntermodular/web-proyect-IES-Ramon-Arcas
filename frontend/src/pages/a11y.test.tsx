@@ -53,6 +53,26 @@ describe('Accesibilidad (axe-core, WCAG 2.1 A/AA)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
+  it('Ficha de ESO con plan de estudios', async () => {
+    mockApi({
+      ...CONFIG,
+      '/api/v1/ensenanzas/eso': { body: { data: { id: 1, slug: 'eso', tipo: 'eso', familia: null, titulo_es: 'Educación Secundaria Obligatoria', titulo_en: null, requisitos_es: null, requisitos_en: null, duracion_es: '4 cursos', duracion_en: null, salidas_es: null, salidas_en: null, orden: 1 } } },
+      '/api/v1/ensenanzas/eso/materias': {
+        body: {
+          data: [
+            { id: 1, curso: '1ESO', tipo: 'comun', grupo_es: 'Materias comunes', grupo_en: null, grupo_periodos: 27, grupo_elegir: null, nombre_es: 'Geografía e Historia', nombre_en: null, periodos: 3, orden: 1 },
+            { id: 2, curso: '4ESO', tipo: 'opcion', grupo_es: 'Tres materias a elegir', grupo_en: null, grupo_periodos: 9, grupo_elegir: 3, nombre_es: 'Latín', nombre_en: null, periodos: 3, orden: 2 },
+          ],
+        },
+      },
+      '/api/v1/ensenanzas/eso/modulos': { body: { data: [] } },
+      '/api/v1/documentos': { body: { data: [], meta: { page: 1, limit: 50, total: 0 } } },
+    });
+    const { container } = renderRoute('/ensenanzas/eso');
+    await screen.findByRole('heading', { level: 2, name: 'Plan de estudios' });
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
   it('Acceso al panel', async () => {
     mockApi({ ...CONFIG, '/api/v1/admin/me': { status: 401, body: { error: { code: 'unauthenticated', message: 'x' } } } });
     const { container } = renderRoute('/admin/login');

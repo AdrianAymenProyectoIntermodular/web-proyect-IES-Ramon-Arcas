@@ -1,16 +1,19 @@
 import { Link, useParams } from 'react-router';
-import { getDocumentos, getEnsenanza, getModulos } from '../../api/endpoints';
-import type { Documento, Ensenanza, Modulo } from '../../api/types';
+import { getDocumentos, getEnsenanza, getEnsenanzas, getMaterias, getModulos } from '../../api/endpoints';
+import type { Documento, Ensenanza, MateriaPlan, Modulo } from '../../api/types';
 import { AsyncState } from '../../components/ui/AsyncState';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useApi } from '../../hooks/useApi';
 import { pick } from '../../lib/i18n';
 import { NotFoundPage } from '../comunes/NotFoundPage';
+import { PlanEstudios } from './PlanEstudios';
 import styles from '../../styles/catalog.module.css';
 
 interface EnsenanzaData {
   ensenanza: Ensenanza;
   modulos: Modulo[];
+  materias: MateriaPlan[];
+  modalidades: Ensenanza[];
   documentos: Documento[];
 }
 
@@ -24,16 +27,20 @@ export function EnsenanzaPage({ slug: fixedSlug }: EnsenanzaPageProps) {
   const slug = fixedSlug ?? paramSlug;
   const state = useApi<EnsenanzaData>(async (signal) => {
     const ensenanza = await getEnsenanza(slug, signal);
-    const [modulos, documentos] = await Promise.all([
+    const [modulos, materias, documentos, modalidades] = await Promise.all([
       getModulos(slug, signal),
+      getMaterias(slug, signal),
       getDocumentos({ ensenanza_id: ensenanza.id, limit: 50 }, signal),
+      slug === 'bachillerato'
+        ? getEnsenanzas('bachillerato', 50, signal).then((r) => r.data.filter((e) => e.slug !== slug))
+        : Promise.resolve([] as Ensenanza[]),
     ]);
-    return { ensenanza, modulos, documentos: documentos.data };
+    return { ensenanza, modulos, materias, documentos: documentos.data, modalidades };
   }, [slug]);
 
   return (
     <AsyncState state={state} loadingLabel="Cargando enseñanza…" notFound={<NotFoundPage />}>
-      {({ ensenanza, modulos, documentos }) => (
+      {({ ensenanza, modulos, materias, documentos, modalidades }) => (
         <>
           <PageHeader title={pick(ensenanza, 'titulo')} eyebrow="Enseñanzas">
             {ensenanza.familia && <p className={styles.meta}>{ensenanza.familia}</p>}
@@ -42,6 +49,23 @@ export function EnsenanzaPage({ slug: fixedSlug }: EnsenanzaPageProps) {
             <div className="container">
               <div className={styles.detail}>
                 <div>
+                  {materias.length > 0 && <PlanEstudios materias={materias} />}
+
+                  {modalidades.length > 0 && (
+                    <section aria-labelledby="modalidades" className={styles.group}>
+                      <h2 id="modalidades" className={styles.groupTitle}>
+                        Modalidades en el centro
+                      </h2>
+                      <ul className={styles.list}>
+                        {modalidades.map((modalidad) => (
+                          <li key={modalidad.id} className={styles.listItem}>
+                            <Link to={`/ensenanzas/${modalidad.slug}`}>{pick(modalidad, 'titulo')}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
                   {modulos.length > 0 && (
                     <section aria-labelledby="modulos">
                       <h2 id="modulos" className={styles.groupTitle}>
@@ -107,6 +131,12 @@ export function EnsenanzaPage({ slug: fixedSlug }: EnsenanzaPageProps) {
               </div>
               <p className={styles.back}>
                 <Link to="/ensenanzas">← Todas las enseñanzas</Link>
+                {ensenanza.tipo === 'bachillerato' && ensenanza.slug !== 'bachillerato' && (
+                  <>
+                    {' · '}
+                    <Link to="/ensenanzas/bachillerato">← Bachillerato: todas las modalidades</Link>
+                  </>
+                )}
               </p>
             </div>
           </section>

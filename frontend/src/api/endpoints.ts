@@ -11,6 +11,7 @@ import type {
   Ensenanza,
   Evento,
   MateriaOptativa,
+  MateriaPlan,
   Modulo,
   Noticia,
   OfertaOptativa,
@@ -78,6 +79,9 @@ export const getEnsenanza = (slug: string, signal?: AbortSignal) =>
 
 export const getModulos = (slug: string, signal?: AbortSignal) =>
   unwrap(apiGet<DataEnvelope<Modulo[]>>(`/ensenanzas/${encodeURIComponent(slug)}/modulos`, undefined, signal));
+
+export const getMaterias = (slug: string, signal?: AbortSignal) =>
+  unwrap(apiGet<DataEnvelope<MateriaPlan[]>>(`/ensenanzas/${encodeURIComponent(slug)}/materias`, undefined, signal));
 
 export const getMateriasOptativas = (signal?: AbortSignal) =>
   unwrap(apiGet<DataEnvelope<MateriaOptativa[]>>('/materias-optativas', undefined, signal));

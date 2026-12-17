@@ -69,6 +69,34 @@ final class EnsenanzasController
         return Response::json(['data' => $mods->fetchAll()]);
     }
 
+    public function publicMaterias(Request $request, array $params): Response
+    {
+        $ens = Database::pdo()->prepare(
+            'SELECT id FROM ensenanzas WHERE slug = ? AND ' . PublishedScope::sql()
+        );
+        $ens->execute([$params['slug']]);
+        $id = $ens->fetchColumn();
+        if (!$id) {
+            return Response::error('not_found', 'No encontrado', 404);
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT id, curso, tipo, grupo_es, grupo_en, grupo_periodos, grupo_elegir,
+                    nombre_es, nombre_en, periodos, orden
+             FROM materias_plan WHERE ensenanza_id = ? ORDER BY orden, id'
+        );
+        $stmt->execute([(int) $id]);
+        $rows = array_map(static function (array $r): array {
+            foreach (['id', 'grupo_periodos', 'orden'] as $k) {
+                $r[$k] = (int) $r[$k];
+            }
+            foreach (['periodos', 'grupo_elegir'] as $k) {
+                $r[$k] = $r[$k] === null ? null : (int) $r[$k];
+            }
+            return $r;
+        }, $stmt->fetchAll());
+        return Response::json(['data' => $rows]);
+    }
+
     public function publicDocumentos(Request $request, array $params): Response
     {
         $slug = $params['slug'];

@@ -387,6 +387,39 @@ paths:
         '200':
           description: Módulos
 
+  /api/v1/ensenanzas/{slug}/materias:
+    get:
+      tags: [Ensenanzas]
+      summary: Plan de estudios (materias por curso) de ESO y Bachillerato
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+      responses:
+        '200':
+          description: Materias del plan (vacío en enseñanzas sin plan, p. ej. FP)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: integer }
+                        curso: { type: string, enum: [1ESO, 2ESO, 3ESO, 4ESO, 1BACH, 2BACH] }
+                        tipo: { type: string, enum: [comun, modalidad, opcion, optativa, tutoria] }
+                        grupo_es: { type: string }
+                        grupo_en: { type: string, nullable: true }
+                        grupo_periodos: { type: integer }
+                        grupo_elegir: { type: integer, nullable: true }
+                        nombre_es: { type: string }
+                        nombre_en: { type: string, nullable: true }
+                        periodos: { type: integer, nullable: true }
+                        orden: { type: integer }
+        '404':
+          $ref: '#/components/responses/Error'
+
   /api/v1/ensenanzas/{slug}/documentos:
     get:
       tags: [Ensenanzas]

@@ -7,7 +7,7 @@ Fuente de verdad del **estado de cada tarea** de este repositorio. Las fases y s
 - **Specs SDD:** `docs/specs/<ID>-<nombre>.md`.
 - **Cómo actualizar:** cambiar el estado en la tabla y añadir una línea al «Registro de sesiones» con las pruebas y su resultado. Si el código contradice este documento, manda el código.
 
-**Última actualización:** 16-12-2026 · rama `Adrian-rate-limit-ip` (T0-5 hecha, sin commit: falta commit + PR a `main`) · próxima entrega comunicada: **22-12-2026** (contenido a confirmar).
+**Última actualización:** 17-12-2026 · T0-5 en `main` (PR #2) · T0-4 y T0-8 completadas en la rama `Adrian-plan-estudios` · próxima entrega comunicada: **22-12-2026** (contenido a confirmar).
 
 ## Fases
 
@@ -25,9 +25,10 @@ Fuente de verdad del **estado de cada tarea** de este repositorio. Las fases y s
 | ID | Tarea | Resp. | Estado | Depende de | h | Spec |
 |---|---|---|---|---|---|---|
 | T0-3 | Memoria de módulo: FOL (riesgos ergonómicos), uso de la IA, entornos de despliegue (sin CD) | Aymen | PENDIENTE | — | 5 | — |
-| T0-4 | Verificar oferta, modalidad, cursos y horas de la FP; corregir seed y memoria | Adrián | PENDIENTE | — | 4 | — |
+| T0-4 | Verificar oferta, modalidad, cursos y horas de la FP; corregir seed y memoria | Adrián | COMPLETADA | — | 4 | [T0-4](specs/T0-4-datos-fp.md) |
 | T0-5 | IP de cliente fiable para el rate limit (`TRUSTED_PROXIES`) | Adrián | COMPLETADA | — | 3 | [T0-5](specs/T0-5-ip-cliente-rate-limit.md) |
 | T0-6 | Panel del buzón (`/admin/contactos`) | Aymen | PENDIENTE | — | 6 | — |
+| T0-8 | Plan de estudios de ESO (1.º–4.º) y de las modalidades de Bachillerato del centro; optativas reales | Adrián | COMPLETADA | T0-4 | 8 | [T0-8](specs/T0-8-plan-estudios-eso-bachillerato.md) · plan [2026-12-17](plans/2026-12-17-plan-estudios-eso-bachillerato.md) |
 | T0-7 | Comprobar el Anexo + fijar alcance de Fases 3–4 + preguntas al profesorado (conjunta, compartida con la intranet) | Ambos | PENDIENTE | — | 2+2 | — |
 
 ### Fases 3–4 (propuesta provisional, pendiente de aprobar en T0-7)
@@ -62,3 +63,5 @@ Fuente de verdad del **estado de cada tarea** de este repositorio. Las fases y s
 |---|---|---|---|---|
 | 16-12-2026 | Adrián + IA | Plan aprobado; creado este seguimiento; spec T0-5 | — | — |
 | 16-12-2026 | Adrián + IA (Sonnet implementa, Opus revisa) | T0-5: `Request::clientIp` + `Config::trustedProxies`, docs de `TRUSTED_PROXIES`; tests `Tests\Http\RequestClientIpTest` (11 casos de la spec §4) y `Tests\Integration\RateLimitTest` (6.º POST con X-Forwarded-For falso → 429). El test de integración usa curl directo porque `HttpClient` no admite cabeceras propias | `docker compose exec php vendor/bin/phpunit` · `--group integration --fail-on-skipped` | OK (81 tests, 1993 assertions) · OK (15 tests, 67 assertions). En CI, `RateLimitTest::tearDown` fallaba sin stack; corregido en `56c6dcd` (sin stack: 81 OK, 15 saltados) |
+| 17-12-2026 | Adrián + IA (Opus investiga y revisa; Sonnet implementa) | **T0-4 completada:** oferta contrastada con el portal de FP de la Región de Murcia (curso 26/27: los 4 ciclos, presenciales) y planes de la nueva FP (LO 3/2022): BORM 25-09-2026 (AyF, DAW), Resolución BORM 23-07-2024 y fichas del portal (GEA, Grado Básico). `DemoContent::ensenanzas()/modulos()` con módulos, curso (por orden) y horas oficiales; sin FCT/FOL/EIE; «FP Básica» → «Grado Básico». Memoria §9.2 con tablas, fuentes y lo no verificable. Spec [T0-4](specs/T0-4-datos-fp.md). Comparación automática seed↔spec: 61/61 módulos idénticos. Queda la captura `docs/capturas/ensenanzas-fp-basica.png` con el título antiguo | `docker compose exec -T php vendor/bin/phpunit` · `php bin/seed.php` · consulta SQL de módulos y horas por ciclo | OK (84 tests, 2166 assertions) · seed OK · DAW 16/2000 h, AyF 18/2000 h, GEA 17/2000 h, Grado Básico 10/1940 h (+60 h tutoría) |
+| 17-12-2026 | Adrián + IA (Opus orquesta y revisa; Sonnet implementa) | **T0-8 completada:** plan de estudios oficial de ESO (1.º–4.º) y de Bachillerato (Ciencias y Tecnología; Humanidades y Ciencias Sociales). Migración 003 `materias_plan`, `DemoContent::planEstudios()` como única fuente, `GET /ensenanzas/{slug}/materias`, componente `PlanEstudios` y enlaces de modalidades en la portada de Bachillerato. Optativas reales derivadas del plan; las seis inventadas archivadas. Grupo de 1 periodo en singular. Memoria §9.3, modelo de datos y spec actualizados | `php bin/migrate.php` · `php bin/seed.php` · `vendor/bin/phpunit` · `phpunit --group integration --fail-on-skipped` · `npm test` · `npm run lint` · `npm run typecheck` · `npm run build` | migrate OK (003 ya aplicada) · seed OK · 95 tests, 3414 assertions · integración 19 tests, 80 assertions · Vitest 288 passed · lint, typecheck y build sin errores |
