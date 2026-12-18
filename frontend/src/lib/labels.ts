@@ -1,4 +1,4 @@
-import type { SolicitudTipo } from '../api/types';
+import type { ContactoTipo, SolicitudTipo } from '../api/types';
 
 /** Etiquetas visibles de los enums del contrato (ES; el contenido es bilingüe). */
 
@@ -20,6 +20,14 @@ export const PROGRAMA_CATEGORIAS = [
 
 export const programaCategoriaLabel = (value: string): string =>
   PROGRAMA_CATEGORIAS.find((c) => c.value === value)?.label ?? value;
+
+/** Tipos del buzón (formulario de contacto público y panel). */
+export const CONTACTO_TIPO_LABELS: Record<ContactoTipo, string> = {
+  consulta: 'Consulta',
+  sugerencia: 'Sugerencia',
+  queja: 'Queja',
+  rincon_pensar: 'El rincón de pensar',
+};
 
 export const SOLICITUD_TIPO_LABELS: Record<SolicitudTipo, string> = {
   cita_previa: 'Cita previa en secretaría',
