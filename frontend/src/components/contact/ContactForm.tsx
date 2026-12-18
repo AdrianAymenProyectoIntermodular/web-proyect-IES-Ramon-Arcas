@@ -1,16 +1,12 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { postContacto } from '../../api/endpoints';
-import type { ContactoInput, ContactoTipo } from '../../api/types';
+import type { ContactoInput } from '../../api/types';
 import { CONTACT_LIMITS, isContactoTipo, validateContact, type ContactErrors } from '../../lib/contactValidation';
+import { CONTACTO_TIPO_LABELS } from '../../lib/labels';
 import styles from './ContactForm.module.css';
 
-const TIPO_LABELS: Record<ContactoTipo, string> = {
-  consulta: 'Consulta',
-  sugerencia: 'Sugerencia',
-  queja: 'Queja',
-  rincon_pensar: 'El rincón de pensar',
-};
+const TIPO_LABELS = CONTACTO_TIPO_LABELS;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 

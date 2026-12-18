@@ -1,5 +1,5 @@
 import { apiDelete, apiGet, apiPatch, apiPost, apiPut, apiUpload } from '../../api/client';
-import type { Paginated } from '../../api/types';
+import type { ContactoTipo, Paginated } from '../../api/types';
 
 export type AdminRole = 'admin' | 'editor' | 'secretaria';
 
@@ -200,3 +200,33 @@ export const patchAdminSolicitud = (
   input: { estado?: SolicitudEstado; notas_internas?: string | null },
   token: string,
 ) => apiPatch<{ ok: true }>(`/admin/solicitudes-secretaria/${id}`, input, { headers: csrf(token) });
+
+// --- Buzón de contacto (consultas, sugerencias, quejas y El rincón de pensar) ---
+
+export type ContactoEstado = SolicitudEstado;
+
+export interface AdminContacto {
+  id: number;
+  nombre: string;
+  email: string;
+  tipo: ContactoTipo;
+  mensaje: string;
+  estado: ContactoEstado;
+  created_at: string;
+}
+
+export const BUZON_POR_PAGINA = 20;
+
+export const listAdminContactos = (
+  filtros: { estado: ContactoEstado | ''; tipo: ContactoTipo | ''; page: number },
+  signal?: AbortSignal,
+) =>
+  apiGet<Paginated<AdminContacto>>(
+    '/admin/contactos',
+    { estado: filtros.estado || undefined, tipo: filtros.tipo || undefined, page: filtros.page, limit: BUZON_POR_PAGINA },
+    signal,
+  );
+
+/** La API solo permite cambiar el estado (ContactoEstadoPatch). */
+export const patchAdminContacto = (id: number, estado: ContactoEstado, token: string) =>
+  apiPatch<{ ok: true }>(`/admin/contactos/${id}`, { estado }, { headers: csrf(token) });
