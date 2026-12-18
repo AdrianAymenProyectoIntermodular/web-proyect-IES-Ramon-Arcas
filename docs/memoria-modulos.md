@@ -28,6 +28,7 @@ Rutas fuera del layout público (`/admin`):
 - `/admin/login`: login con CSRF previo (`GET /admin/csrf`, `POST /admin/login`).
 - `/admin/noticias`: listar, crear (slug generado del título), editar, publicar/despublicar y archivar.
 - `/admin/documentos`: listar, subir PDF (`POST /admin/archivos`), crear documento por categoría, editar y archivar.
+- `/admin/contactos` (Buzón, `admin` y `secretaria`): mensajes del formulario de contacto (consultas, sugerencias, quejas y El rincón de pensar) con filtros por tipo y estado, paginados de 20 en 20, con el mensaje completo y cambio de estado pendiente → en curso → finalizado (`PATCH /admin/contactos/{id}` con CSRF).
 
 La sesión se guarda en cookie httpOnly; el token CSRF vive en memoria (`AdminSessionContext`). Los componentes usan `apiPatch`, `apiPut`, `apiDelete` y `apiUpload` añadidos a `frontend/src/api/client.ts`.
 
