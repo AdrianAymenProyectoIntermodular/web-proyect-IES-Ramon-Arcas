@@ -15,6 +15,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
   { to: '/admin/programas', label: 'Programas', roles: ['admin', 'editor'] },
   { to: '/admin/documentos', label: 'Documentos', roles: ['admin', 'editor', 'secretaria'] },
   { to: '/admin/solicitudes', label: 'Solicitudes', roles: ['admin', 'secretaria'] },
+  { to: '/admin/contactos', label: 'Buzón', roles: ['admin', 'secretaria'] },
 ];
 
 export const sectionsFor = (rol: AdminRole): AdminSection[] => ADMIN_SECTIONS.filter((s) => s.roles.includes(rol));

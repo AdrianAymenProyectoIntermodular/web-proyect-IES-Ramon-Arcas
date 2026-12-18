@@ -6,6 +6,7 @@ import {
   AdminLoginPage,
   AdminNoticiasPage,
   AdminProgramasPage,
+  AdminContactosPage,
   AdminSolicitudesPage,
 } from './admin/lazyPages';
 import { ContactForm } from './components/contact/ContactForm';
@@ -124,6 +125,7 @@ export const routes: RouteObject[] = [
           { path: 'documentos', element: <AdminDocumentosPage /> },
           { path: 'programas', element: <AdminProgramasPage /> },
           { path: 'solicitudes', element: <AdminSolicitudesPage /> },
+          { path: 'contactos', element: <AdminContactosPage /> },
         ],
       },
     ],
