@@ -35,7 +35,7 @@ Memoria (Proyecto 2), entregas E1–E4, reparto con el compañero, fuentes de la
 - **Fase en curso: entre la Fase 2 (cerrada) y la Fase 3 (sin definir).**
 - **Contenido de la web exigido por la memoria (§6 y §7):** todo hecho.
 - **Qué falta:**
-  1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo). En la memoria de módulo hay que justificar el uso de la IA, la prevención de riesgos ergonómicos (FOL) y los entornos de despliegue. Además, hay que comprobar a mano el enlace del Anexo.
+  1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo): queda comprobar a mano el enlace del Anexo. La memoria de módulo ya justifica el uso de la IA, la prevención de riesgos ergonómicos (IPE) y los entornos de despliegue (T0-3).
   2. Definir con el equipo el contenido de las Fases 3 y 4 de la web.
 - **Por dónde seguir:** cerrar los puntos pendientes del procedimiento global. **No empezar trabajo de la Fase 3 sin que el usuario defina su alcance:** preguntar, no inventar.
 - **Estado tarea a tarea, responsables (Adrián / Aymen) y specs SDD:** [docs/seguimiento.md](docs/seguimiento.md) (plan aprobado el 16-12-2026). Esta sección resume las fases; el seguimiento lleva el detalle.
@@ -77,7 +77,7 @@ Se aplica a **todas** las fases, en la intranet y en la web. Texto resumido en [
 | 4 | Licencia explícita (MIT recomendada) | ✅ | [LICENSE](LICENSE) |
 | 5 | Sin credenciales, claves ni datos personales reales; `.env` fuera del repo | ✅ | `.gitignore`, `.env.example`, seed ficticio (`*.example`) |
 | 6 | Enlace del repositorio en la tabla del Anexo de la memoria | ⚠️ Comprobar a mano (fuera del repo) | — |
-| 7 | Memoria de módulo (máx. 15 páginas): decisiones de diseño + módulos del ciclo (§4) | ⚠️ Existe; faltan puntos del §4 (abajo) | [docs/memoria-modulos.md](docs/memoria-modulos.md) |
+| 7 | Memoria de módulo (máx. 15 páginas): decisiones de diseño + módulos del ciclo (§4) | ✅ Completa con los puntos del §4 (T0-3, 18-12-2026) | [docs/memoria-modulos.md](docs/memoria-modulos.md) |
 | 8 | Todos los tests en verde (PHPUnit, Vitest, lint, typecheck, build, integración) | ✅ en `Entrega2` | CI `.github/workflows/ci.yml` |
 | 9 | Esta sección y [docs/fases.md](docs/fases.md) actualizadas; merge a `main` + tag `EntregaN` | ✅ Fase 2 | — |
 
@@ -86,9 +86,9 @@ Se aplica a **todas** las fases, en la intranet y en la web. Texto resumido en [
 | Módulo (§4) | Estado en [docs/memoria-modulos.md](docs/memoria-modulos.md) §9.1 |
 |---|---|
 | BD, Programación, LMSGI, Entornos, Sistemas, DWEC, DWES, DIW (diseño coherente con la intranet: los dos usan `#F7A903`) | ✅ |
-| Despliegue: entornos de desarrollo / pruebas / producción y CI/CD | ⚠️ Hay CI y notas de producción; falta explicar los entornos de pruebas y producción (y CD, si no hay, decirlo) |
-| FOL: prevención de riesgos ergonómicos en el puesto de desarrollo | ❌ Falta (solo cubre organización del trabajo y RGPD) |
-| Proyecto Intermodular: **uso de la Inteligencia Artificial** | ❌ Falta explicar cómo se ha usado la IA en el desarrollo |
+| Despliegue: entornos de desarrollo / pruebas / producción y CI/CD | ✅ §9.1.3: desarrollo (Docker Compose), pruebas (GitHub Actions con el stack completo) y producción; se dice explícitamente que no hay CD |
+| IPE (antes FOL): prevención de riesgos ergonómicos en el puesto de desarrollo | ✅ §9.1.1 (RD 488/1997: postura, vista, iluminación y pausas) |
+| Proyecto Intermodular: **uso de la Inteligencia Artificial** | ✅ §9.1.2: herramientas, para qué se usan y cómo se revisa lo generado (SDD, modo plan, tests, revisión en pareja) |
 
 ### Cómo actualizar el estado
 

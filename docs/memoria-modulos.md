@@ -117,10 +117,51 @@ Además, el panel muestra a cada rol solo sus secciones y lo lleva a la primera 
 | 0487 | Entornos de desarrollo | Git con ramas por implementación, Composer, npm, ESLint, PHPUnit, Vitest, CI en GitHub Actions |
 | 0612 | Desarrollo web en entorno cliente | SPA React + TypeScript, router, carga diferida, formularios con validación de cortesía, consumo de la API REST |
 | 0613 | Desarrollo web en entorno servidor | API REST sin framework: router, middleware (auth, CSRF, RBAC), sesiones, subida de ficheros, rate limit, PDO |
-| 0614 | Despliegue de aplicaciones web | Nginx *same-origin* (SPA, API y uploads), Dockerfile, `.env` por entorno, CI con stack completo, notas de producción |
+| 0614 | Despliegue de aplicaciones web | Nginx *same-origin* (SPA, API y uploads), Dockerfile, `.env` por entorno, CI con stack completo, notas de producción; entornos de desarrollo, pruebas y producción en §9.1.3 (sin despliegue continuo) |
 | 0615 | Diseño de interfaces web | Identidad corporativa con tokens, diseño responsive, accesibilidad WCAG 2.1 AA (axe-core, foco visible, contraste) |
-| 0616 | Proyecto de desarrollo de aplicaciones web | Este proyecto intermodular: análisis, diseño, implementación, pruebas y documentación |
-| 0617 / 0618 | FOL / Empresa e iniciativa emprendedora | Organización del trabajo en pareja, reparto por módulos, RGPD (consentimiento, datos ficticios, sin Google Fonts) |
+| 0616 | Proyecto de desarrollo de aplicaciones web | Este proyecto intermodular: análisis, diseño, implementación, pruebas y documentación; uso de la Inteligencia Artificial en §9.1.2 |
+| — | IPE: Itinerario personal para la empleabilidad I y II (sustituye a FOL y EIE en la nueva FP) | Prevención de riesgos ergonómicos en el puesto de desarrollo (§9.1.1), organización del trabajo en pareja, reparto por módulos, RGPD (consentimiento, datos ficticios, sin Google Fonts) |
+
+#### 9.1.1 IPE: prevención de riesgos ergonómicos en el puesto de desarrollo
+
+El trabajo del proyecto es trabajo con pantallas de visualización de datos durante sesiones largas (programar, revisar diferencias, probar la web en escritorio y en móvil). Es el caso que regula el **Real Decreto 488/1997** (equipos con pantallas de visualización), y sus riesgos principales son tres: posturales, visuales y de fatiga mental.
+
+| Riesgo | Origen en este proyecto | Medida preventiva |
+|---|---|---|
+| Postural (cuello, espalda, muñecas) | Muchas horas sentado ante el portátil, consultando a la vez código, navegador y terminal | Pantalla a la altura de los ojos y a un brazo de distancia (monitor externo o elevador del portátil), silla regulable con apoyo lumbar, pies apoyados, antebrazos apoyados y muñecas rectas; teclado y ratón externos con el portátil |
+| Visual (fatiga ocular, sequedad, cefalea) | Lectura continua de código y de capturas, comprobaciones de contraste y del diseño en móvil | Regla 20-20-20 (cada 20 minutos, mirar 20 segundos a unos 6 metros), parpadeo consciente, brillo de pantalla igual al del entorno, tema claro u oscuro según la luz y tamaño de letra cómodo en el editor |
+| Iluminación y reflejos | Trabajo en el aula, en casa y a distintas horas | Pantalla perpendicular a las ventanas, luz ambiente sin deslumbramientos ni reflejos y sin trabajar a oscuras con la pantalla como única fuente de luz |
+| Fatiga mental y estrés | Fechas de entrega, depuración de errores y revisión de código generado | Pausas breves y frecuentes (unos 10 minutos por cada hora de pantalla, mejor varias cortas que una larga), tareas pequeñas con un criterio de terminado claro (ramas y specs por tarea) y reparto equilibrado del trabajo en pareja |
+
+#### 9.1.2 Uso de la Inteligencia Artificial
+
+La IA se ha usado como **asistente de desarrollo**, no como autora: cada cambio lo propone, lo revisa y lo aprueba una persona del equipo antes de integrarlo. Es el mismo uso que declara el apartado 5.1 de la memoria del proyecto.
+
+| Herramienta | Uso |
+|---|---|
+| Cursor, después Claude Code | Entorno de trabajo con IA integrada: lectura del repositorio, cambios en ficheros, ejecución de tests y de comandos |
+| Claude Opus 5.5 | Análisis del estado del proyecto, redacción de specs y planes, revisión de código y de seguridad |
+| Claude Sonnet 5.5 | Implementación de tareas ya especificadas y aprobadas |
+| ChatGPT | Redacción y mejora de prompts |
+| ElevenLabs | Voces de los vídeos de presentación |
+
+Cómo se controla lo que genera la IA:
+
+- **Desarrollo guiado por especificaciones (SDD).** Antes de programar, cada tarea tiene su spec en `docs/specs/` con requisitos, contratos y criterios de aceptación. Si cambia un requisito, se cambia primero la spec.
+- **Modo plan.** La IA presenta un plan y la persona responsable lo aprueba o lo corrige antes de que se escriba código.
+- **Tests obligatorios.** Ninguna tarea se da por terminada sin PHPUnit, Vitest, lint, typecheck y build en verde; la CI los repite en cada PR.
+- **Revisión en pareja.** Cada tarea va en su rama y entra en `main` por PR revisado por el otro miembro del equipo.
+- **Fuentes y datos.** Los datos reales (oferta de FP, historia del centro) se contrastan con fuentes oficiales citadas (§9.2); los datos de personas son ficticios. No se introducen datos personales reales en las herramientas.
+
+#### 9.1.3 Entornos de desarrollo, pruebas y producción
+
+| Entorno | Cómo es | Configuración |
+|---|---|---|
+| Desarrollo | Docker Compose en el equipo de cada persona: Nginx *same-origin*, PHP-FPM 8.3 y MariaDB 11.4, con el código montado como volumen. Frontend con `npm run dev` (proxy de `/api` a Nginx) o compilado y servido por Nginx en `http://localhost:8088` | `.env` local a partir de `.env.example` (nunca en el repositorio), migraciones y seed de demostración con datos ficticios |
+| Pruebas | GitHub Actions en cada push y PR, con tres trabajos: backend (PHPUnit unitario y de contrato), frontend (lint, typecheck, Vitest con axe-core y build) e integración (el stack completo con `docker compose`, migraciones, seed y PHPUnit de integración contra Nginx, PHP y MariaDB reales) | `.env` generado en la CI a partir de `.env.example`; los fallos bloquean la integración en `main` |
+| Producción | Mismo stack (Nginx + PHP-FPM + MariaDB) en un servidor del centro o un hosting compatible, siguiendo las notas de producción del README | `SESSION_SECURE=true` tras HTTPS, `ADMIN_PASSWORD` rotada, sin seed de desarrollo, `TRUSTED_PROXIES` si hay balanceador, `APP_URL` real (para `sitemap.xml`) y copias de seguridad de MariaDB y de `backend/storage/uploads` |
+
+**No hay despliegue continuo (CD).** La CI (integración continua) comprueba cada cambio, pero el paso a producción es manual: se descarga la versión etiquetada (`EntregaN`) en el servidor, se reconstruyen los contenedores y se ejecutan las migraciones. Automatizarlo no tiene sentido mientras el centro no disponga de un servidor de producción definido.
 
 ### 9.2 Ciclos de la familia de Administración y Gestión del centro
 
