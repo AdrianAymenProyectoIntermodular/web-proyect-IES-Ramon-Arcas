@@ -85,6 +85,7 @@ return static function (Router $router): void {
     $router->get('/api/v1/ensenanzas', [$ensenanzas, 'publicIndex']);
     $router->get('/api/v1/ensenanzas/{slug}', [$ensenanzas, 'publicShow']);
     $router->get('/api/v1/ensenanzas/{slug}/modulos', [$ensenanzas, 'publicModulos']);
+    $router->get('/api/v1/ensenanzas/{slug}/materias', [$ensenanzas, 'publicMaterias']);
     $router->get('/api/v1/ensenanzas/{slug}/documentos', [$ensenanzas, 'publicDocumentos']);
     $router->get('/api/v1/materias-optativas', [$optativas, 'publicMaterias']);
     $router->get('/api/v1/materias-optativas/{slug}', [$optativas, 'publicMateria']);

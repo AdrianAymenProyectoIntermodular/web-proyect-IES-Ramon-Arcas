@@ -4,6 +4,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { Reveal } from '../../components/ui/Reveal';
 import { useApi } from '../../hooks/useApi';
 import { pick } from '../../lib/i18n';
+import { etiquetaCurso } from '../../lib/planEstudios';
 import styles from '../../styles/catalog.module.css';
 
 /** Materias optativas y su oferta por enseñanza, nivel y curso académico. */
@@ -73,7 +74,7 @@ export function OptativasPage() {
                               {[...(ofertasPorEnsenanza.get(ensenanza.id) ?? new Map<string, string[]>()).entries()].map(
                                 ([nivel, nombres]) => (
                                   <div key={nivel} className={styles.fact}>
-                                    <dt className={styles.factTerm}>{nivel}</dt>
+                                    <dt className={styles.factTerm}>{etiquetaCurso(nivel)}</dt>
                                     <dd className={styles.factValue}>{nombres.join(' · ')}</dd>
                                   </div>
                                 ),

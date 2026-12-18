@@ -8,7 +8,7 @@ Rama: `Aymen-modulos-frontend`. Implementa las secciones públicas restantes y e
 |---|---|---|
 | Noticias (listado paginado) | `/noticias` | `GET /noticias?page&limit&sort=publicado_en&direction=desc` |
 | Noticia (detalle) | `/noticias/:slug` | `GET /noticias/{slug}` |
-| ESO / Bachillerato | `/ensenanzas/eso`, `/ensenanzas/bachillerato` | `GET /ensenanzas/{slug}`, `/ensenanzas/{slug}/modulos`, `/documentos?ensenanza_id` |
+| ESO / Bachillerato | `/ensenanzas/eso`, `/ensenanzas/bachillerato` | `GET /ensenanzas/{slug}`, `/ensenanzas/{slug}/materias`, `/ensenanzas/{slug}/modulos`, `/documentos?ensenanza_id` |
 | Formación Profesional | `/ensenanzas/fp` | `GET /ensenanzas?tipo=fp` |
 | Ciclo FP | `/ensenanzas/:slug` | Igual que ESO |
 | Materias optativas | `/ensenanzas/optativas` | `GET /materias-optativas`, `/ofertas-optativas`, `/ensenanzas` |
@@ -36,8 +36,8 @@ La sesión se guarda en cookie httpOnly; el token CSRF vive en memoria (`AdminSe
 `backend/database/seed/DemoContent.php` incorpora:
 
 - 12 noticias con fechas relativas para que el listado pagine.
-- ESO, Bachillerato y 4 ciclos de FP con módulos profesionales. En el cierre de la fase 2 se ajustan a la oferta real del centro: FP Básica de Informática y Comunicaciones, Gestión Administrativa, Administración y Finanzas y DAW, todos con sus módulos oficiales con código.
-- 6 materias optativas y 10 ofertas por enseñanza/nivel/curso.
+- ESO, Bachillerato y 4 ciclos de FP con módulos profesionales. En el cierre de la fase 2 se ajustan a la oferta real del centro: Grado Básico de Informática y Comunicaciones, Gestión Administrativa, Administración y Finanzas y DAW. En T0-4 sus módulos, horas y modalidad se contrastan con fuentes oficiales de la Región de Murcia (§9.2).
+- Materias optativas y ofertas por enseñanza/nivel/curso. T0-8 sustituyó las 6 optativas y 10 ofertas iniciales por las 29 optativas reales derivadas del plan de estudios (las seis inventadas quedan archivadas); ver §9.3.
 - 10 programas (rango 8–12) repartidos entre `educativo`, `plan_centro`, `actividad` y `otro`, con departamentos vinculados. En el cierre de la fase 2 se amplían a 23 para cumplir «más de veinte planes y programas» (§6.2), y el test pasa a exigir más de 20.
 - 8 páginas editoriales, 6 documentos reutilizables y 8 enlaces externos (9 páginas y 7 documentos tras la fase 2: *Equipos docentes* y el proyecto Erasmus+).
 - 6 PDFs mínimos en `backend/database/seed-files/` que el seed copia a `storage/uploads`.
@@ -83,7 +83,7 @@ Cambios **aditivos** sobre la reorganización de Aymen (`backend/`, `frontend/`,
 | §6.2 Familias · Buzón de quejas y sugerencias y El rincón de pensar | Menú renombrado; página `rincon-de-pensar` con el formulario de contacto (tipo `rincon_pensar`) | `/familias/rincon-de-pensar` |
 | §6.2 Inicio · imagen destacada | Foto de la fachada actual en la portada, configurable con `portada_imagen` y `portada_imagen_alt`. Historia muestra la placa del XXV aniversario y la foto libre del antiguo edificio (Wikimedia, CC BY-SA 3.0, con atribución). Quiénes somos tiene una galería de instalaciones. Todas las fotos van sin personas (recortadas si aparecía alguien) y sin metadatos | `HomePage.tsx`, `Figure.tsx`, `Gallery.tsx`, `public/img/CREDITOS.md` |
 | §6.2 Inicio · logos de programas y sellos | Sellos con pictograma propio y enlace a su ficha: Erasmus+, eTwinning, Bachillerato Internacional, Plan Digital y FP (los logos oficiales son marcas registradas) | `SealIcon.tsx`, programas `etwinning` y `bachillerato-internacional` |
-| Oferta de FP real del centro | Retirados los ciclos de demostración que el centro no imparte (SMR e Instalaciones Eléctricas y Automáticas) y el departamento de Electricidad: el seed los **archiva** en bases de datos existentes (`DemoContent::retirados()`), no los borra. Nueva FP Básica en Informática y Comunicaciones con sus módulos oficiales (RD 127/2014) | `DemoContent::ensenanzas()`, `bin/seed.php` |
+| Oferta de FP real del centro | Retirados los ciclos de demostración que el centro no imparte (SMR e Instalaciones Eléctricas y Automáticas) y el departamento de Electricidad: el seed los **archiva** en bases de datos existentes (`DemoContent::retirados()`), no los borra. Nuevo Grado Básico en Informática y Comunicaciones (módulos revisados en T0-4, §9.2) | `DemoContent::ensenanzas()`, `bin/seed.php` |
 | Programas: rediseño | Un carrusel por categoría (educativos, planes de centro, actividades) en movimiento continuo y lento (9 s por tarjeta): 1.º y 3.º hacia la izquierda, 2.º hacia la derecha. Pausa con botón, ratón o foco (WCAG 2.2.2); cada programa solo se anuncia una vez (las copias del bucle van con `aria-hidden` + `inert`); con *reducir movimiento*, cinta estática desplazable | `ProgramCarousel.tsx` |
 | Identidad | Color de acento ámbar `#F7A903` con variantes que cumplen WCAG AA (enlaces `#8d6102`, 5,5:1) | `styles/tokens.css` |
 | §8.2 README con capturas, licencia | Capturas enlazadas, `LICENSE` MIT | `README.md`, `LICENSE` |
@@ -123,74 +123,131 @@ Además, el panel muestra a cada rol solo sus secciones y lo lleva a la primera 
 
 ### 9.2 Ciclos de la familia de Administración y Gestión del centro
 
-El IES Ramón Arcas Meca imparte la **FP Básica en Informática y Comunicaciones**, el **CFGM Gestión Administrativa**, el **CFGS Administración y Finanzas** y el **CFGS DAW** (confirmado por el equipo; los directorios Educaweb y Emagister coinciden en los tres últimos). No imparte SMR ni Instalaciones Eléctricas y Automáticas, que estaban en el seed de demostración y se han retirado. La web publica sus fichas (`/ensenanzas/gestion-administrativa`, `/ensenanzas/administracion-finanzas`) con los módulos oficiales del real decreto de cada título. Además, el módulo de Secretaría (cita previa, trámites, bandeja con estados) reproduce procesos que se estudian en esos ciclos.
+El IES Ramón Arcas Meca imparte el **Grado Básico en Informática y Comunicaciones**, el **CFGM Gestión Administrativa**, el **CFGS Administración y Finanzas** y el **CFGS DAW** (confirmado por el equipo; los directorios Educaweb y Emagister coinciden en los tres últimos). No imparte SMR ni Instalaciones Eléctricas y Automáticas, que estaban en el seed de demostración y se han retirado. La web publica sus fichas (`/ensenanzas/gestion-administrativa`, `/ensenanzas/administracion-finanzas`) con los módulos, cursos y horas de la ordenación vigente en la Región de Murcia (F1–F3). Además, el módulo de Secretaría (cita previa, trámites, bandeja con estados) reproduce procesos que se estudian en esos ciclos.
 
-**FP Básica en Informática y Comunicaciones (RD 127/2014; horas según la ficha oficial de Castilla y León)**
+**Grado Básico en Informática y Comunicaciones** (2.000 h: 1.940 h de módulos y 60 h de tutoría; la tutoría no es un módulo profesional y no se siembra). Los módulos sin código son los renombrados o nuevos de la LOMLOE.
 
-| Código | Módulo | Curso |
-|---|---|---|
-| 3009 | Ciencias aplicadas I | 1.º |
-| 3011 | Comunicación y sociedad I | 1.º |
-| 3015 | Equipos eléctricos y electrónicos | 1.º |
-| 3029 | Montaje y mantenimiento de sistemas y componentes informáticos | 1.º |
-| 3012 | Comunicación y sociedad II | 2.º |
-| 3016 | Instalación y mantenimiento de redes para transmisión de datos | 2.º |
-| 3019 | Ciencias aplicadas II | 2.º |
-| 3030 | Operaciones auxiliares para la configuración y la explotación | 2.º |
-| 3032 | Formación en centros de trabajo | 2.º |
+| Código | Módulo | Curso | Horas |
+|---|---|---|---|
+| 3009 | Ciencias aplicadas I | 1.º | 140 |
+| — | Comunicación y ciencias sociales I | 1.º | 140 |
+| 3029 | Montaje y mantenimiento de sistemas y componentes informáticos | 1.º | 320 |
+| 3030 | Operaciones auxiliares para la configuración y la explotación | 1.º | 315 |
+| — | Itinerario personal para la empleabilidad | 1.º | 55 |
+| 3019 | Ciencias aplicadas II | 2.º | 130 |
+| — | Comunicación y ciencias sociales II | 2.º | 130 |
+| 3015 | Equipos eléctricos y electrónicos | 2.º | 360 |
+| 3016 | Instalación y mantenimiento de redes para transmisión de datos | 2.º | 300 |
+| — | Proyecto intermodular de aprendizaje colaborativo | 2.º | 50 |
 
-**CFGS Administración y Finanzas (RD 1584/2011)**
+**CFGM Gestión Administrativa** (RD 1631/2009 y ordenación vigente; 2.000 h)
 
-| Código | Módulo | Relación con la web |
-|---|---|---|
-| 0647 | Gestión de la documentación jurídica y empresarial | Documentos institucionales categorizados y versionados por curso |
-| 0648 | Recursos humanos y responsabilidad social corporativa | Órganos, cargos y pertenencias del personal |
-| 0649 | Ofimática y proceso de la información | Subida y descarga de documentos (PDF) desde el panel |
-| 0650 | Proceso integral de la actividad comercial | — |
-| 0651 | Comunicación y atención al cliente | Cita previa, buzón de consultas, quejas y sugerencias, acuse de recibo |
-| 0179 | Inglés | Contenido bilingüe `*_es` / `*_en` |
-| 0652 | Gestión de recursos humanos | — |
-| 0653 | Gestión financiera | — |
-| 0654 | Contabilidad y fiscalidad | — |
-| 0655 | Gestión logística y comercial | — |
-| 0656 | Simulación empresarial | — |
-| 0657 | Proyecto de administración y finanzas | — |
-| 0658 | Formación y orientación laboral | — |
-| 0659 | Empresa e iniciativa emprendedora | — |
-| 0660 | Formación en centros de trabajo | — |
+| Código | Módulo | Curso | Horas | Relación con la web |
+|---|---|---|---|---|
+| 0437 | Comunicación empresarial y atención al cliente | 1.º | 135 | Cita previa y bandeja de secretaría (estados, notas internas) |
+| 0438 | Operaciones administrativas de compra-venta | 1.º | 175 | — |
+| 0439 | Empresa y Administración | 1.º | 105 | Trámites administrativos (matrícula, certificados, títulos) |
+| 0440 | Tratamiento informático de la información | 1.º | 280 | Gestión documental del panel |
+| 0441 | Técnica contable | 1.º | 135 | — |
+| 1709 | Itinerario personal para la empleabilidad I | 1.º | 90 | — |
+| 1664 | Digitalización aplicada a los sectores productivos (GM) | 1.º | 30 | — |
+| 0156 | Inglés profesional (GM) | 1.º | 70 | Contenido bilingüe `*_es` / `*_en` |
+| 0442 | Operaciones administrativas de recursos humanos | 2.º | 165 | — |
+| 0443 | Tratamiento de la documentación contable | 2.º | 165 | — |
+| 0446 | Empresa en el aula | 2.º | 215 | — |
+| 0448 | Operaciones auxiliares de gestión de tesorería | 2.º | 165 | — |
+| — | Inglés profesional II (GM) | 2.º | 60 | — |
+| — | Optativa | 2.º | 80 | — |
+| 1710 | Itinerario personal para la empleabilidad II | 2.º | 50 | — |
+| 1708 | Sostenibilidad aplicada al sistema productivo | 2.º | 30 | — |
+| — | Proyecto intermodular de gestión administrativa | 2.º | 50 | — |
 
-**CFGM Gestión Administrativa (RD 1631/2009)**
+**CFGS Administración y Finanzas** (RD 1584/2011 y Orden de 21-09-2026, Anexo III; 2.000 h)
 
-| Código | Módulo | Relación con la web |
-|---|---|---|
-| 0437 | Comunicación empresarial y atención al cliente | Cita previa y bandeja de secretaría (estados, notas internas) |
-| 0438 | Operaciones administrativas de compra-venta | — |
-| 0439 | Empresa y Administración | Trámites administrativos (matrícula, certificados, títulos) |
-| 0440 | Tratamiento informático de la información | Gestión documental del panel |
-| 0441 | Técnica contable | — |
-| 0442 | Operaciones administrativas de recursos humanos | — |
-| 0443 | Tratamiento de la documentación contable | — |
-| 0444 | Inglés | Contenido bilingüe |
-| 0446 | Empresa en el aula | — |
-| 0448 | Operaciones auxiliares de gestión de tesorería | — |
-| 0449 | Formación y orientación laboral | — |
-| 0451 | Formación en centros de trabajo | — |
+| Código | Módulo | Curso | Horas | Relación con la web |
+|---|---|---|---|---|
+| 0647 | Gestión de la documentación jurídica y empresarial | 1.º | 110 | Documentos institucionales categorizados y versionados por curso |
+| 0648 | Recursos humanos y responsabilidad social corporativa | 1.º | 75 | Órganos, cargos y pertenencias del personal |
+| 0649 | Ofimática y proceso de la información | 1.º | 245 | Subida y descarga de documentos (PDF) desde el panel |
+| 0650 | Proceso integral de la actividad comercial | 1.º | 210 | — |
+| 0651 | Comunicación y atención al cliente | 1.º | 180 | Cita previa, buzón de consultas, quejas y sugerencias, acuse de recibo |
+| 1709 | Itinerario personal para la empleabilidad I | 1.º | 90 | — |
+| 1665 | Digitalización aplicada a los sectores productivos (GS) | 1.º | 30 | — |
+| 0179 | Inglés profesional (GS) | 1.º | 70 | Contenido bilingüe `*_es` / `*_en` |
+| 0652 | Gestión de recursos humanos | 2.º | 100 | — |
+| 0653 | Gestión financiera | 2.º | 165 | — |
+| 0654 | Contabilidad y fiscalidad | 2.º | 195 | — |
+| 0655 | Gestión logística y comercial | 2.º | 130 | — |
+| 0656 | Simulación empresarial | 2.º | 130 | — |
+| — | Optativa | 2.º | 80 | — |
+| 1710 | Itinerario personal para la empleabilidad II | 2.º | 50 | — |
+| 1708 | Sostenibilidad aplicada al sistema productivo | 2.º | 30 | — |
+| M179 | Inglés profesional II (GS) | 2.º | 60 | — |
+| 0657 | Proyecto intermodular de administración y finanzas | 2.º | 50 | — |
+
+**CFGS Desarrollo de Aplicaciones Web** (Orden de 21-09-2026, Anexo XLV; 2.000 h). La relación con el proyecto está en §9.1, que cita los módulos del plan que cursa el alumnado autor.
+
+| Código | Módulo | Curso | Horas |
+|---|---|---|---|
+| 0373 | Lenguajes de marcas y sistemas de gestión de información | 1.º | 135 |
+| 0483 | Sistemas informáticos | 1.º | 175 |
+| 0484 | Bases de datos | 1.º | 175 |
+| 0485 | Programación | 1.º | 240 |
+| 0487 | Entornos de desarrollo | 1.º | 105 |
+| 1709 | Itinerario personal para la empleabilidad I | 1.º | 90 |
+| 1665 | Digitalización aplicada a los sectores productivos (GS) | 1.º | 30 |
+| 0179 | Inglés profesional (GS) | 1.º | 70 |
+| 0612 | Desarrollo web en entorno cliente | 2.º | 195 |
+| 0613 | Desarrollo web en entorno servidor | 2.º | 250 |
+| 0614 | Despliegue de aplicaciones web | 2.º | 130 |
+| 0615 | Diseño de interfaces web | 2.º | 195 |
+| — | Optativa | 2.º | 80 |
+| 1708 | Sostenibilidad aplicada al sistema productivo | 2.º | 30 |
+| 1710 | Itinerario personal para la empleabilidad II | 2.º | 50 |
+| 0616 | Proyecto intermodular de desarrollo de aplicaciones web | 2.º | 50 |
+
+La formación en empresa (25 % del ciclo en el régimen general, 500 h) ya no es un módulo profesional: por eso el seed no incluye FCT, y FOL y EIE han sido sustituidas por Itinerario personal para la empleabilidad I y II.
 
 **Pendiente de verificar antes de citar en la memoria final:**
-- La oferta y la modalidad (presencial, distancia o dual) de cada ciclo en la web oficial del centro o en educarm.
-- El curso (1º o 2º) de cada módulo según las órdenes de currículo de la Región de Murcia.
-- Las horas del seed: son orientativas, tomadas del currículo estatal, no del BORM.
-- Si las adaptaciones a la Ley Orgánica 3/2022 (RD 499/2024 para GEA, RD 405/2023 para informática) han cambiado las listas de módulos (p. ej. Digitalización, Sostenibilidad, Itinerario personal para la empleabilidad o Proyecto intermodular).
+- Códigos oficiales de Optativa, Inglés profesional II (GM), Proyecto intermodular de GEA y los módulos LOMLOE del Grado Básico.
+- La norma regional del currículo del Grado Básico adaptado: F1 sigue enlazando el Decreto 12/2015 aunque su plan de estudios ya es el LOMLOE.
+- Qué módulo optativo ofrece el centro en cada ciclo (lo aprueba el claustro; no es público).
+
+Verificado el 17-12-2026: el centro imparte exactamente estos cuatro ciclos, todos en modalidad **presencial** (turno único el Grado Básico, turno de mañana el resto); ninguna ficha indica oferta a distancia ni régimen intensivo.
 
 Fuentes consultadas:
+- F1: [Portal de oferta de FP de la Región de Murcia, ficha del centro 30011697 (curso 26/27)](https://llegarasalto.com/ofertafp/centro/30011697) y fichas de cada ciclo (`/ofertafp/oferta/12342001`, `12142101`, `12242102`, `12242003`): oferta, modalidad, turno, duración y plan de estudios de GEA y del Grado Básico
+- F2: [Orden de 21-09-2026 de la Consejería de Educación y FP (BORM n.º 222, 25-09-2026), currículos de grado superior, Anexos III (AyF) y XLV (DAW)](https://www.borm.es/services/anuncio/ano/2026/numero/4592/pdf?id=845274)
+- F3: [Resolución de 5-7-2024 de la DG de FP (BORM n.º 170, 23-07-2024), instrucciones de grado medio y superior](https://www.borm.es/services/anuncio/ano/2024/numero/3802/pdf?id=828898)
 - [RD 1584/2011 (AyF)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-19533)
 - [RD 1631/2009 (GEA)](https://www.boe.es/eli/es/rd/2009/10/30/1631)
 - [RD 686/2010 (DAW)](https://www.boe.es/eli/es/rd/2010/05/20/686)
 - [RD 499/2024](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684)
-- [RD 127/2014 (FP Básica)](https://www.boe.es/eli/es/rd/2014/02/28/127/con/20230722)
+- [RD 127/2014 (FP Básica, plan anterior)](https://www.boe.es/eli/es/rd/2014/02/28/127/con/20230722)
 - [Ficha del título básico en Informática y Comunicaciones (Junta de Castilla y León)](https://www.educa.jcyl.es/fp/en/catalogo-ciclos-fp-basica/informatica-comunicaciones.files/1298048-IFC01B.pdf)
 - [Educaweb: ciclos del centro](https://www.educaweb.com/notas-corte/ciclos-formativos-grado-superior/murcia/?c=17483)
 - [Emagister: IES Ramón Arcas Meca](https://www.emagister.com/cursos-ies-ramon-arcas-meca-cen-133178.htm)
+
+### 9.3 ESO y Bachillerato del centro
+
+La ficha de ESO y las de las dos modalidades de Bachillerato que imparte el centro (**Ciencias y Tecnología** y **Humanidades y Ciencias Sociales**; las de Artes y General se cursan en otros institutos de Lorca) publican el plan de estudios oficial con la sección «Plan de estudios» (`GET /ensenanzas/{slug}/materias`, tabla `materias_plan`). Los datos salen de `DemoContent::planEstudios()` y las optativas del catálogo se derivan de ellos; las seis optativas inventadas del seed anterior (Robótica, Astronomía, Teatro, Fotografía, Ajedrez, Cultura científica) se han archivado.
+
+Qué se publica:
+- **ESO 1.º–3.º:** 30 periodos semanales por curso; materias comunes (27), segunda lengua extranjera (francés) o refuerzo en 1.º y 2.º, una optativa a elegir en 3.º (incluye «La Constitución Española y la Unión Europea») y tutoría.
+- **ESO 4.º:** materias comunes (14), Matemáticas A o B, tres materias a elegir (9), un proyecto de investigación (2) y tutoría.
+- **Bachillerato 1.º y 2.º, por modalidad:** 31 periodos semanales; materias comunes (15), materias de modalidad (una obligatoria y dos a elegir) y optativas (una de 4 periodos o dos de 2).
+
+Fuentes consultadas el 17-12-2026:
+- E1: [Decreto 235/2022, currículo de la ESO en la Región de Murcia (BORM n.º 283, 9-12-2022)](https://www.borm.es/services/anuncio/ano/2022/numero/6346/pdf?id=813663), arts. 11 y 13 y Anexo I (4.º)
+- E2: [Decreto 158/2024, de modificación del anterior (BORM n.º 181, 5-08-2024)](https://www.borm.es/borm/documento?obj=anu&id=829230), art. 11.6 y Anexo I (1.º–3.º)
+- B1: [Decreto 251/2022, currículo de Bachillerato en la Región de Murcia (BORM n.º 296, 24-12-2022)](https://www.borm.es/services/anuncio/ano/2022/numero/6755/pdf?id=814198), Anexo I; no se ha encontrado ninguna modificación posterior
+- C1: web de orientación del centro, [ESO](https://sites.google.com/iesramonarcas.es/orientacion/eso) y [Bachillerato](https://sites.google.com/prod/iesramonarcas.es/orientacion/bachillerato): modalidades que imparte el centro, francés como segunda lengua y optativas
+
+Fuera de alcance o no verificable (spec T0-8, §9):
+- Qué optativas abre el centro cada curso (depende de la matrícula y no es público): se publican las que el currículo obliga o permite y el centro lista en C1.
+- Programa bilingüe (SELE) y programa PHI con el Conservatorio: no se modelan aquí.
+- Programa de diversificación curricular (3.º y 4.º de ESO): no se modela.
+- Edición de `materias_plan` desde el panel (W3-02).
 
 ## 10. Verificación de la entrega
 

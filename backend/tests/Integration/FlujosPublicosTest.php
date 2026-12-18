@@ -90,6 +90,49 @@ final class FlujosPublicosTest extends IntegrationTestCase
         $this->assertNotEmpty($res['json']['data']['departamentos']);
     }
 
+    public function testMateriasDeEsoPublicas(): void
+    {
+        $res = $this->anon()->get('/api/v1/ensenanzas/eso/materias');
+        $this->assertSame(200, $res['status']);
+        $data = $res['json']['data'];
+        $this->assertGreaterThanOrEqual(40, count($data));
+        $this->assertSame('1ESO', $data[0]['curso']);
+        $this->assertIsInt($data[0]['periodos']);
+        $this->assertIsInt($data[0]['grupo_periodos']);
+        $this->assertIsInt($data[0]['orden']);
+        foreach ($data as $m) {
+            $this->assertTrue($m['grupo_elegir'] === null || is_int($m['grupo_elegir']));
+            $this->assertTrue($m['periodos'] === null || is_int($m['periodos']));
+        }
+        $hit = array_filter(
+            $data,
+            fn ($m) => $m['nombre_es'] === 'La Constitución Española y la Unión Europea' && $m['tipo'] === 'optativa'
+        );
+        $this->assertNotEmpty($hit);
+    }
+
+    public function testMateriasDeEnsenanzaInexistente404(): void
+    {
+        $res = $this->anon()->get('/api/v1/ensenanzas/no-existe-' . bin2hex(random_bytes(3)) . '/materias');
+        $this->assertSame(404, $res['status']);
+    }
+
+    public function testMateriasDeFpVacias(): void
+    {
+        $res = $this->anon()->get('/api/v1/ensenanzas/desarrollo-aplicaciones-web/materias');
+        $this->assertSame(200, $res['status']);
+        $this->assertSame([], $res['json']['data']);
+    }
+
+    public function testOptativasInventadasNoSonPublicas(): void
+    {
+        $res = $this->anon()->get('/api/v1/materias-optativas');
+        $this->assertSame(200, $res['status']);
+        $slugs = array_column($res['json']['data'], 'slug');
+        $this->assertNotContains('robotica', $slugs);
+        $this->assertContains('psicologia', $slugs);
+    }
+
     public function testSitemapSoloIncluyeContenidoPublicado(): void
     {
         $admin = $this->as('admin');

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Seed;
 
+use App\Support\Slug;
 use DateTimeImmutable;
 
 /**
@@ -271,8 +272,8 @@ final class DemoContent
                 'titulo_en' => 'Compulsory Secondary Education',
                 'requisitos_es' => 'Haber finalizado la Educación Primaria. La etapa es obligatoria y gratuita entre los 12 y los 16 años.',
                 'requisitos_en' => 'Completion of primary education. Compulsory and free between the ages of 12 and 16.',
-                'duracion_es' => '4 cursos',
-                'duracion_en' => '4 years',
+                'duracion_es' => '4 cursos, presencial',
+                'duracion_en' => '4 years, on-site',
                 'salidas_es' => 'Bachillerato, ciclos de Formación Profesional de grado medio o incorporación al mundo laboral.',
                 'salidas_en' => 'Baccalaureate, intermediate vocational training or employment.',
                 'orden' => 1,
@@ -283,27 +284,55 @@ final class DemoContent
                 'familia' => null,
                 'titulo_es' => 'Bachillerato',
                 'titulo_en' => 'Baccalaureate',
-                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria.',
-                'requisitos_en' => 'Compulsory Secondary Education certificate.',
-                'duracion_es' => '2 cursos',
-                'duracion_en' => '2 years',
+                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria. El centro imparte las modalidades de Ciencias y Tecnología y de Humanidades y Ciencias Sociales; las de Artes y General se cursan en otros institutos de Lorca.',
+                'requisitos_en' => 'Compulsory Secondary Education certificate. The school offers the Science and Technology and the Humanities and Social Sciences tracks; the Arts and General tracks are taught at other secondary schools in Lorca.',
+                'duracion_es' => '2 cursos, presencial',
+                'duracion_en' => '2 years, on-site',
                 'salidas_es' => 'Estudios universitarios, ciclos de Formación Profesional de grado superior o mundo laboral.',
                 'salidas_en' => 'University studies, advanced vocational training or employment.',
                 'orden' => 2,
             ],
             [
+                'slug' => 'bachillerato-ciencias-tecnologia',
+                'tipo' => 'bachillerato',
+                'familia' => null,
+                'titulo_es' => 'Bachillerato de Ciencias y Tecnología',
+                'titulo_en' => 'Baccalaureate in Science and Technology',
+                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria.',
+                'requisitos_en' => 'Compulsory Secondary Education certificate.',
+                'duracion_es' => '2 cursos, presencial',
+                'duracion_en' => '2 years, on-site',
+                'salidas_es' => 'Grados universitarios de ciencias, ciencias de la salud e ingeniería y arquitectura, y ciclos de Formación Profesional de grado superior.',
+                'salidas_en' => 'University degrees in science, health sciences, engineering and architecture, and advanced vocational training.',
+                'orden' => 3,
+            ],
+            [
+                'slug' => 'bachillerato-humanidades-ciencias-sociales',
+                'tipo' => 'bachillerato',
+                'familia' => null,
+                'titulo_es' => 'Bachillerato de Humanidades y Ciencias Sociales',
+                'titulo_en' => 'Baccalaureate in Humanities and Social Sciences',
+                'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria.',
+                'requisitos_en' => 'Compulsory Secondary Education certificate.',
+                'duracion_es' => '2 cursos, presencial',
+                'duracion_en' => '2 years, on-site',
+                'salidas_es' => 'Grados universitarios de artes y humanidades y de ciencias sociales y jurídicas, y ciclos de Formación Profesional de grado superior.',
+                'salidas_en' => 'University degrees in arts and humanities and in social and legal sciences, and advanced vocational training.',
+                'orden' => 4,
+            ],
+            [
                 'slug' => 'fp-basica-informatica-comunicaciones',
                 'tipo' => 'fp',
                 'familia' => 'Informática y Comunicaciones',
-                'titulo_es' => 'FP Básica en Informática y Comunicaciones',
+                'titulo_es' => 'Grado Básico en Informática y Comunicaciones',
                 'titulo_en' => 'Basic Vocational Training in IT and Communications',
                 'requisitos_es' => 'Tener entre 15 y 17 años, haber cursado 3º de ESO (o excepcionalmente 2º) y contar con la propuesta del equipo docente.',
                 'requisitos_en' => 'Aged 15 to 17, having completed year 3 of ESO (or exceptionally year 2) and recommended by the teaching team.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
+                'duracion_es' => '2 cursos (2.000 horas), presencial',
+                'duracion_en' => '2 years (2,000 hours), on-site',
                 'salidas_es' => 'Montaje y mantenimiento de equipos y redes, operaciones auxiliares informáticas y acceso a ciclos de grado medio.',
                 'salidas_en' => 'Computer and network assembly and maintenance, IT support tasks and access to intermediate vocational training.',
-                'orden' => 3,
+                'orden' => 5,
             ],
             [
                 'slug' => 'desarrollo-aplicaciones-web',
@@ -313,11 +342,11 @@ final class DemoContent
                 'titulo_en' => 'Web Application Development',
                 'requisitos_es' => 'Título de Bachillerato, de Técnico o de Técnico Superior, o prueba de acceso a ciclos formativos.',
                 'requisitos_en' => 'Baccalaureate, technician or advanced technician certificate, or vocational access exam.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
+                'duracion_es' => '2 cursos (2.000 horas), presencial',
+                'duracion_en' => '2 years (2,000 hours), on-site',
                 'salidas_es' => 'Desarrollo web frontend y backend, administración de sistemas y despliegue de aplicaciones.',
                 'salidas_en' => 'Frontend and backend web development, systems administration and application deployment.',
-                'orden' => 4,
+                'orden' => 6,
             ],
             [
                 'slug' => 'gestion-administrativa',
@@ -327,11 +356,11 @@ final class DemoContent
                 'titulo_en' => 'Administrative Management',
                 'requisitos_es' => 'Título de Graduado en Educación Secundaria Obligatoria o prueba de acceso.',
                 'requisitos_en' => 'Compulsory Secondary Education certificate or access exam.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
+                'duracion_es' => '2 cursos (2.000 horas), presencial',
+                'duracion_en' => '2 years (2,000 hours), on-site',
                 'salidas_es' => 'Gestión administrativa en empresas, asesorías y administraciones públicas.',
                 'salidas_en' => 'Administrative management in companies, consultancies and public administrations.',
-                'orden' => 5,
+                'orden' => 7,
             ],
             [
                 'slug' => 'administracion-finanzas',
@@ -341,11 +370,11 @@ final class DemoContent
                 'titulo_en' => 'Administration and Finance',
                 'requisitos_es' => 'Título de Bachillerato, de Técnico o de Técnico Superior, o prueba de acceso a ciclos formativos de grado superior.',
                 'requisitos_en' => 'Baccalaureate, technician or advanced technician certificate, or advanced vocational access exam.',
-                'duracion_es' => '2 cursos (2.000 horas)',
-                'duracion_en' => '2 years (2,000 hours)',
+                'duracion_es' => '2 cursos (2.000 horas), presencial',
+                'duracion_en' => '2 years (2,000 hours), on-site',
                 'salidas_es' => 'Administración, contabilidad, finanzas y recursos humanos en empresas, asesorías, entidades financieras y administraciones públicas.',
                 'salidas_en' => 'Administration, accounting, finance and human resources in companies, consultancies, banks and public administrations.',
-                'orden' => 6,
+                'orden' => 8,
             ],
         ];
     }
@@ -355,13 +384,14 @@ final class DemoContent
      * corresponde a la oferta real del centro: el seed lo archiva (no borra)
      * en bases de datos existentes.
      *
-     * @return array{ensenanzas:list<string>,departamentos:list<string>}
+     * @return array{ensenanzas:list<string>,departamentos:list<string>,materias_optativas:list<string>}
      */
     public static function retirados(): array
     {
         return [
             'ensenanzas' => ['sistemas-microinformaticos-redes', 'instalaciones-electricas-automaticas'],
             'departamentos' => ['electricidad'],
+            'materias_optativas' => ['robotica', 'astronomia', 'teatro', 'fotografia', 'ajedrez', 'cultura-cientifica'],
         ];
     }
 
@@ -374,122 +404,351 @@ final class DemoContent
     public static function modulos(): array
     {
         return [
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3009 Ciencias aplicadas I', 'nombre_en' => '3009 Applied sciences I', 'horas' => 165, 'orden' => 1],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3011 Comunicación y sociedad I', 'nombre_en' => '3011 Communication and society I', 'horas' => 198, 'orden' => 2],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3015 Equipos eléctricos y electrónicos', 'nombre_en' => '3015 Electrical and electronic equipment', 'horas' => 264, 'orden' => 3],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3029 Montaje y mantenimiento de sistemas y componentes informáticos', 'nombre_en' => '3029 Assembly and maintenance of computer systems and components', 'horas' => 297, 'orden' => 4],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3012 Comunicación y sociedad II', 'nombre_en' => '3012 Communication and society II', 'horas' => 175, 'orden' => 5],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3016 Instalación y mantenimiento de redes para transmisión de datos', 'nombre_en' => '3016 Installation and maintenance of data networks', 'horas' => 200, 'orden' => 6],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3019 Ciencias aplicadas II', 'nombre_en' => '3019 Applied sciences II', 'horas' => 150, 'orden' => 7],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3030 Operaciones auxiliares para la configuración y la explotación', 'nombre_en' => '3030 Auxiliary configuration and operation tasks', 'horas' => 200, 'orden' => 8],
-            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3032 Formación en centros de trabajo', 'nombre_en' => '3032 Workplace training', 'horas' => 260, 'orden' => 9],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0483 Sistemas informáticos', 'nombre_en' => '0483 Computer systems', 'horas' => 160, 'orden' => 1],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0484 Bases de datos', 'nombre_en' => '0484 Databases', 'horas' => 192, 'orden' => 2],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0485 Programación', 'nombre_en' => '0485 Programming', 'horas' => 256, 'orden' => 3],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0373 Lenguajes de marcas y sistemas de gestión de información', 'nombre_en' => '0373 Markup languages and information management systems', 'horas' => 128, 'orden' => 4],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0487 Entornos de desarrollo', 'nombre_en' => '0487 Development environments', 'horas' => 96, 'orden' => 5],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0612 Desarrollo web en entorno cliente', 'nombre_en' => '0612 Client-side web development', 'horas' => 140, 'orden' => 6],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0613 Desarrollo web en entorno servidor', 'nombre_en' => '0613 Server-side web development', 'horas' => 160, 'orden' => 7],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0614 Despliegue de aplicaciones web', 'nombre_en' => '0614 Web application deployment', 'horas' => 100, 'orden' => 8],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0615 Diseño de interfaces web', 'nombre_en' => '0615 Web interface design', 'horas' => 120, 'orden' => 9],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0616 Proyecto de desarrollo de aplicaciones web', 'nombre_en' => '0616 Web application development project', 'horas' => 40, 'orden' => 10],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0617 Formación y orientación laboral', 'nombre_en' => '0617 Vocational training and guidance', 'horas' => 96, 'orden' => 11],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0618 Empresa e iniciativa emprendedora', 'nombre_en' => '0618 Business and entrepreneurship', 'horas' => 60, 'orden' => 12],
-            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0619 Formación en centros de trabajo', 'nombre_en' => '0619 Workplace training', 'horas' => 400, 'orden' => 13],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0437 Comunicación empresarial y atención al cliente', 'nombre_en' => '0437 Business communication and customer service', 'horas' => 160, 'orden' => 1],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0438 Operaciones administrativas de compra-venta', 'nombre_en' => '0438 Purchase and sale administrative operations', 'horas' => 128, 'orden' => 2],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0439 Empresa y Administración', 'nombre_en' => '0439 Business and public administration', 'horas' => 96, 'orden' => 3],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0440 Tratamiento informático de la información', 'nombre_en' => '0440 Computer information processing', 'horas' => 224, 'orden' => 4],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0441 Técnica contable', 'nombre_en' => '0441 Accounting techniques', 'horas' => 96, 'orden' => 5],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0442 Operaciones administrativas de recursos humanos', 'nombre_en' => '0442 Human resources administrative operations', 'horas' => 126, 'orden' => 6],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0443 Tratamiento de la documentación contable', 'nombre_en' => '0443 Accounting documentation processing', 'horas' => 126, 'orden' => 7],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0444 Inglés', 'nombre_en' => '0444 English', 'horas' => 160, 'orden' => 8],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0446 Empresa en el aula', 'nombre_en' => '0446 Classroom company', 'horas' => 168, 'orden' => 9],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0448 Operaciones auxiliares de gestión de tesorería', 'nombre_en' => '0448 Treasury management support operations', 'horas' => 126, 'orden' => 10],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0449 Formación y orientación laboral', 'nombre_en' => '0449 Vocational training and guidance', 'horas' => 96, 'orden' => 11],
-            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0451 Formación en centros de trabajo', 'nombre_en' => '0451 Workplace training', 'horas' => 410, 'orden' => 12],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0647 Gestión de la documentación jurídica y empresarial', 'nombre_en' => '0647 Legal and business documentation management', 'horas' => 96, 'orden' => 1],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0648 Recursos humanos y responsabilidad social corporativa', 'nombre_en' => '0648 Human resources and corporate social responsibility', 'horas' => 96, 'orden' => 2],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0649 Ofimática y proceso de la información', 'nombre_en' => '0649 Office software and information processing', 'horas' => 224, 'orden' => 3],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0650 Proceso integral de la actividad comercial', 'nombre_en' => '0650 Integrated commercial activity process', 'horas' => 192, 'orden' => 4],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0651 Comunicación y atención al cliente', 'nombre_en' => '0651 Communication and customer service', 'horas' => 160, 'orden' => 5],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0179 Inglés', 'nombre_en' => '0179 English', 'horas' => 160, 'orden' => 6],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0652 Gestión de recursos humanos', 'nombre_en' => '0652 Human resources management', 'horas' => 126, 'orden' => 7],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0653 Gestión financiera', 'nombre_en' => '0653 Financial management', 'horas' => 126, 'orden' => 8],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0654 Contabilidad y fiscalidad', 'nombre_en' => '0654 Accounting and taxation', 'horas' => 147, 'orden' => 9],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0655 Gestión logística y comercial', 'nombre_en' => '0655 Logistics and commercial management', 'horas' => 105, 'orden' => 10],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0656 Simulación empresarial', 'nombre_en' => '0656 Business simulation', 'horas' => 126, 'orden' => 11],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0657 Proyecto de administración y finanzas', 'nombre_en' => '0657 Administration and finance project', 'horas' => 40, 'orden' => 12],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0658 Formación y orientación laboral', 'nombre_en' => '0658 Vocational training and guidance', 'horas' => 96, 'orden' => 13],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0659 Empresa e iniciativa emprendedora', 'nombre_en' => '0659 Business and entrepreneurship', 'horas' => 84, 'orden' => 14],
-            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0660 Formación en centros de trabajo', 'nombre_en' => '0660 Workplace training', 'horas' => 400, 'orden' => 15],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3009 Ciencias aplicadas I', 'nombre_en' => '3009 Applied sciences I', 'horas' => 140, 'orden' => 1],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => 'Comunicación y ciencias sociales I', 'nombre_en' => 'Communication and social sciences I', 'horas' => 140, 'orden' => 2],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3029 Montaje y mantenimiento de sistemas y componentes informáticos', 'nombre_en' => '3029 Assembly and maintenance of computer systems and components', 'horas' => 320, 'orden' => 3],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3030 Operaciones auxiliares para la configuración y la explotación', 'nombre_en' => '3030 Auxiliary configuration and operation tasks', 'horas' => 315, 'orden' => 4],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => 'Itinerario personal para la empleabilidad', 'nombre_en' => 'Personal employability pathway', 'horas' => 55, 'orden' => 5],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3019 Ciencias aplicadas II', 'nombre_en' => '3019 Applied sciences II', 'horas' => 130, 'orden' => 6],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => 'Comunicación y ciencias sociales II', 'nombre_en' => 'Communication and social sciences II', 'horas' => 130, 'orden' => 7],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3015 Equipos eléctricos y electrónicos', 'nombre_en' => '3015 Electrical and electronic equipment', 'horas' => 360, 'orden' => 8],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => '3016 Instalación y mantenimiento de redes para transmisión de datos', 'nombre_en' => '3016 Installation and maintenance of data networks', 'horas' => 300, 'orden' => 9],
+            ['ensenanza_slug' => 'fp-basica-informatica-comunicaciones', 'nombre_es' => 'Proyecto intermodular de aprendizaje colaborativo', 'nombre_en' => 'Collaborative learning intermodular project', 'horas' => 50, 'orden' => 10],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0373 Lenguajes de marcas y sistemas de gestión de información', 'nombre_en' => '0373 Markup languages and information management systems', 'horas' => 135, 'orden' => 1],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0483 Sistemas informáticos', 'nombre_en' => '0483 Computer systems', 'horas' => 175, 'orden' => 2],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0484 Bases de datos', 'nombre_en' => '0484 Databases', 'horas' => 175, 'orden' => 3],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0485 Programación', 'nombre_en' => '0485 Programming', 'horas' => 240, 'orden' => 4],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0487 Entornos de desarrollo', 'nombre_en' => '0487 Development environments', 'horas' => 105, 'orden' => 5],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '1709 Itinerario personal para la empleabilidad I', 'nombre_en' => '1709 Personal employability pathway I', 'horas' => 90, 'orden' => 6],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '1665 Digitalización aplicada a los sectores productivos (GS)', 'nombre_en' => '1665 Digitalisation applied to productive sectors', 'horas' => 30, 'orden' => 7],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0179 Inglés profesional (GS)', 'nombre_en' => '0179 Professional English', 'horas' => 70, 'orden' => 8],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0612 Desarrollo web en entorno cliente', 'nombre_en' => '0612 Client-side web development', 'horas' => 195, 'orden' => 9],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0613 Desarrollo web en entorno servidor', 'nombre_en' => '0613 Server-side web development', 'horas' => 250, 'orden' => 10],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0614 Despliegue de aplicaciones web', 'nombre_en' => '0614 Web application deployment', 'horas' => 130, 'orden' => 11],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0615 Diseño de interfaces web', 'nombre_en' => '0615 Web interface design', 'horas' => 195, 'orden' => 12],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => 'Optativa', 'nombre_en' => 'Elective module', 'horas' => 80, 'orden' => 13],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '1708 Sostenibilidad aplicada al sistema productivo', 'nombre_en' => '1708 Sustainability applied to the production system', 'horas' => 30, 'orden' => 14],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '1710 Itinerario personal para la empleabilidad II', 'nombre_en' => '1710 Personal employability pathway II', 'horas' => 50, 'orden' => 15],
+            ['ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nombre_es' => '0616 Proyecto intermodular de desarrollo de aplicaciones web', 'nombre_en' => '0616 Intermodular web application development project', 'horas' => 50, 'orden' => 16],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0437 Comunicación empresarial y atención al cliente', 'nombre_en' => '0437 Business communication and customer service', 'horas' => 135, 'orden' => 1],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0438 Operaciones administrativas de compra-venta', 'nombre_en' => '0438 Purchase and sale administrative operations', 'horas' => 175, 'orden' => 2],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0439 Empresa y Administración', 'nombre_en' => '0439 Business and public administration', 'horas' => 105, 'orden' => 3],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0440 Tratamiento informático de la información', 'nombre_en' => '0440 Computer information processing', 'horas' => 280, 'orden' => 4],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0441 Técnica contable', 'nombre_en' => '0441 Accounting techniques', 'horas' => 135, 'orden' => 5],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '1709 Itinerario personal para la empleabilidad I', 'nombre_en' => '1709 Personal employability pathway I', 'horas' => 90, 'orden' => 6],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '1664 Digitalización aplicada a los sectores productivos (GM)', 'nombre_en' => '1664 Digitalisation applied to productive sectors', 'horas' => 30, 'orden' => 7],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0156 Inglés profesional (GM)', 'nombre_en' => '0156 Professional English', 'horas' => 70, 'orden' => 8],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0442 Operaciones administrativas de recursos humanos', 'nombre_en' => '0442 Human resources administrative operations', 'horas' => 165, 'orden' => 9],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0443 Tratamiento de la documentación contable', 'nombre_en' => '0443 Accounting documentation processing', 'horas' => 165, 'orden' => 10],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0446 Empresa en el aula', 'nombre_en' => '0446 Classroom company', 'horas' => 215, 'orden' => 11],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '0448 Operaciones auxiliares de gestión de tesorería', 'nombre_en' => '0448 Treasury management support operations', 'horas' => 165, 'orden' => 12],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Inglés profesional II (GM)', 'nombre_en' => 'Professional English II', 'horas' => 60, 'orden' => 13],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Optativa', 'nombre_en' => 'Elective module', 'horas' => 80, 'orden' => 14],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '1710 Itinerario personal para la empleabilidad II', 'nombre_en' => '1710 Personal employability pathway II', 'horas' => 50, 'orden' => 15],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => '1708 Sostenibilidad aplicada al sistema productivo', 'nombre_en' => '1708 Sustainability applied to the production system', 'horas' => 30, 'orden' => 16],
+            ['ensenanza_slug' => 'gestion-administrativa', 'nombre_es' => 'Proyecto intermodular de gestión administrativa', 'nombre_en' => 'Intermodular administrative management project', 'horas' => 50, 'orden' => 17],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0647 Gestión de la documentación jurídica y empresarial', 'nombre_en' => '0647 Legal and business documentation management', 'horas' => 110, 'orden' => 1],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0648 Recursos humanos y responsabilidad social corporativa', 'nombre_en' => '0648 Human resources and corporate social responsibility', 'horas' => 75, 'orden' => 2],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0649 Ofimática y proceso de la información', 'nombre_en' => '0649 Office software and information processing', 'horas' => 245, 'orden' => 3],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0650 Proceso integral de la actividad comercial', 'nombre_en' => '0650 Integrated commercial activity process', 'horas' => 210, 'orden' => 4],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0651 Comunicación y atención al cliente', 'nombre_en' => '0651 Communication and customer service', 'horas' => 180, 'orden' => 5],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '1709 Itinerario personal para la empleabilidad I', 'nombre_en' => '1709 Personal employability pathway I', 'horas' => 90, 'orden' => 6],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '1665 Digitalización aplicada a los sectores productivos (GS)', 'nombre_en' => '1665 Digitalisation applied to productive sectors', 'horas' => 30, 'orden' => 7],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0179 Inglés profesional (GS)', 'nombre_en' => '0179 Professional English', 'horas' => 70, 'orden' => 8],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0652 Gestión de recursos humanos', 'nombre_en' => '0652 Human resources management', 'horas' => 100, 'orden' => 9],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0653 Gestión financiera', 'nombre_en' => '0653 Financial management', 'horas' => 165, 'orden' => 10],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0654 Contabilidad y fiscalidad', 'nombre_en' => '0654 Accounting and taxation', 'horas' => 195, 'orden' => 11],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0655 Gestión logística y comercial', 'nombre_en' => '0655 Logistics and commercial management', 'horas' => 130, 'orden' => 12],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0656 Simulación empresarial', 'nombre_en' => '0656 Business simulation', 'horas' => 130, 'orden' => 13],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => 'Optativa', 'nombre_en' => 'Elective module', 'horas' => 80, 'orden' => 14],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '1710 Itinerario personal para la empleabilidad II', 'nombre_en' => '1710 Personal employability pathway II', 'horas' => 50, 'orden' => 15],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '1708 Sostenibilidad aplicada al sistema productivo', 'nombre_en' => '1708 Sustainability applied to the production system', 'horas' => 30, 'orden' => 16],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => 'M179 Inglés profesional II (GS)', 'nombre_en' => 'M179 Professional English II', 'horas' => 60, 'orden' => 17],
+            ['ensenanza_slug' => 'administracion-finanzas', 'nombre_es' => '0657 Proyecto intermodular de administración y finanzas', 'nombre_en' => '0657 Intermodular administration and finance project', 'horas' => 50, 'orden' => 18],
         ];
     }
 
-    /** @return list<array{slug:string,nombre_es:string,nombre_en:string,descripcion_es:string,descripcion_en:string}> */
+    /**
+     * Plan de estudios oficial de ESO y de las dos modalidades de Bachillerato del
+     * centro (spec T0-8 §5; fuentes: Decretos 235/2022, 158/2024 y 251/2022 de la
+     * Región de Murcia). Única fuente de `materias_plan` y de las optativas.
+     *
+     * @return list<array{ensenanza_slug:string,curso:string,grupos:list<array{tipo:string,grupo_es:string,grupo_en:string,periodos:int,elegir:int|null,materias:list<array{nombre_es:string,nombre_en:string,periodos:int}>}>}>
+     */
+    public static function planEstudios(): array
+    {
+        $m = static fn (string $es, string $en, int $p): array => ['nombre_es' => $es, 'nombre_en' => $en, 'periodos' => $p];
+        $g = static fn (string $tipo, string $es, string $en, int $periodos, ?int $elegir, array $materias): array => [
+            'tipo' => $tipo, 'grupo_es' => $es, 'grupo_en' => $en, 'periodos' => $periodos,
+            'elegir' => $elegir, 'materias' => $materias,
+        ];
+
+        $religion = static fn (int $p): array => $m('Religión / Atención Educativa', 'Religion / Alternative Studies', $p);
+        $sle = static fn (string $rom, int $p): array => $m(
+            'Segunda Lengua Extranjera' . ($rom !== '' ? " $rom" : '') . ' (Francés)',
+            'Second Foreign Language' . ($rom !== '' ? " $rom" : '') . ' (French)',
+            $p
+        );
+        $fisica = static fn (int $p): array => $m('Educación Física', 'Physical Education', $p);
+        $plastica = static fn (int $p): array => $m('Educación Plástica, Visual y Audiovisual', 'Visual and Audiovisual Arts', $p);
+        $geo = static fn (int $p): array => $m('Geografía e Historia', 'Geography and History', $p);
+        $lengua = static fn (int $p): array => $m('Lengua Castellana y Literatura', 'Spanish Language and Literature', $p);
+        $ingles = static fn (int $p): array => $m('Lengua Extranjera (Inglés)', 'Foreign Language (English)', $p);
+        $mates = static fn (int $p): array => $m('Matemáticas', 'Mathematics', $p);
+        $musica = static fn (int $p): array => $m('Música', 'Music', $p);
+        $tecno = static fn (int $p): array => $m('Tecnología y Digitalización', 'Technology and Digitalisation', $p);
+        $bio = static fn (int $p): array => $m('Biología y Geología', 'Biology and Geology', $p);
+        $fyq = static fn (int $p): array => $m('Física y Química', 'Physics and Chemistry', $p);
+
+        $comunes = static fn (array $materias): array => $g('comun', 'Materias comunes', 'Common subjects', 27, null, $materias);
+        $refuerzo = $g(
+            'comun',
+            'Segunda lengua extranjera o, a propuesta del equipo docente, refuerzo',
+            'Second foreign language or, as proposed by the teaching team, support',
+            2,
+            1,
+            [
+                $sle('', 2),
+                $m('Refuerzo de la Competencia en Comunicación Lingüística', 'Linguistic Communication Support', 2),
+            ]
+        );
+        $tutoria = $g('tutoria', 'Tutoría', 'Tutorial', 1, null, [$m('Tutoría', 'Tutorial', 1)]);
+
+        $eso = [
+            ['ensenanza_slug' => 'eso', 'curso' => '1ESO', 'grupos' => [
+                $comunes([
+                    $bio(3), $fisica(2), $plastica(2), $geo(3), $lengua(4), $ingles(4), $mates(4), $tecno(3), $religion(2),
+                ]),
+                $refuerzo,
+                $tutoria,
+            ]],
+            ['ensenanza_slug' => 'eso', 'curso' => '2ESO', 'grupos' => [
+                $comunes([
+                    $m('Educación en Valores Cívicos y Éticos', 'Civic and Ethical Values', 1),
+                    $fisica(2), $plastica(2), $fyq(3), $geo(3), $lengua(4), $ingles(4), $mates(4), $musica(2), $religion(2),
+                ]),
+                $refuerzo,
+                $tutoria,
+            ]],
+            ['ensenanza_slug' => 'eso', 'curso' => '3ESO', 'grupos' => [
+                $comunes([
+                    $bio(3), $fisica(2), $fyq(2), $geo(3), $lengua(4), $ingles(4), $mates(4), $musica(2), $tecno(2), $religion(1),
+                ]),
+                $g('optativa', 'Una materia optativa a elegir', 'One elective subject to choose', 2, 1, [
+                    $m('Artes Escénicas y Danza', 'Performing Arts and Dance', 2),
+                    $m('Comunicación Audiovisual', 'Audiovisual Communication', 2),
+                    $m('Cultura Clásica', 'Classical Culture', 2),
+                    $m('Digitalización Creativa', 'Creative Digitalisation', 2),
+                    $m('Emprendimiento Personal y Social', 'Personal and Social Entrepreneurship', 2),
+                    $m('La Constitución Española y la Unión Europea', 'The Spanish Constitution and the European Union', 2),
+                    $sle('', 2),
+                ]),
+                $tutoria,
+            ]],
+            ['ensenanza_slug' => 'eso', 'curso' => '4ESO', 'grupos' => [
+                $g('comun', 'Materias comunes', 'Common subjects', 14, null, [
+                    $fisica(2), $geo(3), $lengua(4), $ingles(4), $religion(1),
+                ]),
+                $g('comun', 'Matemáticas', 'Mathematics', 4, 1, [
+                    $m('Matemáticas A', 'Mathematics A', 4),
+                    $m('Matemáticas B', 'Mathematics B', 4),
+                ]),
+                $g('opcion', 'Tres materias a elegir', 'Three subjects to choose', 9, 3, [
+                    $m('Biología y Geología', 'Biology and Geology', 3),
+                    $m('Digitalización', 'Digitalisation', 3),
+                    $m('Economía y Emprendimiento', 'Economics and Entrepreneurship', 3),
+                    $m('Expresión Artística', 'Artistic Expression', 3),
+                    $m('Física y Química', 'Physics and Chemistry', 3),
+                    $m('Formación y Orientación Personal y Profesional', 'Personal and Career Guidance', 3),
+                    $m('Latín', 'Latin', 3),
+                    $m('Música', 'Music', 3),
+                    $sle('', 3),
+                    $m('Tecnología', 'Technology', 3),
+                ]),
+                $g('optativa', 'Proyecto de investigación', 'Research Project', 2, 1, [
+                    $m('Creaciones Audiovisuales y Plásticas', 'Audiovisual and Visual Arts Creation', 2),
+                    $m('Creaciones Escénico-Musicales', 'Stage and Music Creation', 2),
+                    $m('Educación Financiera y Consumo Responsable', 'Financial Education and Responsible Consumption', 2),
+                    $m('El Mundo Clásico: Lenguaje, Historia y Patrimonio', 'The Classical World: Language, History and Heritage', 2),
+                    $m('Filosofía, Retórica y Argumentación', 'Philosophy, Rhetoric and Argumentation', 2),
+                    $m('Investigación Científica e Innovación Tecnológica', 'Scientific Research and Technological Innovation', 2),
+                ]),
+                $tutoria,
+            ]],
+        ];
+
+        $optativas1 = $g('optativa', 'Optativas: una de 4 periodos o dos de 2', 'Electives: one of 4 periods or two of 2', 4, null, [
+            $sle('I', 4),
+            $m('Otra materia de modalidad', 'Another subject from the track', 4),
+            $m('Anatomía Aplicada', 'Applied Anatomy', 2),
+            $m('Digitalización y Ofimática', 'Digitalisation and Office Software', 2),
+            $m('Finanzas Responsables', 'Responsible Finance', 2),
+            $m('Herencia y Mitología Clásicas', 'Classical Heritage and Mythology', 2),
+            $m('Música, Espectáculo y Comunicación', 'Music, Performance and Communication', 2),
+        ]);
+        $optativas2 = $g('optativa', 'Optativas: una de 4 periodos o dos de 2', 'Electives: one of 4 periods or two of 2', 4, null, [
+            $m('Fundamentos de Administración y Gestión', 'Fundamentals of Administration and Management', 4),
+            $m('Otra materia de modalidad', 'Another subject from the track', 4),
+            $sle('II', 4),
+            $m('Digitalización y Programación', 'Digitalisation and Programming', 2),
+            $m('Electrotecnia', 'Electrical Engineering', 2),
+            $m('Imagen Digital', 'Digital Imaging', 2),
+            $m('Imagen y Sonido', 'Image and Sound', 2),
+            $m('Nuevos Medios Audiovisuales', 'New Audiovisual Media', 2),
+            $m('Pervivencia Clásica y Mitología', 'Classical Legacy and Mythology', 2),
+            $m('Producción e Interpretación Musical', 'Music Production and Performance', 2),
+            $m('Psicología', 'Psychology', 2),
+        ]);
+        $comunes1 = $g('comun', 'Materias comunes', 'Common subjects', 15, null, [
+            $fisica(2),
+            $m('Filosofía', 'Philosophy', 3),
+            $m('Lengua Castellana y Literatura I', 'Spanish Language and Literature I', 5),
+            $m('Lengua Extranjera I (Inglés)', 'Foreign Language I (English)', 4),
+            $religion(1),
+        ]);
+        $comunes2 = $g('comun', 'Materias comunes', 'Common subjects', 15, null, [
+            $m('Historia de España', 'History of Spain', 4),
+            $m('Historia de la Filosofía', 'History of Philosophy', 3),
+            $m('Lengua Castellana y Literatura II', 'Spanish Language and Literature II', 3),
+            $m('Lengua Extranjera II (Inglés)', 'Foreign Language II (English)', 4),
+            $religion(1),
+        ]);
+        $obligatoria = static fn (array $materias): array => $g(
+            'modalidad', 'Una materia obligatoria', 'One compulsory subject', 4, 1, $materias
+        );
+        $aElegir = static fn (array $materias): array => $g(
+            'modalidad',
+            'Dos materias a elegir (distintas de la obligatoria)',
+            'Two subjects to choose (different from the compulsory one)',
+            8,
+            2,
+            $materias
+        );
+        $mcs1 = $m('Matemáticas Aplicadas a las Ciencias Sociales I', 'Mathematics Applied to Social Sciences I', 4);
+        $mcs2 = $m('Matemáticas Aplicadas a las Ciencias Sociales II', 'Mathematics Applied to Social Sciences II', 4);
+        $latin1 = $m('Latín I', 'Latin I', 4);
+        $latin2 = $m('Latín II', 'Latin II', 4);
+
+        $ct = 'bachillerato-ciencias-tecnologia';
+        $hcs = 'bachillerato-humanidades-ciencias-sociales';
+        $bach = [
+            ['ensenanza_slug' => $ct, 'curso' => '1BACH', 'grupos' => [
+                $comunes1,
+                $obligatoria([$m('Matemáticas I', 'Mathematics I', 4)]),
+                $aElegir([
+                    $m('Biología, Geología y Ciencias Ambientales', 'Biology, Geology and Environmental Sciences', 4),
+                    $m('Dibujo Técnico I', 'Technical Drawing I', 4),
+                    $m('Física y Química', 'Physics and Chemistry', 4),
+                    $m('Tecnología e Ingeniería I', 'Technology and Engineering I', 4),
+                ]),
+                $optativas1,
+            ]],
+            ['ensenanza_slug' => $ct, 'curso' => '2BACH', 'grupos' => [
+                $comunes2,
+                $obligatoria([$m('Matemáticas II', 'Mathematics II', 4), $mcs2]),
+                $aElegir([
+                    $m('Biología', 'Biology', 4),
+                    $m('Dibujo Técnico II', 'Technical Drawing II', 4),
+                    $m('Física', 'Physics', 4),
+                    $m('Geología y Ciencias Ambientales', 'Geology and Environmental Sciences', 4),
+                    $m('Química', 'Chemistry', 4),
+                    $m('Tecnología e Ingeniería II', 'Technology and Engineering II', 4),
+                ]),
+                $optativas2,
+            ]],
+            ['ensenanza_slug' => $hcs, 'curso' => '1BACH', 'grupos' => [
+                $comunes1,
+                $obligatoria([$latin1, $mcs1]),
+                $aElegir([
+                    $m('Economía', 'Economics', 4),
+                    $m('Griego I', 'Greek I', 4),
+                    $m('Historia del Mundo Contemporáneo', 'Contemporary World History', 4),
+                    $latin1,
+                    $m('Literatura Universal', 'World Literature', 4),
+                    $mcs1,
+                ]),
+                $optativas1,
+            ]],
+            ['ensenanza_slug' => $hcs, 'curso' => '2BACH', 'grupos' => [
+                $comunes2,
+                $obligatoria([$latin2, $mcs2]),
+                $aElegir([
+                    $m('Empresa y Diseño de Modelos de Negocio', 'Business and Business Model Design', 4),
+                    $m('Geografía', 'Geography', 4),
+                    $m('Griego II', 'Greek II', 4),
+                    $m('Historia del Arte', 'Art History', 4),
+                    $latin2,
+                    $mcs2,
+                ]),
+                $optativas2,
+            ]],
+        ];
+
+        return [...$eso, ...$bach];
+    }
+
+    /**
+     * Optativas reales: todas las materias `optativa` del plan salvo «Otra materia
+     * de modalidad». Sin descripciones (el centro no las publica).
+     *
+     * @return list<array{slug:string,nombre_es:string,nombre_en:string,descripcion_es:null,descripcion_en:null}>
+     */
     public static function materiasOptativas(): array
     {
-        return [
-            [
-                'slug' => 'robotica',
-                'nombre_es' => 'Robótica',
-                'nombre_en' => 'Robotics',
-                'descripcion_es' => 'Diseño, construcción y programación de robots con placas y sensores.',
-                'descripcion_en' => 'Design, construction and programming of robots with boards and sensors.',
-            ],
-            [
-                'slug' => 'astronomia',
-                'nombre_es' => 'Astronomía',
-                'nombre_en' => 'Astronomy',
-                'descripcion_es' => 'Observación del cielo, sistema solar y manejo de telescopios.',
-                'descripcion_en' => 'Sky observation, solar system and telescope handling.',
-            ],
-            [
-                'slug' => 'teatro',
-                'nombre_es' => 'Teatro',
-                'nombre_en' => 'Theatre',
-                'descripcion_es' => 'Expresión corporal, voz y montaje de una obra de fin de curso.',
-                'descripcion_en' => 'Body expression, voice and staging of an end-of-year play.',
-            ],
-            [
-                'slug' => 'fotografia',
-                'nombre_es' => 'Fotografía',
-                'nombre_en' => 'Photography',
-                'descripcion_es' => 'Composición, iluminación y edición digital de imágenes.',
-                'descripcion_en' => 'Composition, lighting and digital image editing.',
-            ],
-            [
-                'slug' => 'ajedrez',
-                'nombre_es' => 'Ajedrez',
-                'nombre_en' => 'Chess',
-                'descripcion_es' => 'Táctica, estrategia y participación en torneos escolares.',
-                'descripcion_en' => 'Tactics, strategy and participation in school tournaments.',
-            ],
-            [
-                'slug' => 'cultura-cientifica',
-                'nombre_es' => 'Cultura científica',
-                'nombre_en' => 'Scientific culture',
-                'descripcion_es' => 'Experimentos, divulgación y debates sobre ciencia y sociedad.',
-                'descripcion_en' => 'Experiments, outreach and debates on science and society.',
-            ],
-        ];
+        $materias = [];
+        foreach (self::optativasDelPlan() as $o) {
+            $materias[$o['slug']] ??= [
+                'slug' => $o['slug'],
+                'nombre_es' => $o['nombre_es'],
+                'nombre_en' => $o['nombre_en'],
+                'descripcion_es' => null,
+                'descripcion_en' => null,
+            ];
+        }
+
+        return array_values($materias);
     }
 
     /** @return list<array{materia_slug:string,ensenanza_slug:string,nivel:string}> */
     public static function ofertasOptativas(): array
     {
-        return [
-            ['materia_slug' => 'robotica', 'ensenanza_slug' => 'eso', 'nivel' => '3ESO'],
-            ['materia_slug' => 'robotica', 'ensenanza_slug' => 'eso', 'nivel' => '4ESO'],
-            ['materia_slug' => 'astronomia', 'ensenanza_slug' => 'eso', 'nivel' => '4ESO'],
-            ['materia_slug' => 'cultura-cientifica', 'ensenanza_slug' => 'eso', 'nivel' => '3ESO'],
-            ['materia_slug' => 'teatro', 'ensenanza_slug' => 'eso', 'nivel' => '2ESO'],
-            ['materia_slug' => 'ajedrez', 'ensenanza_slug' => 'eso', 'nivel' => '1ESO'],
-            ['materia_slug' => 'fotografia', 'ensenanza_slug' => 'bachillerato', 'nivel' => '1BACH'],
-            ['materia_slug' => 'teatro', 'ensenanza_slug' => 'bachillerato', 'nivel' => '2BACH'],
-            ['materia_slug' => 'robotica', 'ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nivel' => '1FP'],
-            ['materia_slug' => 'fotografia', 'ensenanza_slug' => 'desarrollo-aplicaciones-web', 'nivel' => '2FP'],
-        ];
+        $ofertas = [];
+        foreach (self::optativasDelPlan() as $o) {
+            $ensenanza = str_ends_with($o['curso'], 'BACH') ? 'bachillerato' : 'eso';
+            $ofertas["{$o['slug']}:$ensenanza:{$o['curso']}"] = [
+                'materia_slug' => $o['slug'],
+                'ensenanza_slug' => $ensenanza,
+                'nivel' => $o['curso'],
+            ];
+        }
+
+        return array_values($ofertas);
+    }
+
+    /** @return list<array{slug:string,nombre_es:string,nombre_en:string,curso:string}> */
+    private static function optativasDelPlan(): array
+    {
+        $out = [];
+        foreach (self::planEstudios() as $entrada) {
+            foreach ($entrada['grupos'] as $grupo) {
+                if ($grupo['tipo'] !== 'optativa') {
+                    continue;
+                }
+                foreach ($grupo['materias'] as $materia) {
+                    if ($materia['nombre_es'] === 'Otra materia de modalidad') {
+                        continue;
+                    }
+                    $out[] = [
+                        'slug' => Slug::from($materia['nombre_es']),
+                        'nombre_es' => $materia['nombre_es'],
+                        'nombre_en' => $materia['nombre_en'],
+                        'curso' => $entrada['curso'],
+                    ];
+                }
+            }
+        }
+
+        return $out;
     }
 
     /**

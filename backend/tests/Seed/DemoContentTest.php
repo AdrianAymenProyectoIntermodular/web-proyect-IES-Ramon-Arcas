@@ -391,6 +391,109 @@ final class DemoContentTest extends TestCase
         }
     }
 
+    // --- Plan de estudios (T0-8) ---
+
+    public function testModalidadesDeBachilleratoExisten(): void
+    {
+        $slugs = array_column(DemoContent::ensenanzas(), 'slug');
+        $this->assertContains('bachillerato-ciencias-tecnologia', $slugs);
+        $this->assertContains('bachillerato-humanidades-ciencias-sociales', $slugs);
+    }
+
+    public function testPlanEstudiosSumaLosPeriodosOficiales(): void
+    {
+        $totales = [];
+        foreach (DemoContent::planEstudios() as $e) {
+            $suma = array_sum(array_column($e['grupos'], 'periodos'));
+            $esperado = str_ends_with($e['curso'], 'BACH') ? 31 : 30;
+            $this->assertSame($esperado, $suma, "{$e['ensenanza_slug']} {$e['curso']}");
+            $totales[] = $e['ensenanza_slug'] . $e['curso'];
+        }
+        $this->assertSame($totales, array_values(array_unique($totales)));
+    }
+
+    public function testGruposConEleccionCuadran(): void
+    {
+        foreach (DemoContent::planEstudios() as $e) {
+            foreach ($e['grupos'] as $g) {
+                $ctx = "{$e['ensenanza_slug']} {$e['curso']} {$g['grupo_es']}";
+                $this->assertNotEmpty($g['materias'], $ctx);
+                $this->assertNotSame('', trim($g['grupo_en']), $ctx);
+                $periodos = array_unique(array_column($g['materias'], 'periodos'));
+                if ($g['elegir'] !== null && count($periodos) === 1) {
+                    $this->assertSame($g['periodos'], $g['elegir'] * $periodos[0], $ctx);
+                }
+                if ($g['elegir'] === null && in_array($g['tipo'], ['comun', 'tutoria'], true)) {
+                    $this->assertSame($g['periodos'], array_sum(array_column($g['materias'], 'periodos')), $ctx);
+                }
+            }
+        }
+    }
+
+    public function testPlanEstudiosCubreCursosYModalidades(): void
+    {
+        $cursos = [];
+        foreach (DemoContent::planEstudios() as $e) {
+            $cursos[$e['ensenanza_slug']][] = $e['curso'];
+        }
+        $this->assertSame(['1ESO', '2ESO', '3ESO', '4ESO'], $cursos['eso']);
+        $this->assertSame(['1BACH', '2BACH'], $cursos['bachillerato-ciencias-tecnologia']);
+        $this->assertSame(['1BACH', '2BACH'], $cursos['bachillerato-humanidades-ciencias-sociales']);
+        $this->assertArrayNotHasKey('bachillerato', $cursos);
+        $slugs = array_column(DemoContent::ensenanzas(), 'slug');
+        foreach (array_keys($cursos) as $slug) {
+            $this->assertContains($slug, $slugs);
+        }
+    }
+
+    public function testPlanEstudiosTiposYNombresValidos(): void
+    {
+        foreach (DemoContent::planEstudios() as $e) {
+            foreach ($e['grupos'] as $g) {
+                $this->assertContains($g['tipo'], ['comun', 'modalidad', 'opcion', 'optativa', 'tutoria']);
+                $this->assertLessThanOrEqual(160, mb_strlen($g['grupo_es']));
+                foreach ($g['materias'] as $m) {
+                    $this->assertNotSame('', trim($m['nombre_es']));
+                    $this->assertNotSame('', trim($m['nombre_en']));
+                    $this->assertLessThanOrEqual(200, mb_strlen($m['nombre_es']));
+                    $this->assertGreaterThan(0, $m['periodos']);
+                }
+            }
+        }
+    }
+
+    public function testOptativasDerivadasDelPlan(): void
+    {
+        $slugs = array_column(DemoContent::materiasOptativas(), 'slug');
+        $this->assertSame($slugs, array_values(array_unique($slugs)));
+        foreach (DemoContent::retirados()['materias_optativas'] as $retirado) {
+            $this->assertNotContains($retirado, $slugs);
+        }
+        $this->assertContains('la-constitucion-espanola-y-la-union-europea', $slugs);
+        $this->assertContains('psicologia', $slugs);
+        $this->assertNotContains('otra-materia-de-modalidad', $slugs);
+        foreach ($slugs as $slug) {
+            $this->assertMatchesRegularExpression(self::SLUG_PATTERN, $slug);
+        }
+        foreach (DemoContent::materiasOptativas() as $m) {
+            $this->assertNull($m['descripcion_es']);
+            $this->assertNull($m['descripcion_en']);
+        }
+        foreach (DemoContent::ofertasOptativas() as $o) {
+            $this->assertContains($o['materia_slug'], $slugs);
+            $this->assertContains($o['ensenanza_slug'], ['eso', 'bachillerato']);
+            $this->assertContains($o['nivel'], ['3ESO', '4ESO', '1BACH', '2BACH']);
+        }
+    }
+
+    public function testRetiradosIncluyeLasOptativasInventadas(): void
+    {
+        $this->assertSame(
+            ['robotica', 'astronomia', 'teatro', 'fotografia', 'ajedrez', 'cultura-cientifica'],
+            DemoContent::retirados()['materias_optativas']
+        );
+    }
+
     // --- Programas ---
 
     /** §6.2: «Más de veinte planes y programas del centro» (antes 8–12, ampliado en el cierre de la fase 2). */
@@ -564,14 +667,54 @@ final class DemoContentTest extends TestCase
         foreach (DemoContent::modulos() as $m) {
             $porCiclo[$m['ensenanza_slug']][] = $m['nombre_es'];
         }
+        $sinCodigo = [
+            'Optativa',
+            'Inglés profesional II (GM)',
+            'Proyecto intermodular de gestión administrativa',
+        ];
         foreach (['gestion-administrativa', 'administracion-finanzas', 'desarrollo-aplicaciones-web'] as $slug) {
             $this->assertArrayHasKey($slug, $porCiclo);
             foreach ($porCiclo[$slug] as $nombre) {
-                $this->assertMatchesRegularExpression('/^\d{4} \S/', $nombre, "código oficial en $nombre");
+                if (in_array($nombre, $sinCodigo, true)) {
+                    continue;
+                }
+                $this->assertMatchesRegularExpression('/^(\d{4}|M\d{3}) \S/', $nombre, "código oficial en $nombre");
             }
         }
         $this->assertContains('0441 Técnica contable', $porCiclo['gestion-administrativa']);
         $this->assertContains('0654 Contabilidad y fiscalidad', $porCiclo['administracion-finanzas']);
+    }
+
+    /** T0-4: las horas de los módulos suman la duración oficial de cada ciclo. */
+    public function testModulosDeFpSumanLaDuracionOficial(): void
+    {
+        $horas = [];
+        foreach (DemoContent::modulos() as $m) {
+            $horas[$m['ensenanza_slug']] = ($horas[$m['ensenanza_slug']] ?? 0) + $m['horas'];
+        }
+        foreach (['desarrollo-aplicaciones-web', 'administracion-finanzas', 'gestion-administrativa'] as $slug) {
+            $this->assertSame(2000, $horas[$slug], "horas de $slug");
+        }
+        $this->assertSame(1940, $horas['fp-basica-informatica-comunicaciones'], 'el Grado Básico excluye 60 h de tutoría');
+    }
+
+    /** T0-4: ni FCT, ni FOL, ni EIE del plan LOE anterior. */
+    public function testFpSinModulosDelPlanAnterior(): void
+    {
+        foreach (DemoContent::modulos() as $m) {
+            $this->assertDoesNotMatchRegularExpression('/^(0449|0451|0617|0618|0619|0658|0659|0660|3032)\b/', $m['nombre_es']);
+            $this->assertStringNotContainsString('Formación en centros de trabajo', $m['nombre_es']);
+        }
+    }
+
+    /** T0-4: la oferta de FP del centro es presencial (portal de oferta de FP de la Región de Murcia). */
+    public function testFpEsPresencial(): void
+    {
+        $fp = array_filter(DemoContent::ensenanzas(), fn ($e) => $e['tipo'] === 'fp');
+        $this->assertCount(4, $fp);
+        foreach ($fp as $e) {
+            $this->assertStringContainsString('presencial', $e['duracion_es'], $e['slug']);
+        }
     }
 
     /** §6.2 Inicio: cada sello de la portada enlaza a una ficha de programa existente. */
@@ -595,7 +738,7 @@ final class DemoContentTest extends TestCase
         $this->assertContains('rincon-de-pensar', array_column(DemoContent::paginas(), 'slug'));
     }
 
-    /** Oferta real de FP del centro: FP Básica de Informática, GEA, AyF y DAW (sin SMR ni Electricidad). */
+    /** Oferta real de FP del centro: Grado Básico de Informática, GEA, AyF y DAW (sin SMR ni Electricidad). */
     public function testOfertaFpEsLaDelCentro(): void
     {
         $fp = array_column(array_filter(DemoContent::ensenanzas(), fn ($e) => $e['tipo'] === 'fp'), 'slug');
@@ -615,6 +758,6 @@ final class DemoContentTest extends TestCase
             fn ($m) => substr($m['nombre_es'], 0, 4),
             array_filter(DemoContent::modulos(), fn ($m) => $m['ensenanza_slug'] === 'fp-basica-informatica-comunicaciones'),
         );
-        $this->assertSame(['3009', '3011', '3015', '3029', '3012', '3016', '3019', '3030', '3032'], array_values($codigos));
+        $this->assertSame(['3009', '3029', '3030', '3019', '3015', '3016'], array_values(array_filter($codigos, fn ($c) => ctype_digit($c))));
     }
 }

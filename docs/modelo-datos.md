@@ -1,6 +1,6 @@
 # Modelo de datos
 
-Migraciones fuente de verdad: `backend/database/migrations/001_init_schema.sql` y `002_entrega_fase2.sql` (aditiva: no modifica nada de 001).
+Migraciones fuente de verdad: `backend/database/migrations/001_init_schema.sql`, `002_entrega_fase2.sql` y `003_plan_estudios.sql` (aditivas: no modifican nada de 001).
 
 ## Entidades clave
 
@@ -10,6 +10,7 @@ Migraciones fuente de verdad: `backend/database/migrations/001_init_schema.sql` 
 - **paginas / pagina_bloques** — contenido por bloques tipados (sin jerarquía padre-hijo).
 - **noticias, avisos, eventos** — comunicación.
 - **ensenanzas / modulos** — oferta educativa.
+- **materias_plan** — plan de estudios de ESO y Bachillerato: una fila por materia (`curso`, `tipo`, grupo con `grupo_periodos` y `grupo_elegir`, `periodos`); FK a `ensenanzas` con `ON DELETE CASCADE`; la rellena el seed desde `DemoContent::planEstudios()`.
 - **materias_optativas / ofertas_optativas** — catálogo vs oferta por nivel y curso.
 - **departamentos / personas / persona_departamento** — organización docente.
 - **organos / organo_miembros** — equipo directivo, consejo, claustro, CCP…

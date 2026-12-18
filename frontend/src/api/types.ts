@@ -150,6 +150,21 @@ export interface Modulo {
   orden: number;
 }
 
+export interface MateriaPlan {
+  id: number;
+  /** '1ESO'…'4ESO', '1BACH', '2BACH'. */
+  curso: string;
+  tipo: 'comun' | 'modalidad' | 'opcion' | 'optativa' | 'tutoria';
+  grupo_es: string;
+  grupo_en: string | null;
+  grupo_periodos: number;
+  grupo_elegir: number | null;
+  nombre_es: string;
+  nombre_en: string | null;
+  periodos: number | null;
+  orden: number;
+}
+
 export interface MateriaOptativa {
   id: number;
   slug: string;
