@@ -15,8 +15,8 @@ const empty = { body: { data: [], meta: { page: 1, limit: 100, total: 0 } } };
 describe('Secciones del panel por rol', () => {
   it('coinciden con la matriz RBAC del servidor', () => {
     expect(sectionsFor('editor').map((s) => s.label)).toEqual(['Noticias', 'Programas', 'Documentos']);
-    expect(sectionsFor('secretaria').map((s) => s.label)).toEqual(['Documentos', 'Solicitudes']);
-    expect(sectionsFor('admin')).toHaveLength(4);
+    expect(sectionsFor('secretaria').map((s) => s.label)).toEqual(['Documentos', 'Solicitudes', 'Buzón']);
+    expect(sectionsFor('admin')).toHaveLength(5);
   });
 
   it('secretaría entra por documentos, no por noticias (403)', () => {
