@@ -35,7 +35,7 @@ Memoria (Proyecto 2), entregas E1–E4, reparto con el compañero, fuentes de la
 - **Fase en curso: entre la Fase 2 (cerrada) y la Fase 3 (sin definir).**
 - **Contenido de la web exigido por la memoria (§6 y §7):** todo hecho.
 - **Qué falta:**
-  1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo). En la memoria de módulo hay que justificar el uso de la IA, la prevención de riesgos ergonómicos (FOL) y los entornos de despliegue. Además, hay que comprobar a mano el enlace del Anexo.
+  1. Puntos del procedimiento global marcados ❌ o ⚠️ (abajo). En la memoria de módulo hay que justificar el uso de la IA, la prevención de riesgos ergonómicos (IPE, que sustituye a FOL en el plan LOMLOE) y los entornos de despliegue. Además, hay que comprobar a mano el enlace del Anexo.
   2. Definir con el equipo el contenido de las Fases 3 y 4 de la web.
 - **Por dónde seguir:** cerrar los puntos pendientes del procedimiento global. **No empezar trabajo de la Fase 3 sin que el usuario defina su alcance:** preguntar, no inventar.
 - **Estado tarea a tarea, responsables (Adrián / Aymen) y specs SDD:** [docs/seguimiento.md](docs/seguimiento.md) (plan aprobado el 16-12-2026). Esta sección resume las fases; el seguimiento lleva el detalle.
@@ -87,7 +87,7 @@ Se aplica a **todas** las fases, en la intranet y en la web. Texto resumido en [
 |---|---|
 | BD, Programación, LMSGI, Entornos, Sistemas, DWEC, DWES, DIW (diseño coherente con la intranet: los dos usan `#F7A903`) | ✅ |
 | Despliegue: entornos de desarrollo / pruebas / producción y CI/CD | ⚠️ Hay CI y notas de producción; falta explicar los entornos de pruebas y producción (y CD, si no hay, decirlo) |
-| FOL: prevención de riesgos ergonómicos en el puesto de desarrollo | ❌ Falta (solo cubre organización del trabajo y RGPD) |
+| IPE: prevención de riesgos ergonómicos en el puesto de desarrollo | ❌ Falta (solo cubre organización del trabajo y RGPD) |
 | Proyecto Intermodular: **uso de la Inteligencia Artificial** | ❌ Falta explicar cómo se ha usado la IA en el desarrollo |
 
 ### Cómo actualizar el estado
